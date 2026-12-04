@@ -23,6 +23,7 @@
     m+='\nTicari ileti onayı: '+(f.elements['eti'].checked?'Evet':'Hayır');
     if(via==='wa'){window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener');}
     else if(via==='sms'){location.href='sms:'+f.dataset.tel+'?body='+encodeURIComponent(m);}
+    else if(via==='mail'&&f.dataset.mail){location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Randevu talebi - '+v('ad'))+'&body='+encodeURIComponent(m);}
   });
 })();
 
