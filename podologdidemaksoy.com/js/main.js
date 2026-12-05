@@ -1,3 +1,5 @@
+var I18N=(function(){try{var e=document.getElementById('i18n');return e?JSON.parse(e.textContent):{};}catch(x){return {};}})();
+function _t(k,d){return I18N[k]||d;}
 (function(){
   var btns=document.querySelectorAll('.menu-btn'), nav=document.getElementById('nav');
   if(nav){
@@ -18,12 +20,12 @@
   f.addEventListener('submit',function(ev){ev.preventDefault();
     if(!f.checkValidity()){f.reportValidity();return;}
     var v=function(n){return (f.elements[n].value||'').trim();};
-    var m='Merhaba, randevu talebim:\n\nAd Soyad: '+v('ad')+'\nTelefon: '+v('tel');
-    if(v('hizmet'))m+='\nHizmet: '+v('hizmet'); if(v('zaman'))m+='\nTercih: '+v('zaman'); if(v('not'))m+='\nNot: '+v('not');
-    m+='\nTicari ileti onayı: '+(f.elements['eti'].checked?'Evet':'Hayır');
+    var m=_t('msg_head','Merhaba, randevu talebim:')+'\n\n'+_t('msg_name','Ad Soyad')+': '+v('ad')+'\n'+_t('msg_tel','Telefon')+': '+v('tel');
+    if(v('hizmet'))m+='\n'+_t('msg_svc','Hizmet')+': '+v('hizmet'); if(v('zaman'))m+='\n'+_t('msg_time','Tercih')+': '+v('zaman'); if(v('not'))m+='\n'+_t('msg_note','Not')+': '+v('not');
+    m+='\n'+_t('msg_eti','Ticari ileti onayı')+': '+(f.elements['eti'].checked?_t('yes','Evet'):_t('no','Hayır'));
     if(via==='wa'){window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener');}
     else if(via==='sms'){location.href='sms:'+f.dataset.tel+'?body='+encodeURIComponent(m);}
-    else if(via==='mail'&&f.dataset.mail){location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent('Randevu talebi - '+v('ad'))+'&body='+encodeURIComponent(m);}
+    else if(via==='mail'&&f.dataset.mail){location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(_t('mail_subject','Randevu talebi')+' - '+v('ad'))+'&body='+encodeURIComponent(m);}
   });
 })();
 
@@ -42,8 +44,8 @@
   }
   var v=null; try{v=localStorage.getItem(K);}catch(e){}
   if(v==='1'){load();return;} if(v==='0') return;
-  var b=document.createElement('div'); b.className='cookie-bar'; b.setAttribute('role','dialog'); b.setAttribute('aria-label','Çerez bildirimi');
-  b.innerHTML='<p>Sitemizi geliştirmek için, onay vermeniz halinde analiz çerezleri kullanıyoruz. Ayrıntılar: <a href="/kvkk/">KVKK ve Çerez Politikası</a>.</p><div class="cb-btns"><button type="button" class="cb-no">Reddet</button><button type="button" class="cb-ok">Kabul et</button></div>';
+  var b=document.createElement('div'); b.className='cookie-bar'; b.setAttribute('role','dialog'); b.setAttribute('aria-label',_t('cookie_aria','Çerez bildirimi'));
+  b.innerHTML='<p>'+_t('cookie_text','Sitemizi geliştirmek için, onay vermeniz halinde analiz çerezleri kullanıyoruz. Ayrıntılar:')+' <a href="'+_t('privacy_url','/kvkk/')+'">'+_t('cookie_link','KVKK ve Çerez Politikası')+'</a>.</p><div class="cb-btns"><button type="button" class="cb-no">'+_t('cookie_no','Reddet')+'</button><button type="button" class="cb-ok">'+_t('cookie_ok','Kabul et')+'</button></div>';
   document.body.appendChild(b);
   function set(x){try{localStorage.setItem(K,x);}catch(e){} b.remove(); if(x==='1') load();}
   b.querySelector('.cb-ok').onclick=function(){set('1');}; b.querySelector('.cb-no').onclick=function(){set('0');};
