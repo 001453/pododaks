@@ -331,6 +331,7 @@
 "Randevu talep formu": "Форма заявки на приём",
 "Ad Soyad *": "Имя и фамилия *",
 "Telefon *": "Телефон *",
+"05xx xxx xx xx": "+7 … / +90 5xx xxx xx xx",
 "E-posta (isteğe bağlı)": "E-mail (необязательно)",
 "Size e-postayla dönüş yapmamızı isterseniz": "Если хотите, чтобы мы ответили по e-mail",
 "Web": "Web",
@@ -688,5 +689,7 @@
 "Randevu talebi": "Заявка на приём",
 "Gönderiliyor…": "Отправка…",
 "Talebiniz iletildi. En kısa sürede size dönüş yapacağız.": "Ваша заявка отправлена. Мы свяжемся с вами как можно скорее.",
+"Lütfen ad soyad ve telefon numaranızı (en az 7 rakam) kontrol edin.": "Проверьте, пожалуйста, имя и номер телефона (не менее 7 цифр).",
+"Kısa sürede çok fazla deneme yapıldı. Lütfen bir dakika sonra tekrar deneyin.": "Слишком много попыток за короткое время. Попробуйте ещё раз через минуту.",
 "Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın.": "Сейчас не удалось отправить. Пожалуйста, отправьте заявку через WhatsApp или позвоните нам."
 }

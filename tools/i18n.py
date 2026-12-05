@@ -46,6 +46,8 @@ JS_KEYS = {
  'msg_time': 'Tercih', 'msg_note': 'Not', 'msg_eti': 'Ticari ileti onayı', 'yes': 'Evet', 'no': 'Hayır',
  'mail_subject': 'Randevu talebi',
  'sending': 'Gönderiliyor…', 'sent_ok': 'Talebiniz iletildi. En kısa sürede size dönüş yapacağız.',
+ 'sent_fields': 'Lütfen ad soyad ve telefon numaranızı (en az 7 rakam) kontrol edin.',
+ 'sent_wait': 'Kısa sürede çok fazla deneme yapıldı. Lütfen bir dakika sonra tekrar deneyin.',
  'sent_err': 'Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın.',
 }
 

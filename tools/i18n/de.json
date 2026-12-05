@@ -331,6 +331,7 @@
 "Randevu talep formu": "Terminanfrage-Formular",
 "Ad Soyad *": "Vor- und Nachname *",
 "Telefon *": "Telefon *",
+"05xx xxx xx xx": "+49 … / +90 5xx xxx xx xx",
 "E-posta (isteğe bağlı)": "E-Mail (optional)",
 "Size e-postayla dönüş yapmamızı isterseniz": "Falls wir Ihnen per E-Mail antworten sollen",
 "Web": "Web",
@@ -688,5 +689,7 @@
 "Randevu talebi": "Terminanfrage",
 "Gönderiliyor…": "Wird gesendet…",
 "Talebiniz iletildi. En kısa sürede size dönüş yapacağız.": "Ihre Anfrage wurde gesendet. Wir melden uns so schnell wie möglich bei Ihnen.",
+"Lütfen ad soyad ve telefon numaranızı (en az 7 rakam) kontrol edin.": "Bitte prüfen Sie Ihren Namen und Ihre Telefonnummer (mindestens 7 Ziffern).",
+"Kısa sürede çok fazla deneme yapıldı. Lütfen bir dakika sonra tekrar deneyin.": "Zu viele Versuche in kurzer Zeit. Bitte versuchen Sie es in einer Minute erneut.",
 "Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın.": "Das Senden ist gerade nicht möglich. Bitte senden Sie die Anfrage per WhatsApp oder rufen Sie uns an."
 }

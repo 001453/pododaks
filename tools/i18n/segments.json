@@ -331,6 +331,7 @@
 "Randevu talep formu",
 "Ad Soyad *",
 "Telefon *",
+"05xx xxx xx xx",
 "E-posta (isteğe bağlı)",
 "Size e-postayla dönüş yapmamızı isterseniz",
 "Web",
@@ -688,5 +689,7 @@
 "Randevu talebi",
 "Gönderiliyor…",
 "Talebiniz iletildi. En kısa sürede size dönüş yapacağız.",
+"Lütfen ad soyad ve telefon numaranızı (en az 7 rakam) kontrol edin.",
+"Kısa sürede çok fazla deneme yapıldı. Lütfen bir dakika sonra tekrar deneyin.",
 "Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın."
 ]

@@ -38,9 +38,9 @@ function _t(k,d){return I18N[k]||d;}
       var show=function(t,bad){st.hidden=false;st.textContent=t;st.classList.toggle('err',!!bad);};
       show(_t('sending','Gönderiliyor…'));bt.disabled=true;
       fetch('/api/randevu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('ad'),phone:v('tel'),email:v('eposta'),website:v('website'),kvkk:f.querySelector('#f-kvkk').checked,lang:(document.documentElement.lang||'tr').slice(0,2),message:m})})
-      .then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||!j.ok)throw 0;});})
+      .then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||!j.ok)throw r.status;});})
       .then(function(){show(_t('sent_ok','Talebiniz iletildi. En kısa sürede size dönüş yapacağız.'));f.reset();sync();if(dl&&li!=null)dl.selectedIndex=li;if(window.gtag)gtag('event','randevu_eposta');})
-      .catch(function(){show(_t('sent_err','Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın.'),1);})
+      .catch(function(c){if(c===422){show(_t('sent_fields','Lütfen ad soyad ve telefon numaranızı (en az 7 rakam) kontrol edin.'),1);return;}if(c===429){show(_t('sent_wait','Kısa sürede çok fazla deneme yapıldı. Lütfen bir dakika sonra tekrar deneyin.'),1);return;}show(_t('sent_err','Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın.'),1);})
       .then(function(){bt.disabled=false;});
     }
   });
