@@ -1,6 +1,50 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='ayak-terlemesi-ve-koku', img='corap', date='2026-12-05',
+  title='Ayak Terlemesi ve Ayak Kokusu Neden Olur? Günlük Bakımda Nelere Dikkat Edilmeli?',
+  short='Ayak Terlemesi ve Koku',
+  desc='Ayak terlemesi ve kötü koku neden olur, çorap ve ayakkabı seçimi neden önemlidir, günlük bakımda neler yapılabilir? Hangi durumlarda hekime başvurmalısınız?',
+  lead='Terlemenin ve kokunun nedenleri, çorap ve ayakkabı seçimi, günlük bakım alışkanlıkları ve hekime başvurmanız gereken durumlar.',
+  body='''<p>Ayaklarda vücudun en yoğun ter bezlerinden bir kısmı bulunur. Terin kendisi kokusuzdur; koku, nemli ve kapalı ortamda çoğalan bakterilerin teri ve ölü deriyi parçalamasıyla ortaya çıkar. Bu yüzden ayak kokusu çoğu zaman bir hijyen eksikliğinden çok, ayağın gün boyu nemli kalmasıyla ilgilidir.</p>
+<h2>Terlemeyi ve kokuyu artıran durumlar</h2>
+<ul><li>Gün boyu aynı, hava almayan ayakkabıyı giymek</li>
+<li>Sentetik ve nemi tutan çoraplar</li>
+<li>Ayakkabıların tamamen kurumadan tekrar giyilmesi</li>
+<li>Stres, sıcak hava ve yoğun fiziksel aktivite</li>
+<li>Ayak tabanında kalınlaşmış deri; nemi tutup bakterilere ortam hazırlar</li>
+<li>Parmak aralarında mantar enfeksiyonu (kaşıntı, soyulma veya beyazlaşma ile birlikte olabilir)</li></ul>
+<h2>Günlük bakımda neler yapılabilir?</h2>
+<ul><li>Ayakları her gün ılık su ve sabunla yıkayın, özellikle parmak aralarını iyice kurulayın.</li>
+<li>Pamuk, yün veya nem uzaklaştıran teknik çoraplar tercih edin; çorabı her gün, gerekirse gün içinde değiştirin.</li>
+<li>Ayakkabıları dönüşümlü giyin; bir çiftin en az bir gün dinlenip kurumasına fırsat verin.</li>
+<li>Çıkarılabilen tabanlıkları ayrıca kurutun, yıprandıklarında değiştirin.</li>
+<li>Evde mümkün olduğunca ayaklarınızı açıkta bırakın.</li>
+<li>Tabandaki kalınlaşmış deriyi evde sert aletlerle kazımayın; derin kesikler enfeksiyon riskini artırır.</li></ul>
+<h2>Podolojik bakımın yeri</h2>
+<p>Podolog, tabandaki kalınlaşmış deriyi ve tırnak çevresindeki birikintileri steril aletlerle güvenli şekilde temizler, parmak aralarını ve deriyi gözden geçirir. Böylece nemin ve bakterilerin tutunduğu yüzey azalır. Çorap, ayakkabı ve günlük bakım alışkanlıklarınıza göre kişisel öneriler verilir. Mantar şüphesi gibi bir bulgu görülürse teşhis ve tedavi için hekime yönlendirme yapılır.</p>
+<h2>Ne zaman hekime başvurmalısınız?</h2>
+<p>Terleme günlük yaşamınızı belirgin şekilde etkiliyorsa, ayakkabı ve çorap değişikliklerine rağmen azalmıyorsa veya ellerde ve koltuk altında da aşırı terleme varsa bir dermatoloğa başvurun. Aşırı terleme (hiperhidroz) hekim tarafından değerlendirilmesi gereken bir durumdur. Kaşıntı, soyulma, kızarıklık ya da yara eşlik ediyorsa da hekim değerlendirmesi gerekir.</p>'''),
+ dict(slug='yasla-kalinlasan-tirnaklar', img='deforme', date='2026-12-05',
+  title='Yaşla Birlikte Tırnaklar Neden Kalınlaşır? Kalın Tırnak Bakımı',
+  short='Yaşla Kalınlaşan Tırnaklar',
+  desc='Ayak tırnakları yaşla neden kalınlaşır ve kesmesi zorlaşır? Kalın tırnakta evde yapılmaması gerekenler, podolojik bakım ve hekime başvurma durumları.',
+  lead='Tırnakların yaşla kalınlaşmasının nedenleri, evde kesmenin riskleri, podolojik bakım ve hekime başvurmanız gereken durumlar.',
+  body='''<p>İlerleyen yaşla birlikte ayak tırnaklarının büyüme hızı yavaşlar, tırnak katmanları birikir ve tırnak kalınlaşabilir. Kalınlaşan tırnak sertleşir, sarımsı bir renk alabilir ve olağan makasla kesilmesi zorlaşır. Görme sorunu, eklem kısıtlılığı veya eğilme güçlüğü de eklenince düzenli tırnak bakımı aksayabilir.</p>
+<h2>Tırnağı kalınlaştıran başlıca durumlar</h2>
+<ul><li>Yaşa bağlı olarak tırnak büyümesinin yavaşlaması</li>
+<li>Dar ayakkabı veya yıllar içinde tekrarlayan darbeler</li>
+<li>Tırnak mantarı</li>
+<li>Dolaşım sorunları ve diyabet gibi kronik hastalıklar</li>
+<li>Sedef hastalığı gibi deri hastalıkları</li></ul>
+<h2>Evde yapılmaması gerekenler</h2>
+<ul><li>Kalın tırnağı tek seferde, köşelerden derin keserek kısaltmaya çalışmayın; tırnak batmasına zemin hazırlayabilir.</li>
+<li>Jilet, maket bıçağı gibi kesici aletler kullanmayın.</li>
+<li>Diyabetiniz veya dolaşım sorununuz varsa tırnak çevresinde küçük bir kesik bile ciddi sorunlara yol açabilir; bakımı kendiniz zorlamayın.</li></ul>
+<h2>Podolojik bakımda ne yapılır?</h2>
+<p>Podolog, kalınlaşan tırnağı steril aletlerle ve freze tekniğiyle kontrollü şekilde inceltir, doğru boyda kısaltır ve kenarlarını düzenler. Böylece ayakkabı içindeki baskı ve ağrı azalır, tırnak batması riski düşer. Bakım aralığı tırnağın uzama hızına göre birlikte belirlenir; çoğu kişide birkaç haftada bir düzenli bakım yeterli olur. Tırnakta renk değişimi, ufalanma veya mantar şüphesi görülürse teşhis ve tedavi için hekime yönlendirme yapılır.</p>
+<h2>Ne zaman hekime başvurmalısınız?</h2>
+<p>Tırnak altında ya da çevresinde ağrı, kızarıklık, akıntı veya koyu renk değişimi varsa ya da kalınlaşma tek bir tırnakta hızla ortaya çıktıysa hekime başvurun. Diyabet hastalarında ayakta fark edilen her yeni değişiklik için hekiminizle görüşün.</p>'''),
  dict(slug='podolog-nedir', img='podolog',
   title='Podolog Nedir, Ne İş Yapar? Ne Zaman Podoloğa Gidilir?',
   short='Podolog Nedir, Ne İş Yapar?',

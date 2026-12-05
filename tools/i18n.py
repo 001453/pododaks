@@ -34,6 +34,8 @@ PATHS = {
  '/yazilar/diyabetik-ayakta-gunluk-bakim/': '/articles/diabetic-daily-foot-care/',
  '/yazilar/dogru-ayakkabi-secimi/': '/articles/choosing-the-right-shoes/',
  '/yazilar/nasir-olusumunu-azaltma/': '/articles/preventing-corns/',
+ '/yazilar/ayak-terlemesi-ve-koku/': '/articles/sweaty-and-smelly-feet/',
+ '/yazilar/yasla-kalinlasan-tirnaklar/': '/articles/thickened-toenails-with-age/',
 }
 INLINE = {'strong', 'em', 'b', 'i', 'br', 'small'}
 ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'label')

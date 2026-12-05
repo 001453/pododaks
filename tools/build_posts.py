@@ -12,7 +12,8 @@ TODAY = date.today().isoformat()
 ARROW = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 ALT = {'podolog':'Podolog E. Didem Aksoy muayenehanesinde ayak bakımı','batma':'Batık tırnak (tırnak batması) için podolojik bakım',
        'mantar':'Tırnak mantarında freze tekniğiyle podolojik bakım','topuk':'Topuk çatlağı için podolojik bakım','nasir':'Ayakta nasır bakımı',
-       'diyabetik':'Diyabetik ayak bakımı ve kontrolü','ayakkabi':'Ayak sağlığına uygun ayakkabı seçimi'}
+       'diyabetik':'Diyabetik ayak bakımı ve kontrolü','ayakkabi':'Ayak sağlığına uygun ayakkabı seçimi',
+       'corap':'Çorap seçimi ve ayak bakımı','deforme':'Kalınlaşmış ve deforme tırnak bakımı'}
 TPL = open(os.path.join(ROOT, 'yazilar/nasir-olusumunu-azaltma/index.html'), encoding='utf-8').read()
 
 def esc(s): return html.escape(s, quote=True)
@@ -59,8 +60,8 @@ def card(p):
 
 RELATED = {'tirnak-batmasi':['tirnak-batmasi-neden-olur'],'tirnak-mantari':['tirnak-mantari-belirtileri'],
  'topuk-catlagi':['topuk-catlagi-neden-olur'],'nasir-bakimi':['nasir-ve-sigil-farki','nasir-olusumunu-azaltma'],
- 'diyabetik-ayak-bakimi':['diyabetik-ayakta-gunluk-bakim'],'koruyucu-ayak-bakimi':['podolog-nedir','dogru-ayakkabi-secimi'],
- 'sporcu-ayak-bakimi':['dogru-ayakkabi-secimi','tirnak-batmasi-neden-olur'],'deforme-tirnak':['tirnak-mantari-belirtileri'],
+ 'diyabetik-ayak-bakimi':['diyabetik-ayakta-gunluk-bakim'],'koruyucu-ayak-bakimi':['podolog-nedir','ayak-terlemesi-ve-koku','dogru-ayakkabi-secimi'],
+ 'sporcu-ayak-bakimi':['ayak-terlemesi-ve-koku','dogru-ayakkabi-secimi','tirnak-batmasi-neden-olur'],'deforme-tirnak':['yasla-kalinlasan-tirnaklar','tirnak-mantari-belirtileri'],
  'gebe-ayak-bakimi':['topuk-catlagi-neden-olur']}
 def related():
     by = {p['slug']: p for p in POSTS}
@@ -77,7 +78,7 @@ def main():
     # yazilar dizini
     f = os.path.join(ROOT, 'yazilar/index.html'); s = open(f, encoding='utf-8').read()
     s = re.sub(r'(<section><div class="container"><div class="services">\n).*?(</div></div></section>)', lambda m: m.group(1)+''.join(card(p) for p in POSTS)+m.group(2), s, count=1, flags=re.S)
-    s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1)+'Podolog nedir, tırnak batması, tırnak mantarı, topuk çatlağı, nasır ve diyabetik ayak bakımı üzerine podologdan bilgilendirici yazılar.', s)
+    s = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1)+'Podolog nedir, tırnak batması, tırnak mantarı, kalın tırnak, ayak terlemesi, topuk çatlağı, nasır ve diyabetik ayak bakımı üzerine podologdan bilgilendirici yazılar.', s)
     open(f, 'w', encoding='utf-8').write(s)
     # ana sayfa: en yeni 3 yazi
     f = os.path.join(ROOT, 'index.html'); s = open(f, encoding='utf-8').read()
