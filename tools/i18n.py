@@ -195,6 +195,28 @@ def rewrite_urls(s, lang):
                lambda m: m.group(1) + DOMAIN + (lang_url(lang, m.group(2)) if m.group(2) in PATHS else m.group(2)) + (m.group(3) or '') + m.group(4), s)
     return s
 
+WRITE_NOTE = {
+ 'en': '<strong>Please write to us.</strong> Our team speaks Turkish, so the quickest way to reach us is a WhatsApp message or e-mail in your own language. We reply in writing with the help of translation.',
+ 'de': '<strong>Bitte schreiben Sie uns.</strong> Unser Team spricht Türkisch. Am schnellsten erreichen Sie uns per WhatsApp-Nachricht oder E-Mail in Ihrer Sprache – wir antworten schriftlich mit Hilfe einer Übersetzung.',
+ 'ru': '<strong>Пожалуйста, напишите нам.</strong> Наша команда говорит по-турецки, поэтому быстрее всего связаться с нами сообщением в WhatsApp или по e-mail на вашем языке — мы ответим письменно с помощью перевода.',
+ 'ar': '<strong>يُرجى مراسلتنا كتابيًا.</strong> فريقنا يتحدث التركية، لذا أسرع طريقة للتواصل هي رسالة واتساب أو بريد إلكتروني بلغتك، وسنرد عليك كتابيًا بالاستعانة بالترجمة.',
+}
+
+def write_first(s, lang):
+    """Yabanci dil sayfalarinda yazili iletisimi one cikar."""
+    note = WRITE_NOTE[lang]
+    def cta(m):
+        blk = m.group(0)
+        tel = re.search(r'<a class="btn btn-coral" href="tel:[^"]*">.*?</a>', blk, re.S)
+        wa = re.search(r'<a class="btn btn-white" href="https://wa\.me/[^"]*"[^>]*>.*?</a>', blk, re.S)
+        if not (tel and wa): return blk
+        t2 = tel.group(0).replace('btn btn-coral', 'btn btn-white'); w2 = wa.group(0).replace('btn btn-white', 'btn btn-coral')
+        blk = blk.replace(tel.group(0), '\x00').replace(wa.group(0), '')
+        return blk.replace('\x00', w2 + '\n      ' + t2 + f'\n      <p class="lang-note">{note}</p>')
+    s = re.sub(r'<div class="aside-card aside-cta">.*?</div>', cta, s, flags=re.S)
+    s = re.sub(r'(<form[^>]*id="randevu-form")', lambda m: f'<p class="lang-note lang-note-box">{note}</p>' + m.group(1), s, count=1)
+    return s
+
 def decorate(s, lang, trpath, tr_json=None):
     s = strip_generated(s)
     s = re.sub(r'<html[^>]*>', f'<html lang="{lang}"' + (' dir="rtl"' if lang == 'ar' else '') + '>', s, count=1)
@@ -238,6 +260,7 @@ def build(root, langs):
             s = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + DOMAIN + lang_url(lang, rel), s)
             s = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + DOMAIN + lang_url(lang, rel), s)
             s = s.replace('"inLanguage": "tr"', f'"inLanguage": "{lang}"')
+            s = write_first(s, lang)
             s = decorate(s, lang, rel, js)
             out = os.path.join(root, lang, PATHS[rel].strip('/')) if PATHS[rel] != '/' else os.path.join(root, lang)
             os.makedirs(out, exist_ok=True)

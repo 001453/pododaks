@@ -488,6 +488,8 @@ html[lang="ru"]{--display:"Inter","Plus Jakarta Sans",system-ui,sans-serif}
 [dir="rtl"] .sl-prev .ico{transform:none}
 [dir="rtl"] .sl-next .ico{transform:rotate(180deg)}
 [dir="rtl"] .logo-svg,[dir="rtl"] .logo-svg text{direction:ltr;unicode-bidi:isolate}
+.lang-note{font-size:.88rem;line-height:1.55;margin:.9rem 0 0;opacity:.95}
+.lang-note-box{background:var(--teal-50);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin:0 0 1.1rem;color:var(--ink)}
 /* i18n-end */
 /* mobile-fix-start */
 html,body{overflow-x:clip}
