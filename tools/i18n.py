@@ -196,10 +196,10 @@ def rewrite_urls(s, lang):
     return s
 
 WRITE_NOTE = {
- 'en': '<strong>Please write to us.</strong> Our team speaks Turkish, so the quickest way to reach us is a WhatsApp message or e-mail in your own language. We reply in writing with the help of translation.',
- 'de': '<strong>Bitte schreiben Sie uns.</strong> Unser Team spricht Türkisch. Am schnellsten erreichen Sie uns per WhatsApp-Nachricht oder E-Mail in Ihrer Sprache – wir antworten schriftlich mit Hilfe einer Übersetzung.',
- 'ru': '<strong>Пожалуйста, напишите нам.</strong> Наша команда говорит по-турецки, поэтому быстрее всего связаться с нами сообщением в WhatsApp или по e-mail на вашем языке — мы ответим письменно с помощью перевода.',
- 'ar': '<strong>يُرجى مراسلتنا كتابيًا.</strong> فريقنا يتحدث التركية، لذا أسرع طريقة للتواصل هي رسالة واتساب أو بريد إلكتروني بلغتك، وسنرد عليك كتابيًا بالاستعانة بالترجمة.',
+ 'en': '<strong>Write to us in your own language.</strong> Send us a WhatsApp message or an e-mail in English or any language you prefer – we will reply to you in your language, usually the same day.',
+ 'de': '<strong>Schreiben Sie uns in Ihrer Sprache.</strong> Senden Sie uns eine WhatsApp-Nachricht oder E-Mail auf Deutsch – wir antworten Ihnen auf Deutsch, meist noch am selben Tag.',
+ 'ru': '<strong>Пишите нам на своём языке.</strong> Отправьте сообщение в WhatsApp или письмо на русском — мы ответим вам по-русски, обычно в тот же день.',
+ 'ar': '<strong>راسلنا بلغتك.</strong> أرسل لنا رسالة واتساب أو بريدًا إلكترونيًا بالعربية، وسنرد عليك بالعربية، غالبًا في اليوم نفسه.',
 }
 
 def write_first(s, lang):
