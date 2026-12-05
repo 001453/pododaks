@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
- dict(slug='ayak-terlemesi-ve-koku', img='corap', date='2026-12-05',
+ dict(slug='ayak-terlemesi-ve-koku', img='sporcu', date='2026-12-05',
   title='Ayak Terlemesi ve Ayak Kokusu Neden Olur? Günlük Bakımda Nelere Dikkat Edilmeli?',
   short='Ayak Terlemesi ve Koku',
   desc='Ayak terlemesi ve kötü koku neden olur, çorap ve ayakkabı seçimi neden önemlidir, günlük bakımda neler yapılabilir? Hangi durumlarda hekime başvurmalısınız?',

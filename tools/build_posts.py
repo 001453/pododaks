@@ -13,7 +13,7 @@ ARROW = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 ALT = {'podolog':'Podolog E. Didem Aksoy muayenehanesinde ayak bakımı','batma':'Batık tırnak (tırnak batması) için podolojik bakım',
        'mantar':'Tırnak mantarında freze tekniğiyle podolojik bakım','topuk':'Topuk çatlağı için podolojik bakım','nasir':'Ayakta nasır bakımı',
        'diyabetik':'Diyabetik ayak bakımı ve kontrolü','ayakkabi':'Ayak sağlığına uygun ayakkabı seçimi',
-       'corap':'Çorap seçimi ve ayak bakımı','deforme':'Kalınlaşmış ve deforme tırnak bakımı'}
+       'sporcu':'Sporcu ayak bakımı','deforme':'Kalınlaşmış ve deforme tırnak bakımı'}
 TPL = open(os.path.join(ROOT, 'yazilar/nasir-olusumunu-azaltma/index.html'), encoding='utf-8').read()
 
 def esc(s): return html.escape(s, quote=True)
