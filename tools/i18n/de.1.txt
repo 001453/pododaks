@@ -1,7 +1,7 @@
 0|Über uns | Podologin E. Didem Aksoy, Beylikdüzü Istanbul
 1|Podologin E. Didem Aksoy: 20 Jahre Erfahrung und eine Arbeitsweise mit Fokus auf Hygiene und Vorbeugung. Über unsere Praxis in der Ekinoks Residenz, Beylikdüzü, Istanbul.
 2|Zum Inhalt springen
-3|Di – So 10:00 – 18:00 · Montag Ruhetag
+3|Mo – Sa 10:00 – 18:00 · Sonntag Ruhetag
 4|Startseite
 5|Podolog E. Didem Aksoy
 6|Menü öffnen
@@ -62,13 +62,13 @@
 61|Datenschutzhinweis (KVKK)
 62|Leistungen
 63|Öffnungszeiten
-64|Montag: Ruhetag
+64|Montag: 10:00 – 18:00
 65|Dienstag: 10:00 – 18:00
 66|Mittwoch: 10:00 – 18:00
 67|Donnerstag: 10:00 – 18:00
 68|Freitag: 10:00 – 18:00
 69|Samstag: 10:00 – 18:00
-70|Sonntag: 10:00 – 18:00
+70|Sonntag: Ruhetag
 71|Per WhatsApp schreiben
 72|info@podologdidemaksoy.com
 73|Online-Terminformular
@@ -310,7 +310,7 @@
 309|Vereinbaren Sie einen Termin zur Beurteilung und Pflege rissiger Fersen.
 310|Hallo, ich möchte einen Termin wegen rissiger Fersen vereinbaren.
 311|Kontakt und Termine | Podologin E. Didem Aksoy, Beylikdüzü Istanbul
-312|Ekinoks Residenz E1 Block, Beylikdüzü, Istanbul. Telefon und WhatsApp: +90 538 742 85 95. Di–So 10:00–18:00, Montag geschlossen. Online-Terminformular und Anfahrt.
+312|Ekinoks Residenz E1 Block, Beylikdüzü, Istanbul. Telefon und WhatsApp: +90 538 742 85 95. Mo–Sa 10:00–18:00, Sonntag geschlossen. Online-Terminformular und Anfahrt.
 313|Kontakt und Termine
 314|Für Termine und Informationen erreichen Sie uns telefonisch, per WhatsApp oder über das Formular unten.
 315|Kontaktdaten
@@ -318,3 +318,367 @@
 317|<small>E-Mail</small>
 318|<small>Adresse</small>
 319|Öffnungszeiten
+320|Montag
+321|Dienstag
+322|Mittwoch
+323|Donnerstag
+324|Freitag
+325|Samstag
+326|Sonntag
+327|Geschlossen
+328|Standort
+329|Terminanfrage-Formular
+330|Vor- und Nachname *
+331|Telefon *
+332|Leistung
+333|Bitte wählen
+334|Fußpflege für Senioren
+335|Nagelprobleme
+336|Eingewachsener Nagel
+337|Nagelspange
+338|Verdickte / deformierte Nägel
+339|Nägel schneiden und formen
+340|Haut und Ferse
+341|Hornhaut an der Fußsohle
+342|Schweißfüße und Fußgeruch
+343|Sonstiges
+344|Ich weiß nicht genau, was ich brauche – ich möchte eine Einschätzung
+345|Kontrolltermin
+346|Sonstiges (bitte angeben)
+347|Wobei können wir Ihnen helfen?
+348|z. B. Fußschmerzen, Blase, Verfärbung
+349|Art des Besuchs
+350|Erster Besuch
+351|Ich war schon einmal da
+352|Seit wann haben Sie die Beschwerden?
+353|Keine Beschwerden, routinemäßige Pflege
+354|Weniger als 1 Woche
+355|1–4 Wochen
+356|1–6 Monate
+357|Länger als 6 Monate
+358|Bitte ankreuzen, falls zutreffend
+359|Schmerzen
+360|Rötung oder Schwellung
+361|Ausfluss oder Entzündung
+362|Diabetes
+363|Einnahme von Blutverdünnern
+364|Schwangerschaft
+365|Freiwillig. Wenn Sie keine Gesundheitsdaten teilen möchten, lassen Sie das Feld leer; wir besprechen es beim Termin.
+366|Ihre Fragen
+367|Freie Tage und Uhrzeiten
+368|Behandlungsdauer und Anzahl der Sitzungen
+369|Vorbereitung auf den Termin
+370|Preisinformation
+371|Andere Frage
+372|Ihre Frage
+373|Schreiben Sie Ihre Frage kurz
+374|Gewünschter Tag / Uhrzeit
+375|z. B. Dienstagnachmittag
+376|Bevorzugte Sprache
+377|Türkisch
+378|English
+379|Deutsch
+380|Sprache
+381|Ihre Nachricht
+382|Beschreiben Sie kurz Ihre Beschwerden
+383| gelesen; ich willige in die Verarbeitung meiner personenbezogenen Daten für meine Termin-/Kontaktanfrage ein. Diese Einwilligung erzeugt keine medizinische Akte. *
+384|Ich willige <strong>freiwillig</strong> in den Erhalt kommerzieller elektronischer Nachrichten (SMS/E-Mail/WhatsApp) ein. Für einen Termin ist dies nicht erforderlich.
+385|Per WhatsApp senden
+386|Per SMS senden
+387|Per E-Mail senden
+388|Wenn Sie das Formular ausfüllen und auf eine Schaltfläche tippen, öffnet sich Ihre Anfrage als fertige Nachricht an <strong>+90 (538) 742 85 95</strong> per WhatsApp oder SMS bzw. an <strong>info@podologdidemaksoy.com</strong>, wenn Sie E-Mail wählen; dann nur noch auf „Senden“ tippen.
+389|Anfahrt
+390|<strong>Öffentliche Verkehrsmittel:</strong> Mit Metrobus und IETT-Buslinien bequem aus Beylikdüzü, Esenyurt, Büyükçekmece und Avcılar erreichbar. Für die beste Route nutzen Sie die Schaltfläche „Route planen“ unten.
+391|<strong>Parken:</strong> Wenn Sie mit dem Auto kommen, fragen Sie bei der Terminvereinbarung nach Parkmöglichkeiten.
+392|<strong>Gebäudeeingang:</strong> Ekinoks Residenz an der Cumhuriyet Caddesi, Block E1, 3. Etage, Wohnung 107.
+393|Route planen
+394|Podologin in Istanbul (Beylikdüzü) | Eingewachsener Zehennagel, Nagelpilz, Fußpflege | E. Didem Aksoy
+395|Podologin E. Didem Aksoy in Beylikdüzü, Istanbul: eingewachsene Zehennägel, Nagelpilz, Hühneraugen, rissige Fersen und diabetische Fußpflege. Sterile Umgebung. Termine: +90 538 742 85 95.
+396|Podologin · Beylikdüzü / Istanbul
+397|Podologin in Istanbul: <em>vertrauenswürdige, maßvolle</em> Fuß- und Nagelpflege
+398|Hygienische Beurteilung von Hühneraugen, rissigen Fersen, Nagelpilz und eingewachsenen Zehennägeln; geplante Pflege mit Rücksicht auf Ihren Komfort und ärztliche Überweisung, wenn nötig.
+399|Eingewachsene Zehennägel und Nagelspangen
+400|Eingewachsener Nagel: Korrektur <em>am Nagelbett</em>
+401|Pflege, die gesundes Nagelwachstum unterstützt, ohne die Nagelfalze zu schädigen.
+402|Zurück
+403|Folie 1
+404|Folie 2
+405|Weiter
+406|<strong>Hygiene und Sterilisation</strong>
+407|Einwegmaterial; Abläufe, die das Risiko von Kreuzinfektionen senken
+408|<strong>Angenehme Behandlung</strong>
+409|Sterile Instrumente, Ihr Komfort zuerst
+410|<strong>Klare Information</strong>
+411|Vorher, nachher und bei Bedarf ärztliche Überweisung
+412|<strong>Ärztliche Überweisung</strong>
+413|Bei Bedarf an Dermatologie, Orthopädie oder Diabetologie
+414|Was ist Podologie?
+415|Die Podologie ist ein Gesundheitsfachbereich, der den Schutz der Fußgesundheit, die Beurteilung von Haut und Nägeln der Füße sowie die Pflege bei Hornhaut, Nagelverformungen und verschiedenen Fußproblemen umfasst.
+416|Dazu gehören die podologische Beurteilung von Fußproblemen, die notwendige Pflege im Rahmen der beruflichen Befugnisse und Verantwortung sowie die Überweisung an die zuständigen Gesundheitseinrichtungen, wenn nötig.
+417|Wer kommt zu uns?
+418|Die Gründe sind vielfältig: Hühneraugen durch Schuhreibung, verdickte Haut an der Ferse, eingewachsene Nägel, verdickte oder verfärbte Nägel, Schmerzen nach dem Sport, Schwellungen oder Beschwerden in der Schwangerschaft und regelmäßige Fußkontrollen bei Diabetes.
+419|Nicht jede Beschwerde folgt demselben Ablauf: zuerst eine sichere Beurteilung, dann ein Schritt-für-Schritt-Plan, der zu Ihnen passt.
+420|<strong>Kommerzielle und medizinische Grenzen:</strong> Auf unserer Website verkaufen wir keine Produkte und versprechen keine „garantierte Heilung“; wir haben keine geschäftlichen Verbindungen zu Marken.
+421|Podologische Leistungen
+422|Individuelle podologische Pflege für Ihre Fuß- und Nagelgesundheit unter hygienischen Bedingungen.
+423|<strong>Steril</strong>
+424|Sterilisation bei jeder Behandlung
+425|Warum Podologie?
+426|Kleine Fußprobleme nicht ignorieren
+427|Kleine Probleme an Nägeln und Fußhaut können, wenn man sie vernachlässigt, zu Beschwerden werden, die den Alltag erschweren. Regelmäßige podologische Pflege unter hygienischen Bedingungen hilft, die Unversehrtheit von Haut und Nägeln zu erhalten und das Infektionsrisiko zu senken.
+428|Richtiges Nägelschneiden mit podologischen Instrumenten und Frästechnik
+429|Behandlung unter hygienischen Bedingungen mit sterilen Instrumenten
+430|Pflege gemäß der Nagelanatomie, ohne die Nagelfalze zu schädigen
+431|Ärztliche Abklärung, wenn nötig
+432|Ablauf
+433|Wie läuft Ihr Termin ab?
+434|Termin
+435|Vereinbaren Sie telefonisch, per WhatsApp oder über das Formular einen passenden Tag und eine Uhrzeit, Montag – Samstag 10:00 – 18:00. Sonntags ist geschlossen.
+436|Beurteilung
+437|Ihre Füße und Nägel, Ihre Krankengeschichte und Risikofaktoren werden beurteilt.
+438|Die Pflege erfolgt mit sterilen Instrumenten, unter hygienischen Bedingungen und mit Rücksicht auf Ihren Komfort.
+439|Nachsorge und Tipps
+440|Sie erhalten Hinweise zur Pflege zu Hause und zum Kontrollintervall.
+441|Galerie
+442|Praxis und Umgebung
+443|Eine hygienische, ordentliche und angenehme Behandlungsumgebung.
+444|Warte- / Empfangsbereich
+445|Sterilisations- und Hygienebereich
+446|Behandlungseinheit und Ausstattung
+447|Ratgeber-Artikel
+448|Allgemeine Empfehlungen; keine persönliche Diagnose oder Behandlungsanweisung.
+449|Fußgesundheit
+450|Womit sich eine Podologin befasst, wie sie sich von Ärzten und Fußpflegestudios unterscheidet und was Sie beim ersten Termin erwartet.
+451|Weiterlesen
+452|Häufige Ursachen eingewachsener Zehennägel, Fehler, die Sie zu Hause vermeiden sollten, und wann professionelle Hilfe nötig ist.
+453|Erste Anzeichen von Nagelpilz, Übertragungswege und die Rolle der podologischen Pflege neben der ärztlichen Behandlung.
+454|Patientenbewertungen
+455|Echte Bewertungen unserer Besucher finden Sie in unserem Google-Unternehmensprofil, wo Sie auch Ihre eigene Erfahrung teilen können.
+456|Google-Bewertungen ansehen
+457|Häufige Fragen
+458|Gut zu wissen
+459|Was ist eine Podologin und was macht sie?
+460|Eine Podologin ist eine Gesundheitsfachkraft, die die Gesundheit von Füßen und Nägeln beurteilt und pflegt und bei Bedarf an eine Ärztin oder einen Arzt überweist. Sie behandelt eingewachsene Zehennägel, Nagelpilz, Hühneraugen, rissige Fersen und verformte Nägel.
+461|Was ist der Unterschied zwischen Podologie und Fußpflegestudio?
+462|Die Podologie umfasst meist eine klinischere Beurteilung, die medizinische Risiken, Infektionsverdacht und chronische Erkrankungen berücksichtigt. Die Pflege erfolgt unter Beachtung der Nagelanatomie mit podologischen Instrumenten und Frästechnik, unter hygienischen Bedingungen mit sterilen Instrumenten.
+463|Wie lange dauert die erste Sitzung?
+464|Das hängt von der Beschwerde und der Behandlung ab; viele Erstbeurteilungen dauern etwa 30–60 Minuten. Für die genaue Dauer kontaktieren Sie uns.
+465|Ist die Behandlung schmerzhaft?
+466|Ziel ist ein angenehmer Ablauf; die Behandlung erfolgt kontrolliert, und wir pausieren, sobald Sie Unbehagen spüren. Die Empfindlichkeit ist individuell verschieden; Sie werden vorher informiert.
+467|Wie bereite ich mich vor?
+468|Saubere Socken und bequeme Schuhe genügen. Hilfreich ist es, uns verwendete Cremes, Salben und Medikamente mitzuteilen.
+469|Ich habe Diabetes – wann sollte ich kommen?
+470|Bei einer Wunde, Verfärbung, Schwellung, plötzlichen Schmerzen oder Taubheit lassen Sie sich ohne Aufschub untersuchen. Wie oft Routinekontrollen nötig sind, hängt von Ihrer Ärztin/Ihrem Arzt und Ihrem Risikoprofil ab.
+471|Ist podologische Pflege in der Schwangerschaft möglich?
+472|Ja. Regelmäßige podologische Pflege hilft, die Schwangerschaft trotz Mehrbelastung der Füße, Schwellungen und trockener Fersen angenehmer zu gestalten.
+473|Was kostet eine Behandlung bei der Podologin?
+474|Der Preis hängt von Ihrer Beschwerde, der Art der Pflege und der Anzahl der Sitzungen ab. Nach der ersten Beurteilung erhalten Sie eine klare Auskunft. Aktuelle Preise erfahren Sie telefonisch oder per WhatsApp.
+475|Wie viele Sitzungen sind nötig?
+476|Vorbeugende Pflege ist meist in einer Sitzung erledigt. Bei eingewachsenen Zehennägeln, Nagelpilz oder verformten Nägeln kann ein Nachsorgeplan über mehrere Sitzungen nötig sein; der Plan wird nach der Beurteilung erklärt.
+477|Termin absagen
+478|Wenn Sie Ihren Termin nicht wahrnehmen können, sagen Sie bitte mindestens einen Werktag vorher ab.
+479|Datenschutzhinweis und Cookie-Richtlinie | Podologin E. Didem Aksoy
+480|Datenschutzhinweis zum Schutz personenbezogener Daten und Informationen zu den Cookies auf dieser Website.
+481|Datenschutz
+482|Informationen nach dem türkischen Datenschutzgesetz Nr. 6698 (KVKK).
+483|Verantwortliche Stelle
+484|E. Didem Aksoy — Büyükşehir Mahallesi, Cumhuriyet Caddesi, Ekinoks Rezidans E1 Blok, Kat: 3, Daire: 107, Beylikdüzü / İstanbul. Kontakt: +90 (538) 742 85 95,
+485|Verarbeitete personenbezogene Daten und Zwecke
+486|Identitäts- und Kontaktdaten (Name, Telefon, E-Mail): zur Terminvereinbarung und Kommunikation mit Ihnen.
+487|Notizen, die Sie im Terminformular angeben: zur Prüfung Ihrer Anfrage.
+488|Aufgrund gesetzlicher Pflichten erforderliche Angaben: Einhaltung der einschlägigen Vorschriften.
+489|Rechtsgrundlage und Erhebungsweg
+490|Ihre personenbezogenen Daten werden über das Website-Formular, Telefon, WhatsApp und E-Mail erhoben und auf den in Art. 5 KVKK genannten Rechtsgrundlagen verarbeitet: unmittelbarer Zusammenhang mit dem Abschluss eines Vertrags und Ihre ausdrückliche Einwilligung.
+491|Weitergabe
+492|Ihre personenbezogenen Daten werden außer bei gesetzlicher Verpflichtung nicht an Dritte weitergegeben. Die Server von WhatsApp- und E-Mail-Anbietern können sich im Ausland befinden.
+493|Ihre Rechte
+494|Anträge zu Ihren Rechten nach Art. 11 KVKK können Sie schriftlich an die oben genannte Adresse, per E-Mail an
+495|oder über +90 (538) 742 85 95 richten.
+496|Cookies und Webanalyse
+497|Cookies, die für den Betrieb der Website nicht erforderlich sind, werden ohne Ihre Einwilligung nicht verwendet. Google Analytics (Google LLC) läuft nur, wenn Sie im Cookie-Hinweis „Akzeptieren“ wählen, um die Besucherzahl und die gelesenen Seiten zu verstehen. Dieses Tool kann Daten wie eine gekürzte IP-Adresse sowie Browser- und Geräteinformationen verarbeiten; diese Daten können an Server im Ausland übermittelt werden. Sie können Ihre Einwilligung jederzeit durch Löschen der Browser-Cookies widerrufen; der Hinweis wird dann erneut angezeigt. Schriften und Bilder werden von unserem eigenen Server geladen.
+498|Diabetischer Fuß: Tägliche Pflege richtig gemacht | Podologin E. Didem Aksoy
+499|Tägliche Kontrolle, Waschen und Abtrocknen, Eincremen, Nägelschneiden und Schuhwahl beim diabetischen Fuß. Bei welchen Anzeichen sofort zum Arzt?
+500|Diabetischer Fuß: So gelingt die tägliche Pflege
+501|Eine Einführung in tägliche Kontrolle, Waschen und Abtrocknen mit lauwarmem Wasser und richtiges Eincremen.
+502|Diabetes kann mit der Zeit Nerven und Durchblutung in den Füßen beeinträchtigen. Bei vermindertem Gefühl können ein kleiner Schnitt, eine Blase oder ein Hühnerauge unbemerkt größer werden. Daher ist tägliche Fußpflege für Menschen mit Diabetes der wirksamste Weg, vorzubeugen, bevor eine Wunde entsteht.
+503|Jeden Tag
+504|<strong>Kontrolle:</strong> Untersuchen Sie Ihre Füße täglich, auch Sohlen und Zehenzwischenräume; nutzen Sie einen Spiegel oder bitten Sie jemanden um Hilfe, wenn Sie sie nicht sehen können.
+505|<strong>Waschen:</strong> Mit lauwarmem Wasser waschen; die Temperatur mit Hand oder Ellbogen prüfen. Die Füße nicht lange einweichen.
+506|<strong>Abtrocknen:</strong> Besonders die Zehenzwischenräume mit einem weichen Handtuch gründlich abtrocknen.
+507|<strong>Eincremen:</strong> Fersen und Sohlen eincremen, nicht zwischen den Zehen.
+508|<strong>Socken:</strong> Saubere, nahtlose, nicht einschnürende Socken tragen.
+509|Was Sie vermeiden sollten
+510|Barfußlaufen oder Wärmflasche bzw. Heizgerät nah an die Füße bringen
+511|Hühneraugen selbst mit Rasierklinge, Säurepflaster oder Hühneraugenmittel entfernen
+512|Nägel tief in die Ecken schneiden
+513|Nagel- und Hühneraugenpflege
+514|Nägel gerade schneiden und die Ecken leicht feilen. Bei Sehproblemen, vermindertem Gefühl oder dicken Nägeln sollten Nägelschneiden und Hühneraugenpflege unter sterilen Bedingungen von einer Podologin durchgeführt werden.
+515|Sofort zur Ärztin / zum Arzt
+516|Wenn Sie eine Wunde, Farbveränderung (Rötung, Blau- oder Schwarzfärbung), Schwellung, Überwärmung, Sekret oder plötzliche Schmerzen am Fuß bemerken, gehen Sie ohne zu warten zur Ärztin oder zum Arzt. Halten Sie sich bei regelmäßigen Fußuntersuchungen an das empfohlene Kontrollintervall.
+517|Dieser Artikel dient nur der allgemeinen Information; er ist keine persönliche Diagnose oder Behandlungsanweisung.
+518|Beurteilung erhalten
+519|Vereinbaren Sie eine podologische Beurteilung, bevor das Problem größer wird.
+520|Weitere Artikel
+521|de
+522|Die richtigen Schuhe wählen: Tipps für gesunde Füße | Podologin E. Didem Aksoy
+523|Zehenraum, Fersenhalt, Sohle und die richtige Größe: Worauf Sie bei der Schuhwahl für gesunde Füße achten sollten und häufige Fehler.
+524|Die richtigen Schuhe wählen: Tipps für gesunde Füße
+525|Praktische Hinweise zu genügend Zehenraum, Fersenhalt und stabiler Sohle.
+526|Fußgesunde Schuhe auswählen
+527|Hinter vielen Fußproblemen wie Hühneraugen, eingewachsenen Zehennägeln und Fersenschmerzen stecken falsche Schuhe. Der richtige Schuh stützt die natürliche Form des Fußes, ohne ihn einzuengen.
+528|Worauf Sie beim Schuhkauf achten sollten
+529|<strong>Zehenraum:</strong> Die Zehen sollten sich frei bewegen können; zwischen der längsten Zehe und der Schuhspitze sollte etwa eine Fingerbreite Platz sein.
+530|<strong>Breite:</strong> Die breiteste Stelle des Fußes darf nicht eingeengt werden; schmale, spitze Modelle können eingewachsene Nägel und Hühneraugen fördern.
+531|<strong>Fersenhalt:</strong> Die Fersenkappe sollte die Ferse umschließen, der Fuß darf im Schuh nicht rutschen.
+532|<strong>Sohle:</strong> Wählen Sie eine stoßdämpfende, rutschfeste und nicht zu dünne Sohle.
+533|<strong>Absatzhöhe:</strong> Für den Alltag ist ein Absatz von 2–4 cm für die meisten Menschen bequem.
+534|Tipps für Anprobe und Kauf
+535|Da die Füße im Laufe des Tages anschwellen, probieren Sie Schuhe am Nachmittag an.
+536|Probieren Sie beide Schuhe mit den Socken an, die Sie tragen werden, und laufen Sie im Geschäft.
+537|Kaufen Sie keine drückenden Schuhe in der Annahme, dass sie sich „mit der Zeit weiten“.
+538|Bei Diabetes tasten Sie das Schuhinnere vor dem Anziehen mit der Hand ab.
+539|Die richtigen Socken
+540|Wählen Sie Baumwoll- oder feuchtigkeitsableitende Socken und wechseln Sie sie täglich. Beim Sport Sportsocken mit nicht reibenden Nähten tragen.
+541|Ratgeber Fußgesundheit | Podologin E. Didem Aksoy, Istanbul
+542|Ratgeber-Artikel einer Podologin: was eine Podologin macht, eingewachsene Zehennägel, Nagelpilz, rissige Fersen, Hühneraugen und diabetische Fußpflege.
+543|Ratgeber-Artikel einer Podologin zur täglichen Pflege beim diabetischen Fuß, zur richtigen Schuhwahl und zur Vorbeugung von Hühneraugen.
+544|Ursachen rissiger Fersen, richtige Pflege zu Hause und wann professionelle Hilfe nötig ist.
+545|Ursachen der oft verwechselten Hühneraugen und Warzen, wie sie sich unterscheiden und wo Sie Hilfe finden.
+546|Reibung und Druck in den Griff bekommen; wann ist eine fachliche Beurteilung nötig?
+547|Hühneraugen: Ursachen und Vorbeugung | Podologin E. Didem Aksoy
+548|Die Rolle von Reibung und Druck bei Hühneraugen, Möglichkeiten der Vorbeugung, was Sie zu Hause vermeiden sollten und wann eine fachliche Beurteilung nötig ist.
+549|Hühneraugen: Wie entstehen sie und wie beugt man vor?
+550|Ein Hühnerauge ist eine Verdickung der Haut, mit der sie sich gegen wiederholten Druck und Reibung schützt. Es tritt meist auf den Zehen, zwischen den Zehen und an den belasteten Stellen der Fußsohle auf.
+551|Die wichtigsten Ursachen
+552|Enge, harte oder schlecht sitzende Schuhe
+553|Fußfehlstellungen wie Hammerzehe oder Hallux valgus (Ballenzeh)
+554|Gangbild und ungleichmäßige Lastverteilung auf der Sohle
+555|Schuhe ohne Socken tragen
+556|So verringern Sie Hühneraugen
+557|Wählen Sie gut passende Schuhe mit breitem Zehenraum.
+558|Schützen Sie Druckstellen mit Silikonpolstern und Zehenspreizern.
+559|Cremen Sie Ihre Haut regelmäßig ein.
+560|Lassen Sie bei Bedarf ärztlich prüfen, ob Einlagen sinnvoll sind.
+561|Was Sie zu Hause vermeiden sollten
+562|Säurehaltige Hühneraugenpflaster und tiefes Schneiden erhöhen das Risiko von Wunden und Infektionen, besonders bei Diabetes oder Durchblutungsstörungen. Versuchen Sie nicht, ein Hühnerauge mit Rasierklinge oder Schere zu entfernen.
+563|In der podologischen Pflege wird die verhornte Haut mit sterilen Instrumenten kontrolliert abgetragen, ein vorhandener Hühneraugenkern entfernt und es werden Tipps zur Druckentlastung gegeben. Da Hühneraugen wiederkommen können, solange die Ursache besteht, gehören regelmäßige Pflege und passende Schuhe zusammen.
+564|Wenn Rötung, Überwärmung, Sekret oder Schmerzen zunehmen, suchen Sie ohne Aufschub Hilfe.
+565|Hühnerauge oder Warze – was ist der Unterschied? | Podologin E. Didem Aksoy
+566|Wie erkennt man, ob eine harte Stelle am Fuß ein Hühnerauge oder eine Warze ist? Ursachen, Unterschiede im Aussehen und an wen Sie sich jeweils wenden.
+567|Hühnerauge oder Warze – was ist der Unterschied?
+568|Harte, schmerzhafte Stellen an der Fußsohle werden oft für „Hühneraugen“ gehalten, manche sind aber Warzen. Da Ursache und Pflege verschieden sind, ist die Unterscheidung wichtig.
+569|Ein Hühnerauge ist eine Hautverdickung gegen wiederholten Druck und Reibung. Es ist nicht ansteckend. Es entsteht meist dort, wo der Schuh drückt oder die meiste Last auf der Sohle liegt. In der Mitte kann ein harter Kern sitzen; Druck von oben schmerzt.
+570|Warze
+571|Eine Warze ist eine durch humane Papillomviren (HPV) verursachte Hautwucherung und ansteckend. Man kann sie sich in Gemeinschaftsbereichen wie Schwimmbädern und Duschen holen. An der Oberfläche können kleine schwarze Punkte (Kapillaren) sichtbar sein, die normalen Hautlinien sind über der Warze unterbrochen. Meist schmerzt sie bei seitlichem Zusammendrücken.
+572|Die Unterschiede kurz gefasst
+573|<strong>Ursache:</strong> Hühneraugen entstehen durch Druck und Reibung, Warzen durch ein Virus.
+574|<strong>Ansteckung:</strong> Hühneraugen sind nicht ansteckend, Warzen schon.
+575|<strong>Aussehen:</strong> Warzen können schwarze Punkte haben, die Hautlinien sind unterbrochen.
+576|<strong>Schmerz:</strong> Hühneraugen schmerzen eher bei Druck von oben, Warzen bei seitlichem Zusammendrücken.
+577|An wen sollten Sie sich wenden?
+578|Bei Hühneraugen trägt die podologische Pflege die verhornte Haut kontrolliert ab und gibt Tipps zur Druckentlastung. Bei Verdacht auf eine Warze wenden Sie sich zur Diagnose und Behandlung an eine Dermatologin oder einen Dermatologen. Wenn Sie unsicher sind, wird dies bei der Beurteilung geklärt und Sie werden bei Bedarf ärztlich weiterverwiesen.
+579|Menschen mit Diabetes sollten Hühneraugen oder Warzen nicht zu Hause mit ätzenden Mitteln, Säurepflastern oder Schneidwerkzeugen behandeln.
+580|Was ist eine Podologin und was macht sie? Wann sollte man hingehen? | E. Didem Aksoy
+581|Wer ist eine Podologin, welche Probleme behandelt sie, und wie unterscheidet sie sich von Dermatologen und Fußpflegestudios? Wann sollten Sie hingehen und was passiert beim ersten Termin?
+582|Was ist eine Podologin und was macht sie? Wann sollte man hingehen?
+583|Eine Podologin ist eine Gesundheitsfachkraft, die die Gesundheit von Haut und Nägeln der Füße beurteilt und pflegt. In der Türkei wird Podologie in zweijährigen Studiengängen (Associate Degree) an Universitäten gelehrt. Eine Podologin stellt keine Diagnosen und verschreibt keine Medikamente; sie führt die mechanische Pflege an Füßen und Nägeln durch und überweist bei erkennbarem Risiko an eine Ärztin oder einen Arzt.
+584|Mit welchen Problemen befasst sich eine Podologin?
+585|Eingewachsene Zehennägel und Nagelkorrekturspangen
+586|Mechanische Reinigung und Abtragen pilzbefallener Nägel
+587|Verdickte, verformte Nägel
+588|Hühneraugen und verhornte Haut (Hyperkeratose)
+589|Rissige Fersen
+590|Regelmäßige, vorbeugende Fußpflege bei Diabetes
+591|Fußpflege für Sportler und in der Schwangerschaft
+592|Podologin, Dermatologe und Fußpflegestudio: die Unterschiede
+593|Eine Dermatologin bzw. ein Dermatologe ist ärztlich tätig, diagnostiziert Haut- und Nagelerkrankungen und beginnt bei Bedarf eine medikamentöse Behandlung. Die Podologin arbeitet auf der pflegerischen Seite, die diese Behandlung unterstützt; indem sie zum Beispiel einen verpilzten Nagel dünner macht, kann sie die Wirkung des Medikaments erleichtern. Fußpflegestudios bieten meist kosmetische Pediküre an. In der podologischen Pflege wird die Nagelanatomie beachtet, es werden sterile Instrumente und Einwegmaterial verwendet und Risiken wie Diabetes oder Durchblutungsstörungen berücksichtigt.
+594|Wann sollten Sie zur Podologin gehen?
+595|Wenn am Nagelrand Schmerzen, Rötung oder Schwellung beginnen
+596|Wenn Sie Verfärbung, Verdickung oder Bröckeln eines Nagels bemerken
+597|Wenn ein Hühnerauge beim Gehen zu schmerzen beginnt
+598|Bei Diabetes zur regelmäßigen Kontrolle, auch ohne Beschwerden
+599|Wenn Sie Ihre Nägel nicht mehr sicher selbst schneiden können (höheres Alter, Sehprobleme usw.)
+600|Bei Sekret, sich ausbreitender Rötung, Fieber oder einer offenen Wunde am diabetischen Fuß sollten Sie zuerst ärztliche Hilfe suchen.
+601|Was passiert beim ersten Termin?
+602|Sie werden nach Ihren Beschwerden, Medikamenten und chronischen Erkrankungen gefragt, und Ihre Füße und Nägel werden untersucht. Danach erfolgt die passende Pflege, und Sie erfahren, worauf Sie zu Hause achten sollten. Viele Erstbeurteilungen dauern 30–60 Minuten.
+603|Eingewachsener Zehennagel: Ursachen und was Sie zu Hause vermeiden sollten | Podologin
+604|Warum wachsen Zehennägel ein und welche Anzeichen gibt es? Häufige Fehler zu Hause, wann zur Podologin oder zum Arzt, und was eine Nagelspange ist.
+605|Eingewachsener Zehennagel: Ursachen und was Sie zu Hause vermeiden sollten
+606|Ein eingewachsener Zehennagel entsteht, wenn sich der Nagelrand in die umliegende Haut gräbt. Am häufigsten ist die Großzehe betroffen. Er beginnt mit leichter Empfindlichkeit; vernachlässigt kann er zu Rötung, Schwellung und Entzündung führen.
+607|Häufige Ursachen
+608|Den Nagel an den Ecken rund oder zu kurz schneiden
+609|Schuhe mit engem Zehenbereich oder zu kleine Schuhe, häufiges Tragen hoher Absätze
+610|Stöße gegen den Nagel, wiederholter Druck beim Sport
+611|Angeboren stark gewölbter Nagel
+612|Starkes Schwitzen der Füße und aufgeweichte Haut
+613|Anzeichen
+614|Schmerzen, Druckempfindlichkeit, Rötung und Schwellung am Nagelrand. Später können sich Sekret und überschießendes Gewebe (Granulation) am Nagelrand bilden.
+615|Die eingewachsene Ecke tief mit Schere oder Pinzette herausschneiden
+616|Watte oder harte Gegenstände unter den Nagelrand stopfen
+617|Mit unsterilen Instrumenten arbeiten
+618|Bei Sekret oder sich ausbreitender Rötung weiter abwarten
+619|Solche Versuche führen oft dazu, dass der Nagel beim Nachwachsen tiefer einwächst und das Infektionsrisiko steigt.
+620|Podologische Pflege und Nagelkorrekturspange
+621|In der podologischen Pflege wird der eingewachsene Nagelrand mit sterilen Instrumenten entlastet und der Nagel richtig geformt. Bei wiederkehrenden Fällen können spezielle Spangen- oder Streifensysteme auf dem Nagel helfen, seine Wölbung mit der Zeit zu korrigieren. Die Methode erfolgt ohne Entfernung des Nagels; wie viele Sitzungen nötig sind, hängt vom Nagel ab und wird nach der Beurteilung erklärt.
+622|Wann sollten Sie zum Arzt?
+623|Bei deutlichem Sekret, Fieber, entlang der Zehe ausbreitender Rötung oder Risikofaktoren wie Diabetes suchen Sie zuerst ärztliche Hilfe. Podologische Pflege ersetzt nicht die Behandlung einer Infektion.
+624|Vorbeugung
+625|Nägel gerade schneiden, Ecken leicht feilen und nicht zu kurz schneiden.
+626|Schuhe mit breitem Zehenraum wählen, die zu Ihren Füßen passen.
+627|Füße trocken halten und Baumwollsocken tragen.
+628|Nagelpilz erkennen und Übertragung verstehen | Podologin E. Didem Aksoy
+629|Erste Anzeichen von Nagelpilz (Onychomykose), Übertragungswege, wer häufiger betroffen ist und welche Rolle podologische Pflege bei der Behandlung spielt.
+630|Nagelpilz: Wie erkennt man ihn und wie wird er übertragen?
+631|Nagelpilz (Onychomykose) ist eine Pilzinfektion von Nagel und Nagelbett. An den Zehennägeln ist er viel häufiger als an den Fingernägeln und verläuft meist langsam.
+632|Erste Anzeichen
+633|Weiß-gelbe Flecken an der Spitze oder am Rand des Nagels
+634|Verdickung und Mattwerden des Nagels
+635|Ablagerungen unter dem Nagel, Bröckeln und Brechen
+636|Formveränderung des Nagels, manchmal leichter Geruch
+637|Nicht jede Verfärbung ist ein Pilz; Schuppenflechte, Verletzungen und andere Ursachen können ähnlich aussehen. Für eine sichere Diagnose sind eine ärztliche Untersuchung und bei Bedarf ein Labortest nötig.
+638|Wie wird Nagelpilz übertragen?
+639|Barfußlaufen in feuchten Gemeinschaftsbereichen wie Schwimmbad, Fitnessstudio und Hamam
+640|Gemeinsame Nutzung von Handtüchern, Hausschuhen und Schuhen
+641|Pediküre mit unsterilisierten Instrumenten
+642|Übergreifen von Fußpilz (zwischen den Zehen) auf den Nagel
+643|Wer ist häufiger betroffen?
+644|Häufiger betroffen sind ältere Menschen, Menschen mit Diabetes oder Durchblutungsstörungen, Menschen mit geschwächtem Immunsystem, Menschen mit stark schwitzenden Füßen und Sportler.
+645|Podologische Pflege während der Behandlung
+646|Nagelpilz wird ärztlich diagnostiziert und medikamentös behandelt. Die podologische Pflege unterstützt diesen Prozess: Der verdickte Nagel wird mit der Frästechnik abgetragen und mechanisch gereinigt. So wird der Nagel angenehmer und aufgetragene Medikamente können ihn leichter erreichen. Da ein Nagel Monate braucht, um vollständig nachzuwachsen, sind regelmäßige Kontrollen wichtig.
+647|Tipps zur Vorbeugung
+648|In Gemeinschaftsbereichen Badeschuhe tragen, Handtücher und Hausschuhe nicht teilen.
+649|Füße gründlich abtrocknen, besonders zwischen den Zehen.
+650|Schuhe auslüften lassen und Socken täglich wechseln.
+651|Darauf achten, dass die Pediküre mit sterilen Instrumenten erfolgt.
+652|Rissige Fersen: Ursachen und Vorbeugung | Podologin E. Didem Aksoy
+653|Ursachen rissiger Fersen, Risiken tiefer Risse, Tipps für die Pflege zu Hause und wie podologische Pflege hilft.
+654|Rissige Fersen: Ursachen und Vorbeugung
+655|Rissige Fersen sind Spalten, die entstehen, wenn die Fersenhaut austrocknet, verdickt und ihre Elastizität verliert. Oberflächliche Risse sind meist ein kosmetisches Problem; tiefe Risse können beim Gehen schmerzen, bluten und ein Infektionsrisiko darstellen.
+656|Häufige Ursachen
+657|Trockene Haut, zu wenig Pflege
+658|Langes Gehen in offenen Hausschuhen und Sandalen
+659|Langes Stehen, Übergewicht
+660|Häufiges und langes Waschen der Füße mit heißem Wasser
+661|Erkrankungen wie Diabetes, Schilddrüsenerkrankungen, Ekzeme und Schuppenflechte
+662|Tipps für die Pflege zu Hause
+663|Füße mit lauwarmem Wasser waschen und gründlich abtrocknen.
+664|Täglich, am besten abends, eine harnstoffhaltige (Urea-)Creme verwenden.
+665|Harte Haut nicht mit Rasierklinge oder Messer schneiden; das kann tiefe Wunden verursachen.
+666|Stützende Schuhe mit gutem Fersenhalt wählen.
+667|In der podologischen Pflege wird verdickte, verhornte Haut mit sterilen Instrumenten kontrolliert abgetragen und die Rissränder werden geglättet. So wirkt die Pflegecreme besser, und es wird versucht, ein Vertiefen der Risse zu verhindern. Wie oft eine Behandlung nötig ist, hängt vom Hautzustand ab.
+668|Wann sollten Sie zum Arzt?
+669|Wenn ein Riss blutet, nässt oder gerötet ist oder wenn Sie Diabetes haben, nehmen Sie ihn ernst; eine ärztliche Beurteilung ist nötig.
+670|Mit Ihrer Einwilligung verwenden wir Analyse-Cookies, um unsere Website zu verbessern. Details:
+671|Datenschutz- und Cookie-Richtlinie
+672|Akzeptieren
+673|Ablehnen
+674|Cookie-Hinweis
+675|Hallo, meine Terminanfrage:
+676|Name
+677|Telefon
+678|Wunschtermin
+679|Nachricht
+680|Einwilligung in Werbenachrichten
+681|Ja
+682|Nein
+683|Terminanfrage

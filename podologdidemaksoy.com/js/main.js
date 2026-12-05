@@ -17,11 +17,19 @@ function _t(k,d){return I18N[k]||d;}
     sl.querySelector('.sl-prev').onclick=function(){go(i-1);};sl.querySelector('.sl-next').onclick=function(){go(i+1);};go(0);}
   var f=document.getElementById('randevu-form'); if(!f) return; var via='wa';
   f.querySelectorAll('[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.dataset.via;});});
+  var dl=f.elements['dil'],li={tr:0,en:1,de:2,ru:3,ar:4}[(document.documentElement.lang||'tr').slice(0,2)];if(dl&&li!=null)dl.selectedIndex=li;
+  var sync=function(){f.querySelectorAll('[data-other]').forEach(function(o){var w=document.getElementById(o.dataset.other);if(!w)return;var on=o.tagName==='OPTION'?o.selected:o.checked;w.hidden=!on;});};
+  f.addEventListener('change',sync);sync();
   f.addEventListener('submit',function(ev){ev.preventDefault();
     if(!f.checkValidity()){f.reportValidity();return;}
     var v=function(n){return (f.elements[n].value||'').trim();};
-    var m=_t('msg_head','Merhaba, randevu talebim:')+'\n\n'+_t('msg_name','Ad Soyad')+': '+v('ad')+'\n'+_t('msg_tel','Telefon')+': '+v('tel');
-    if(v('hizmet'))m+='\n'+_t('msg_svc','Hizmet')+': '+v('hizmet'); if(v('zaman'))m+='\n'+_t('msg_time','Tercih')+': '+v('zaman'); if(v('not'))m+='\n'+_t('msg_note','Not')+': '+v('not');
+    var m=_t('msg_head','Merhaba, randevu talebim:')+'\n';
+    f.querySelectorAll('[data-q]').forEach(function(q){if(q.hidden)return;
+      var l=q.querySelector('legend,label');if(!l)return;var k=l.textContent.replace(/[\s*:]+$/,'').trim(),val='';
+      var cs=q.querySelectorAll('input[type=checkbox]');
+      if(cs.length){var a=[];cs.forEach(function(c){if(c.checked){var t=q.querySelector('label[for="'+c.id+'"]');a.push(t?t.textContent.trim():'');}});val=a.join(', ');}
+      else{var e=q.querySelector('select,input,textarea');if(!e)return;val=e.tagName==='SELECT'?(e.value?e.options[e.selectedIndex].text:''):e.value.trim();}
+      if(val)m+='\n'+k+(/[?؟]$/.test(k)?' ':': ')+val;});
     m+='\n'+_t('msg_eti','Ticari ileti onayı')+': '+(f.elements['eti'].checked?_t('yes','Evet'):_t('no','Hayır'));
     if(via==='wa'){window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener');}
     else if(via==='sms'){location.href='sms:'+f.dataset.tel+'?body='+encodeURIComponent(m);}

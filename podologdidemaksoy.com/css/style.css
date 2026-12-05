@@ -271,6 +271,13 @@ section { padding: 5rem 0; }
 .check { display: flex; gap: .6rem; align-items: flex-start; font-size: .86rem; color: var(--ink-soft); }
 .check input { width: auto; margin-top: .3rem; }
 .check label { font-weight: 400; font-size: .86rem; margin: 0; }
+.form fieldset.opts { border: 1px solid rgba(18, 48, 47, .15); border-radius: 12px; padding: .8rem .95rem 1rem; margin: 0; min-width: 0; }
+.form legend { font-weight: 600; font-size: .88rem; padding: 0 .35rem; }
+.opts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .55rem 1rem; margin-bottom: .4rem; }
+.opts-grid .check { align-items: center; }
+.opts-grid .check input { margin-top: 0; width: 20px; height: 20px; accent-color: var(--teal); }
+.opts-grid .check label { font-size: .9rem; color: var(--ink); }
+.form [hidden] { display: none !important; }
 .form-hint { font-size: .8rem; color: var(--ink-soft); margin: 0; }
 
 /* ---------- Footer ---------- */

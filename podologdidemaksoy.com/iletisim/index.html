@@ -34,7 +34,7 @@
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:locale:alternate" content="ar_AR">
 <!-- /i18n-head -->
-<link rel="stylesheet" href="/css/style.css?v=48cfde59">
+<link rel="stylesheet" href="/css/style.css?v=4cb8dd8d">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["MedicalBusiness", "LocalBusiness"], "@id": "https://podologdidemaksoy.com/#isletme", "name": "Podolog E. Didem Aksoy", "description": "Beylikdüzü'nde podolojik ayak ve tırnak bakımı: tırnak batması, tırnak mantarı, nasır, topuk çatlağı, diyabetik ayak bakımı.", "url": "https://podologdidemaksoy.com/", "logo": "https://podologdidemaksoy.com/images/logo.png", "image": "https://podologdidemaksoy.com/images/og-image.jpg", "telephone": "+905387428595", "email": "info@podologdidemaksoy.com", "medicalSpecialty": "Podiatric", "address": {"@type": "PostalAddress", "streetAddress": "Büyükşehir Mah. Cumhuriyet Cad. Ekinoks Rezidans E1 Blok Kat: 3 Daire: 107", "addressLocality": "Beylikdüzü", "addressRegion": "İstanbul", "addressCountry": "TR"}, "areaServed": ["Beylikdüzü", "Esenyurt", "Büyükçekmece", "Avcılar", "İstanbul"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "18:00"}], "founder": {"@type": "Person", "name": "E. Didem Aksoy", "jobTitle": "Podolog"}, "knowsAbout": ["Podoloji", "Ayak bakımı", "Tırnak batması", "Tırnak mantarı", "Nasır", "Topuk çatlağı", "Diyabetik ayak bakımı"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Anasayfa", "item": "https://podologdidemaksoy.com/"}, {"@type": "ListItem", "position": 2, "name": "İletişim ve Randevu", "item": "https://podologdidemaksoy.com/iletisim/"}]}</script>
@@ -89,12 +89,24 @@
     <h2>Randevu talep formu</h2>
     <form class="form" id="randevu-form" data-mail="info@podologdidemaksoy.com" data-wa="905387428595" data-tel="+905387428595" novalidate>
       <div class="form-row">
-        <div><label for="f-ad">Ad Soyad *</label><input id="f-ad" name="ad" required autocomplete="name"></div>
-        <div><label for="f-tel">Telefon *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
+        <div data-q><label for="f-ad">Ad Soyad *</label><input id="f-ad" name="ad" required autocomplete="name"></div>
+        <div data-q><label for="f-tel">Telefon *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
       </div>
-      <div><label for="f-hizmet">Hizmet</label><select id="f-hizmet" name="hizmet"><option value="">Seçiniz</option><option>Koruyucu Ayak Bakımı</option><option>Diyabetik Ayak Bakımı</option><option>Tırnak Batması ve Tel Uygulamaları</option><option>Tırnak Mantarı</option><option>Topuk Çatlağı</option><option>Sporcu Ayak Bakımı</option><option>Gebe Ayak Bakımı</option><option>Nasır Bakımı</option><option>Deforme Tırnak Bakımı</option></select></div>
-      <div><label for="f-zaman">Tercih edilen gün / saat</label><input id="f-zaman" name="zaman" placeholder="Örn. Salı öğleden sonra"></div>
-      <div><label for="f-not">Notunuz</label><textarea id="f-not" name="not" placeholder="Şikayetinizi kısaca yazabilirsiniz"></textarea></div>
+      <div data-q><label for="f-hizmet">Hizmet</label><select id="f-hizmet" name="hizmet"><option value="">Seçiniz</option><optgroup label="Ayak bakımı"><option>Koruyucu Ayak Bakımı</option><option>Diyabetik Ayak Bakımı</option><option>Gebe Ayak Bakımı</option><option>Sporcu Ayak Bakımı</option><option>Yaşlılar İçin Ayak Bakımı</option></optgroup><optgroup label="Tırnak sorunları"><option>Tırnak Batması</option><option>Tırnak Teli Uygulaması</option><option>Tırnak Mantarı</option><option>Kalınlaşmış / Deforme Tırnak</option><option>Tırnak Kesimi ve Şekillendirme</option></optgroup><optgroup label="Cilt ve topuk"><option>Topuk Çatlağı</option><option>Nasır Bakımı</option><option>Ayak Tabanında Sertleşme</option><option>Ayak Terlemesi ve Koku</option></optgroup><optgroup label="Diğer"><option>Ne gerektiğinden emin değilim, değerlendirme istiyorum</option><option>Kontrol randevusu</option><option data-other="w-hizmet-diger">Diğer (lütfen yazınız)</option></optgroup></select></div>
+      <div data-q hidden id="w-hizmet-diger"><label for="f-hizmet-diger">Hangi konuda destek istiyorsunuz?</label><input id="f-hizmet-diger" name="hizmet_diger" placeholder="Örn. ayakta ağrı, kabarcık, renk değişikliği"></div>
+      <div class="form-row">
+        <div data-q><label for="f-ziyaret">Ziyaret türü</label><select id="f-ziyaret" name="ziyaret"><option value="">Seçiniz</option><option>İlk kez geleceğim</option><option>Daha önce geldim</option></select></div>
+        <div data-q><label for="f-sure">Şikayetiniz ne zamandır var?</label><select id="f-sure" name="sure"><option value="">Seçiniz</option><option>Şikayetim yok, rutin bakım</option><option>1 haftadan kısa</option><option>1–4 hafta</option><option>1–6 ay</option><option>6 aydan uzun</option></select></div>
+      </div>
+      <fieldset class="opts" data-q><legend>Varsa işaretleyiniz</legend><div class="opts-grid"><div class="check"><input type="checkbox" id="f-durum-0" name="durum"><label for="f-durum-0">Ağrı</label></div><div class="check"><input type="checkbox" id="f-durum-1" name="durum"><label for="f-durum-1">Kızarıklık veya şişlik</label></div><div class="check"><input type="checkbox" id="f-durum-2" name="durum"><label for="f-durum-2">Akıntı veya iltihap</label></div><div class="check"><input type="checkbox" id="f-durum-3" name="durum"><label for="f-durum-3">Diyabet</label></div><div class="check"><input type="checkbox" id="f-durum-4" name="durum"><label for="f-durum-4">Kan sulandırıcı ilaç kullanımı</label></div><div class="check"><input type="checkbox" id="f-durum-5" name="durum"><label for="f-durum-5">Gebelik</label></div></div><p class="form-hint">İsteğe bağlıdır. Sağlık bilgisi paylaşmak istemezseniz boş bırakabilirsiniz; randevuda birlikte konuşuruz.</p></fieldset>
+      <fieldset class="opts" data-q><legend>Sormak istedikleriniz</legend><div class="opts-grid"><div class="check"><input type="checkbox" id="f-soru-0" name="soru"><label for="f-soru-0">Uygun gün ve saatler</label></div><div class="check"><input type="checkbox" id="f-soru-1" name="soru"><label for="f-soru-1">İşlem süresi ve seans sayısı</label></div><div class="check"><input type="checkbox" id="f-soru-2" name="soru"><label for="f-soru-2">Randevu öncesi hazırlık</label></div><div class="check"><input type="checkbox" id="f-soru-3" name="soru"><label for="f-soru-3">Ücret bilgisi</label></div><div class="check"><input type="checkbox" id="f-soru-4" name="soru" data-other="w-soru-diger"><label for="f-soru-4">Diğer soru</label></div></div></fieldset>
+      <div data-q hidden id="w-soru-diger"><label for="f-soru-diger">Sorunuz</label><input id="f-soru-diger" name="soru_diger" placeholder="Sorunuzu kısaca yazınız"></div>
+      <div class="form-row">
+        <div data-q><label for="f-zaman">Tercih edilen gün / saat</label><input id="f-zaman" name="zaman" placeholder="Örn. Salı öğleden sonra"></div>
+        <div data-q><label for="f-dil">İletişim dili</label><select id="f-dil" name="dil"><option>Türkçe</option><option>English</option><option>Deutsch</option><option>Русский</option><option>العربية</option><option data-other="w-dil-diger">Diğer</option></select></div>
+      </div>
+      <div data-q hidden id="w-dil-diger"><label for="f-dil-diger">Dil</label><input id="f-dil-diger" name="dil_diger"></div>
+      <div data-q><label for="f-not">Notunuz</label><textarea id="f-not" name="not" placeholder="Şikayetinizi kısaca yazabilirsiniz"></textarea></div>
       <div class="check"><input type="checkbox" id="f-kvkk" required><label for="f-kvkk"><a href="/kvkk/" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum; randevu/iletişim talebim için kişisel verilerimin işlenmesini kabul ediyorum. Bu onay tıbbi kayıt oluşturmaz. *</label></div>
       <div class="check"><input type="checkbox" id="f-eti" name="eti"><label for="f-eti">Tarafıma ticari elektronik ileti (SMS/e-posta/WhatsApp) gönderilmesini <strong>isteğe bağlı</strong> olarak onaylıyorum. Randevu için zorunlu değildir.</label></div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap">
@@ -147,6 +159,6 @@
   <a class="f-tel" href="tel:+905387428595" aria-label="Hemen arayın"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
 </div>
 
-<script src="/js/main.js?v=ac34c38c"></script>
+<script src="/js/main.js?v=f9c6c233"></script>
 </body>
 </html>

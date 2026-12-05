@@ -34,7 +34,7 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="ru_RU">
 <!-- /i18n-head -->
-<link rel="stylesheet" href="/css/style.css?v=48cfde59">
+<link rel="stylesheet" href="/css/style.css?v=4cb8dd8d">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["MedicalBusiness", "LocalBusiness"], "@id": "https://podologdidemaksoy.com/ar/#isletme", "name": "Podolog E. Didem Aksoy", "description": "عناية بودولوجية بالقدم والأظافر في بيليك دوزو، إسطنبول: الظفر الغائر، فطريات الأظافر، مسامير القدم، تشقق الكعب والعناية بالقدم السكرية.", "url": "https://podologdidemaksoy.com/ar/", "logo": "https://podologdidemaksoy.com/images/logo.png", "image": "https://podologdidemaksoy.com/images/og-image.jpg", "telephone": "+905387428595", "email": "info@podologdidemaksoy.com", "medicalSpecialty": "Podiatric", "address": {"@type": "PostalAddress", "streetAddress": "Büyükşehir Mah. Cumhuriyet Cad. Ekinoks Rezidans E1 Blok Kat: 3 Daire: 107", "addressLocality": "Beylikdüzü", "addressRegion": "Istanbul", "addressCountry": "TR"}, "areaServed": ["Beylikdüzü", "Esenyurt", "Büyükçekmece", "Avcılar", "Istanbul"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "18:00"}], "founder": {"@type": "Person", "name": "E. Didem Aksoy", "jobTitle": "أخصائية بودولوجي"}, "knowsAbout": ["البودولوجي", "العناية بالقدم", "الظفر الغائر", "فطريات الأظافر", "مسامير القدم", "تشقق الكعب", "العناية بالقدم السكرية"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://podologdidemaksoy.com/ar/"}, {"@type": "ListItem", "position": 2, "name": "اتصل بنا واحجز موعدًا", "item": "https://podologdidemaksoy.com/ar/contact/"}]}</script>
@@ -90,12 +90,24 @@
     <h2>نموذج طلب موعد</h2>
     <p class="lang-note lang-note-box"><strong>راسلنا بلغتك.</strong> أرسل لنا رسالة واتساب أو بريدًا إلكترونيًا بالعربية، وسنرد عليك بالعربية، غالبًا في اليوم نفسه.</p><form class="form" id="randevu-form" data-mail="info@podologdidemaksoy.com" data-wa="905387428595" data-tel="+905387428595" novalidate>
       <div class="form-row">
-        <div><label for="f-ad">الاسم الكامل *</label><input id="f-ad" name="ad" required autocomplete="name"></div>
-        <div><label for="f-tel">الهاتف *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
+        <div data-q><label for="f-ad">الاسم الكامل *</label><input id="f-ad" name="ad" required autocomplete="name"></div>
+        <div data-q><label for="f-tel">الهاتف *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
       </div>
-      <div><label for="f-hizmet">الخدمة</label><select id="f-hizmet" name="hizmet"><option value="">اختر</option><option>العناية الوقائية بالقدم</option><option>العناية بالقدم السكرية</option><option>الظفر الغائر وتقويمه بالسلك</option><option>فطريات الأظافر</option><option>تشقق الكعب</option><option>العناية بقدم الرياضيين</option><option>العناية بالقدم أثناء الحمل</option><option>مسامير القدم والجلد المتصلب</option><option>الأظافر السميكة والمشوّهة</option></select></div>
-      <div><label for="f-zaman">اليوم / الوقت المفضل</label><input id="f-zaman" name="zaman" placeholder="مثلًا: الثلاثاء بعد الظهر"></div>
-      <div><label for="f-not">ملاحظتك</label><textarea id="f-not" name="not" placeholder="اكتب شكواك باختصار"></textarea></div>
+      <div data-q><label for="f-hizmet">الخدمة</label><select id="f-hizmet" name="hizmet"><option value="">اختر</option><optgroup label="العناية بالقدم"><option>العناية الوقائية بالقدم</option><option>العناية بالقدم السكرية</option><option>العناية بالقدم أثناء الحمل</option><option>العناية بقدم الرياضيين</option><option>العناية بالقدم لكبار السن</option></optgroup><optgroup label="مشاكل الأظافر"><option>الظفر الناشب</option><option>تركيب مشبك تصحيح الظفر</option><option>فطريات الأظافر</option><option>الأظافر السميكة / المشوهة</option><option>قص الأظافر وتشكيلها</option></optgroup><optgroup label="الجلد والكعب"><option>تشقق الكعب</option><option>مسامير القدم والجلد المتصلب</option><option>تصلّب الجلد في باطن القدم</option><option>تعرّق القدمين ورائحتهما</option></optgroup><optgroup label="أخرى"><option>لست متأكدًا مما أحتاجه، أريد تقييمًا</option><option>موعد متابعة</option><option data-other="w-hizmet-diger">أخرى (يرجى التوضيح)</option></optgroup></select></div>
+      <div data-q hidden id="w-hizmet-diger"><label for="f-hizmet-diger">بماذا يمكننا مساعدتك؟</label><input id="f-hizmet-diger" name="hizmet_diger" placeholder="مثال: ألم في القدم، فقاعة، تغيّر في اللون"></div>
+      <div class="form-row">
+        <div data-q><label for="f-ziyaret">نوع الزيارة</label><select id="f-ziyaret" name="ziyaret"><option value="">اختر</option><option>زيارتي الأولى</option><option>زرتكم من قبل</option></select></div>
+        <div data-q><label for="f-sure">منذ متى تعاني من المشكلة؟</label><select id="f-sure" name="sure"><option value="">اختر</option><option>لا توجد شكوى، عناية روتينية</option><option>أقل من أسبوع</option><option>1–4 أسابيع</option><option>1–6 أشهر</option><option>أكثر من 6 أشهر</option></select></div>
+      </div>
+      <fieldset class="opts" data-q><legend>ضع علامة إن وُجد</legend><div class="opts-grid"><div class="check"><input type="checkbox" id="f-durum-0" name="durum"><label for="f-durum-0">ألم</label></div><div class="check"><input type="checkbox" id="f-durum-1" name="durum"><label for="f-durum-1">احمرار أو تورّم</label></div><div class="check"><input type="checkbox" id="f-durum-2" name="durum"><label for="f-durum-2">إفرازات أو التهاب</label></div><div class="check"><input type="checkbox" id="f-durum-3" name="durum"><label for="f-durum-3">السكري</label></div><div class="check"><input type="checkbox" id="f-durum-4" name="durum"><label for="f-durum-4">تناول أدوية مميعة للدم</label></div><div class="check"><input type="checkbox" id="f-durum-5" name="durum"><label for="f-durum-5">الحمل</label></div></div><p class="form-hint">اختياري. إذا كنت لا ترغب في مشاركة معلومات صحية فاترك الحقل فارغًا، وسنتحدث عن ذلك في الموعد.</p></fieldset>
+      <fieldset class="opts" data-q><legend>ما الذي تود السؤال عنه؟</legend><div class="opts-grid"><div class="check"><input type="checkbox" id="f-soru-0" name="soru"><label for="f-soru-0">الأيام والأوقات المتاحة</label></div><div class="check"><input type="checkbox" id="f-soru-1" name="soru"><label for="f-soru-1">مدة الإجراء وعدد الجلسات</label></div><div class="check"><input type="checkbox" id="f-soru-2" name="soru"><label for="f-soru-2">التحضير قبل الموعد</label></div><div class="check"><input type="checkbox" id="f-soru-3" name="soru"><label for="f-soru-3">معلومات عن السعر</label></div><div class="check"><input type="checkbox" id="f-soru-4" name="soru" data-other="w-soru-diger"><label for="f-soru-4">سؤال آخر</label></div></div></fieldset>
+      <div data-q hidden id="w-soru-diger"><label for="f-soru-diger">سؤالك</label><input id="f-soru-diger" name="soru_diger" placeholder="اكتب سؤالك باختصار"></div>
+      <div class="form-row">
+        <div data-q><label for="f-zaman">اليوم / الوقت المفضل</label><input id="f-zaman" name="zaman" placeholder="مثلًا: الثلاثاء بعد الظهر"></div>
+        <div data-q><label for="f-dil">لغة التواصل</label><select id="f-dil" name="dil"><option>التركية</option><option>English</option><option>Deutsch</option><option>Русский</option><option>العربية</option><option data-other="w-dil-diger">أخرى</option></select></div>
+      </div>
+      <div data-q hidden id="w-dil-diger"><label for="f-dil-diger">اللغة</label><input id="f-dil-diger" name="dil_diger"></div>
+      <div data-q><label for="f-not">ملاحظتك</label><textarea id="f-not" name="not" placeholder="اكتب شكواك باختصار"></textarea></div>
       <div class="check"><input type="checkbox" id="f-kvkk" required><label for="f-kvkk"><a href="/ar/privacy/" target="_blank">إشعار الخصوصية (KVKK)</a> — قرأته وأوافق على معالجة بياناتي الشخصية لطلب الموعد/التواصل. هذه الموافقة لا تُنشئ سجلًا طبيًا. *</label></div>
       <div class="check"><input type="checkbox" id="f-eti" name="eti"><label for="f-eti">أوافق <strong>اختياريًا</strong> على تلقي رسائل إلكترونية تجارية (رسائل نصية/بريد إلكتروني/واتساب). هذا ليس شرطًا لحجز الموعد.</label></div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap">
@@ -148,6 +160,6 @@
   <a class="f-tel" href="tel:+905387428595" aria-label="اتصل الآن"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
 </div>
 
-<script src="/js/main.js?v=ac34c38c"></script>
+<script src="/js/main.js?v=f9c6c233"></script>
 </body>
 </html>

@@ -34,7 +34,7 @@
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:locale:alternate" content="ar_AR">
 <!-- /i18n-head -->
-<link rel="stylesheet" href="/css/style.css?v=48cfde59">
+<link rel="stylesheet" href="/css/style.css?v=4cb8dd8d">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["MedicalBusiness", "LocalBusiness"], "@id": "https://podologdidemaksoy.com/en/#isletme", "name": "Podolog E. Didem Aksoy", "description": "Podological foot and nail care in Beylikdüzü, Istanbul: ingrown toenails, nail fungus, corns, cracked heels and diabetic foot care.", "url": "https://podologdidemaksoy.com/en/", "logo": "https://podologdidemaksoy.com/images/logo.png", "image": "https://podologdidemaksoy.com/images/og-image.jpg", "telephone": "+905387428595", "email": "info@podologdidemaksoy.com", "medicalSpecialty": "Podiatric", "address": {"@type": "PostalAddress", "streetAddress": "Büyükşehir Mah. Cumhuriyet Cad. Ekinoks Rezidans E1 Blok Kat: 3 Daire: 107", "addressLocality": "Beylikdüzü", "addressRegion": "Istanbul", "addressCountry": "TR"}, "areaServed": ["Beylikdüzü", "Esenyurt", "Büyükçekmece", "Avcılar", "Istanbul"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "18:00"}], "founder": {"@type": "Person", "name": "E. Didem Aksoy", "jobTitle": "Podologist"}, "knowsAbout": ["Podology", "Foot care", "Ingrown toenail", "Nail fungus", "Corns", "Cracked heels", "Diabetic foot care"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://podologdidemaksoy.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Contact and Appointments", "item": "https://podologdidemaksoy.com/en/contact/"}]}</script>
@@ -90,12 +90,24 @@
     <h2>Appointment request form</h2>
     <p class="lang-note lang-note-box"><strong>Write to us in your own language.</strong> Send us a WhatsApp message or an e-mail in English or any language you prefer – we will reply to you in your language, usually the same day.</p><form class="form" id="randevu-form" data-mail="info@podologdidemaksoy.com" data-wa="905387428595" data-tel="+905387428595" novalidate>
       <div class="form-row">
-        <div><label for="f-ad">Full name *</label><input id="f-ad" name="ad" required autocomplete="name"></div>
-        <div><label for="f-tel">Phone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
+        <div data-q><label for="f-ad">Full name *</label><input id="f-ad" name="ad" required autocomplete="name"></div>
+        <div data-q><label for="f-tel">Phone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
       </div>
-      <div><label for="f-hizmet">Service</label><select id="f-hizmet" name="hizmet"><option value="">Please select</option><option>Preventive Foot Care</option><option>Diabetic Foot Care</option><option>Ingrown Toenail and Nail Bracing</option><option>Nail Fungus</option><option>Cracked Heels</option><option>Sports Foot Care</option><option>Pregnancy Foot Care</option><option>Corns and Calluses</option><option>Thickened and Deformed Nails</option></select></div>
-      <div><label for="f-zaman">Preferred day / time</label><input id="f-zaman" name="zaman" placeholder="e.g. Tuesday afternoon"></div>
-      <div><label for="f-not">Your note</label><textarea id="f-not" name="not" placeholder="Briefly describe your complaint"></textarea></div>
+      <div data-q><label for="f-hizmet">Service</label><select id="f-hizmet" name="hizmet"><option value="">Please select</option><optgroup label="Foot care"><option>Preventive Foot Care</option><option>Diabetic Foot Care</option><option>Pregnancy Foot Care</option><option>Sports Foot Care</option><option>Foot care for older adults</option></optgroup><optgroup label="Nail problems"><option>Ingrown toenail</option><option>Nail brace application</option><option>Nail Fungus</option><option>Thickened / deformed nails</option><option>Nail trimming and shaping</option></optgroup><optgroup label="Skin and heels"><option>Cracked Heels</option><option>Corns and Calluses</option><option>Hard skin on the soles</option><option>Sweaty and smelly feet</option></optgroup><optgroup label="Other"><option>I'm not sure what I need, I'd like an assessment</option><option>Follow-up appointment</option><option data-other="w-hizmet-diger">Other (please specify)</option></optgroup></select></div>
+      <div data-q hidden id="w-hizmet-diger"><label for="f-hizmet-diger">What would you like help with?</label><input id="f-hizmet-diger" name="hizmet_diger" placeholder="e.g. foot pain, blister, discolouration"></div>
+      <div class="form-row">
+        <div data-q><label for="f-ziyaret">Visit type</label><select id="f-ziyaret" name="ziyaret"><option value="">Please select</option><option>First visit</option><option>I have been before</option></select></div>
+        <div data-q><label for="f-sure">How long have you had the problem?</label><select id="f-sure" name="sure"><option value="">Please select</option><option>No problem, routine care</option><option>Less than 1 week</option><option>1–4 weeks</option><option>1–6 months</option><option>More than 6 months</option></select></div>
+      </div>
+      <fieldset class="opts" data-q><legend>Tick if applicable</legend><div class="opts-grid"><div class="check"><input type="checkbox" id="f-durum-0" name="durum"><label for="f-durum-0">Pain</label></div><div class="check"><input type="checkbox" id="f-durum-1" name="durum"><label for="f-durum-1">Redness or swelling</label></div><div class="check"><input type="checkbox" id="f-durum-2" name="durum"><label for="f-durum-2">Discharge or infection</label></div><div class="check"><input type="checkbox" id="f-durum-3" name="durum"><label for="f-durum-3">Diabetes</label></div><div class="check"><input type="checkbox" id="f-durum-4" name="durum"><label for="f-durum-4">Taking blood thinners</label></div><div class="check"><input type="checkbox" id="f-durum-5" name="durum"><label for="f-durum-5">Pregnancy</label></div></div><p class="form-hint">Optional. If you prefer not to share health information, leave this blank; we can talk about it at your appointment.</p></fieldset>
+      <fieldset class="opts" data-q><legend>What would you like to ask?</legend><div class="opts-grid"><div class="check"><input type="checkbox" id="f-soru-0" name="soru"><label for="f-soru-0">Available days and times</label></div><div class="check"><input type="checkbox" id="f-soru-1" name="soru"><label for="f-soru-1">Treatment time and number of sessions</label></div><div class="check"><input type="checkbox" id="f-soru-2" name="soru"><label for="f-soru-2">How to prepare for the appointment</label></div><div class="check"><input type="checkbox" id="f-soru-3" name="soru"><label for="f-soru-3">Price information</label></div><div class="check"><input type="checkbox" id="f-soru-4" name="soru" data-other="w-soru-diger"><label for="f-soru-4">Another question</label></div></div></fieldset>
+      <div data-q hidden id="w-soru-diger"><label for="f-soru-diger">Your question</label><input id="f-soru-diger" name="soru_diger" placeholder="Write your question briefly"></div>
+      <div class="form-row">
+        <div data-q><label for="f-zaman">Preferred day / time</label><input id="f-zaman" name="zaman" placeholder="e.g. Tuesday afternoon"></div>
+        <div data-q><label for="f-dil">Preferred language</label><select id="f-dil" name="dil"><option>Turkish</option><option>English</option><option>Deutsch</option><option>Русский</option><option>العربية</option><option data-other="w-dil-diger">Other</option></select></div>
+      </div>
+      <div data-q hidden id="w-dil-diger"><label for="f-dil-diger">Language</label><input id="f-dil-diger" name="dil_diger"></div>
+      <div data-q><label for="f-not">Your note</label><textarea id="f-not" name="not" placeholder="Briefly describe your complaint"></textarea></div>
       <div class="check"><input type="checkbox" id="f-kvkk" required><label for="f-kvkk"><a href="/en/privacy/" target="_blank">Privacy Notice (KVKK)</a> — I have read it and consent to the processing of my personal data for my appointment/contact request. This consent does not create a medical record. *</label></div>
       <div class="check"><input type="checkbox" id="f-eti" name="eti"><label for="f-eti">I <strong>optionally</strong> consent to receiving commercial electronic messages (SMS/e-mail/WhatsApp). This is not required for an appointment.</label></div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap">
@@ -148,6 +160,6 @@
   <a class="f-tel" href="tel:+905387428595" aria-label="Call now"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
 </div>
 
-<script src="/js/main.js?v=ac34c38c"></script>
+<script src="/js/main.js?v=f9c6c233"></script>
 </body>
 </html>

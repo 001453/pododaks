@@ -36,7 +36,7 @@ PATHS = {
  '/yazilar/nasir-olusumunu-azaltma/': '/articles/preventing-corns/',
 }
 INLINE = {'strong', 'em', 'b', 'i', 'br', 'small'}
-ATTRS = ('alt', 'placeholder', 'aria-label', 'title')
+ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'label')
 # Sayfanin JS icin kullandigi metinler (main.js varsayilanlari Turkce)
 JS_KEYS = {
  'cookie_text': 'Sitemizi geliştirmek için, onay vermeniz halinde analiz çerezleri kullanıyoruz. Ayrıntılar:',

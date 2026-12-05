@@ -34,7 +34,7 @@
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="ar_AR">
 <!-- /i18n-head -->
-<link rel="stylesheet" href="/css/style.css?v=48cfde59">
+<link rel="stylesheet" href="/css/style.css?v=4cb8dd8d">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["MedicalBusiness", "LocalBusiness"], "@id": "https://podologdidemaksoy.com/ru/#isletme", "name": "Podolog E. Didem Aksoy", "description": "Подологический уход за стопами и ногтями в Бейликдюзю, Стамбул: вросшие ногти, грибок ногтей, мозоли, трещины на пятках и уход при диабетической стопе.", "url": "https://podologdidemaksoy.com/ru/", "logo": "https://podologdidemaksoy.com/images/logo.png", "image": "https://podologdidemaksoy.com/images/og-image.jpg", "telephone": "+905387428595", "email": "info@podologdidemaksoy.com", "medicalSpecialty": "Podiatric", "address": {"@type": "PostalAddress", "streetAddress": "Büyükşehir Mah. Cumhuriyet Cad. Ekinoks Rezidans E1 Blok Kat: 3 Daire: 107", "addressLocality": "Beylikdüzü", "addressRegion": "Istanbul", "addressCountry": "TR"}, "areaServed": ["Beylikdüzü", "Esenyurt", "Büyükçekmece", "Avcılar", "Istanbul"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "18:00"}], "founder": {"@type": "Person", "name": "E. Didem Aksoy", "jobTitle": "Подолог"}, "knowsAbout": ["Подология", "Уход за стопами", "Вросший ноготь", "Грибок ногтей", "Мозоли", "Трещины на пятках", "Уход при диабетической стопе"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://podologdidemaksoy.com/ru/"}, {"@type": "ListItem", "position": 2, "name": "Контакты и запись", "item": "https://podologdidemaksoy.com/ru/contact/"}]}</script>
@@ -90,12 +90,24 @@
     <h2>Форма заявки на приём</h2>
     <p class="lang-note lang-note-box"><strong>Пишите нам на своём языке.</strong> Отправьте сообщение в WhatsApp или письмо на русском — мы ответим вам по-русски, обычно в тот же день.</p><form class="form" id="randevu-form" data-mail="info@podologdidemaksoy.com" data-wa="905387428595" data-tel="+905387428595" novalidate>
       <div class="form-row">
-        <div><label for="f-ad">Имя и фамилия *</label><input id="f-ad" name="ad" required autocomplete="name"></div>
-        <div><label for="f-tel">Телефон *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
+        <div data-q><label for="f-ad">Имя и фамилия *</label><input id="f-ad" name="ad" required autocomplete="name"></div>
+        <div data-q><label for="f-tel">Телефон *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
       </div>
-      <div><label for="f-hizmet">Услуга</label><select id="f-hizmet" name="hizmet"><option value="">Выберите</option><option>Профилактический уход за стопами</option><option>Уход за стопами при диабете</option><option>Вросший ноготь и коррекция скобой</option><option>Грибок ногтей</option><option>Трещины на пятках</option><option>Уход за стопами спортсменов</option><option>Уход за стопами при беременности</option><option>Мозоли и натоптыши</option><option>Утолщённые и деформированные ногти</option></select></div>
-      <div><label for="f-zaman">Удобный день / время</label><input id="f-zaman" name="zaman" placeholder="Например, вторник после обеда"></div>
-      <div><label for="f-not">Ваше сообщение</label><textarea id="f-not" name="not" placeholder="Кратко опишите вашу жалобу"></textarea></div>
+      <div data-q><label for="f-hizmet">Услуга</label><select id="f-hizmet" name="hizmet"><option value="">Выберите</option><optgroup label="Уход за стопами"><option>Профилактический уход за стопами</option><option>Уход за стопами при диабете</option><option>Уход за стопами при беременности</option><option>Уход за стопами спортсменов</option><option>Уход за стопами для пожилых</option></optgroup><optgroup label="Проблемы с ногтями"><option>Вросший ноготь</option><option>Установка корректирующей скобы на ноготь</option><option>Грибок ногтей</option><option>Утолщённые / деформированные ногти</option><option>Стрижка и придание формы ногтям</option></optgroup><optgroup label="Кожа и пятки"><option>Трещины на пятках</option><option>Мозоли и натоптыши</option><option>Огрубевшая кожа на стопах</option><option>Потливость и запах ног</option></optgroup><optgroup label="Другое"><option>Не знаю, что мне нужно, хочу консультацию</option><option>Повторный визит</option><option data-other="w-hizmet-diger">Другое (укажите)</option></optgroup></select></div>
+      <div data-q hidden id="w-hizmet-diger"><label for="f-hizmet-diger">С чем вам нужна помощь?</label><input id="f-hizmet-diger" name="hizmet_diger" placeholder="Например: боль в стопе, волдырь, изменение цвета"></div>
+      <div class="form-row">
+        <div data-q><label for="f-ziyaret">Тип визита</label><select id="f-ziyaret" name="ziyaret"><option value="">Выберите</option><option>Первый визит</option><option>Я уже был(а) у вас</option></select></div>
+        <div data-q><label for="f-sure">Как давно у вас эта проблема?</label><select id="f-sure" name="sure"><option value="">Выберите</option><option>Жалоб нет, плановый уход</option><option>Меньше 1 недели</option><option>1–4 недели</option><option>1–6 месяцев</option><option>Больше 6 месяцев</option></select></div>
+      </div>
+      <fieldset class="opts" data-q><legend>Отметьте, если есть</legend><div class="opts-grid"><div class="check"><input type="checkbox" id="f-durum-0" name="durum"><label for="f-durum-0">Боль</label></div><div class="check"><input type="checkbox" id="f-durum-1" name="durum"><label for="f-durum-1">Покраснение или отёк</label></div><div class="check"><input type="checkbox" id="f-durum-2" name="durum"><label for="f-durum-2">Выделения или воспаление</label></div><div class="check"><input type="checkbox" id="f-durum-3" name="durum"><label for="f-durum-3">Диабет</label></div><div class="check"><input type="checkbox" id="f-durum-4" name="durum"><label for="f-durum-4">Приём препаратов, разжижающих кровь</label></div><div class="check"><input type="checkbox" id="f-durum-5" name="durum"><label for="f-durum-5">Беременность</label></div></div><p class="form-hint">Необязательно. Если не хотите сообщать сведения о здоровье, оставьте поле пустым – обсудим на приёме.</p></fieldset>
+      <fieldset class="opts" data-q><legend>Что вы хотите спросить?</legend><div class="opts-grid"><div class="check"><input type="checkbox" id="f-soru-0" name="soru"><label for="f-soru-0">Свободные дни и время</label></div><div class="check"><input type="checkbox" id="f-soru-1" name="soru"><label for="f-soru-1">Длительность процедуры и число сеансов</label></div><div class="check"><input type="checkbox" id="f-soru-2" name="soru"><label for="f-soru-2">Подготовка к приёму</label></div><div class="check"><input type="checkbox" id="f-soru-3" name="soru"><label for="f-soru-3">Информация о стоимости</label></div><div class="check"><input type="checkbox" id="f-soru-4" name="soru" data-other="w-soru-diger"><label for="f-soru-4">Другой вопрос</label></div></div></fieldset>
+      <div data-q hidden id="w-soru-diger"><label for="f-soru-diger">Ваш вопрос</label><input id="f-soru-diger" name="soru_diger" placeholder="Кратко напишите ваш вопрос"></div>
+      <div class="form-row">
+        <div data-q><label for="f-zaman">Удобный день / время</label><input id="f-zaman" name="zaman" placeholder="Например, вторник после обеда"></div>
+        <div data-q><label for="f-dil">Язык общения</label><select id="f-dil" name="dil"><option>Турецкий</option><option>English</option><option>Deutsch</option><option>Русский</option><option>العربية</option><option data-other="w-dil-diger">Другое</option></select></div>
+      </div>
+      <div data-q hidden id="w-dil-diger"><label for="f-dil-diger">Язык</label><input id="f-dil-diger" name="dil_diger"></div>
+      <div data-q><label for="f-not">Ваше сообщение</label><textarea id="f-not" name="not" placeholder="Кратко опишите вашу жалобу"></textarea></div>
       <div class="check"><input type="checkbox" id="f-kvkk" required><label for="f-kvkk"><a href="/ru/privacy/" target="_blank">Уведомление о конфиденциальности (KVKK)</a> — прочитал(а) и даю согласие на обработку моих персональных данных для заявки на приём/связь. Это согласие не создаёт медицинскую запись. *</label></div>
       <div class="check"><input type="checkbox" id="f-eti" name="eti"><label for="f-eti">Я <strong>по желанию</strong> соглашаюсь получать коммерческие электронные сообщения (SMS/e-mail/WhatsApp). Для записи это не обязательно.</label></div>
       <div style="display:flex;gap:.6rem;flex-wrap:wrap">
@@ -148,6 +160,6 @@
   <a class="f-tel" href="tel:+905387428595" aria-label="Позвонить"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
 </div>
 
-<script src="/js/main.js?v=ac34c38c"></script>
+<script src="/js/main.js?v=f9c6c233"></script>
 </body>
 </html>
