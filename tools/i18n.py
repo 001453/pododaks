@@ -241,8 +241,12 @@ def build(root, langs):
     f404 = os.path.join(root, '404.html'); t = open(f404, encoding='utf-8').read()
     t = re.sub(r'/css/style\.css(\?v=\w+)?"', f'/css/style.css?v={cv}"', t); t = re.sub(r'/js/main\.js(\?v=\w+)?"', f'/js/main.js?v={jv}"', t)
     open(f404, 'w', encoding='utf-8').write(t)
+    import datetime
+    today = datetime.date.today()
+    upd = lambda t: re.sub(r'<time datetime="[\d-]+">[\d.]+</time>', f'<time datetime="{today.isoformat()}">{today.strftime("%d.%m.%Y")}</time>', t)
     for rel, f in pages(root):
         s = open(f, encoding='utf-8').read()
+        s = upd(s)
         s = re.sub(r'/css/style\.css(\?v=\w+)?"', f'/css/style.css?v={cv}"', s)
         s = re.sub(r'/js/main\.js(\?v=\w+)?"', f'/js/main.js?v={jv}"', s)
         open(f, 'w', encoding='utf-8').write(decorate(s, 'tr', rel))
