@@ -58,679 +58,680 @@
 57|Appointment Form
 58|Hello, I would like to book an appointment.
 59|WhatsApp
-60|Menu
-61|Privacy Notice (KVKK)
-62|Services
-63|Opening Hours
-64|Monday: 10:00 – 18:00
-65|Tuesday: 10:00 – 18:00
-66|Wednesday: 10:00 – 18:00
-67|Thursday: 10:00 – 18:00
-68|Friday: 10:00 – 18:00
-69|Saturday: 10:00 – 18:00
-70|Sunday: Closed
-71|Message us on WhatsApp
-72|info@podologdidemaksoy.com
-73|Online appointment form
-74|Address
-75|Büyükşehir Mahallesi, Cumhuriyet Caddesi, Ekinoks Rezidans E1 Blok, Kat: 3, Daire: 107, Beylikdüzü / İstanbul
-76|© 2026 E. Didem Aksoy — All rights reserved.
-77|Last updated:
-78|· Content responsibility: Podologist E. Didem Aksoy,
-79|Medical disclaimer: The content on this website is for promotional and general information purposes only and does not constitute diagnosis, treatment or personal medical advice. In an emergency, call 112.
-80|Call now
-81|Podological foot and nail care in Beylikdüzü, Istanbul: ingrown toenails, nail fungus, corns, cracked heels and diabetic foot care.
-82|Podiatric
-83|Büyükşehir Mah. Cumhuriyet Cad. Ekinoks Rezidans E1 Blok Kat: 3 Daire: 107
-84|Beylikdüzü
-85|Istanbul
-86|Esenyurt
-87|Büyükçekmece
-88|Avcılar
-89|Ingrown toenail
-90|Nail fungus
-91|Corns
-92|Cracked heels
-93|Diabetic foot care
-94|Thickened and Deformed Nail Care in Istanbul | Podologist
-95|Assessment and controlled thinning of thickened, misshapen nails as part of podological care. Book with podologist E. Didem Aksoy in Beylikdüzü, Istanbul.
-96|What Is a Deformed Nail? Causes and Podological Care
-97|Podological care for thickened, misshapen nails with assessment and controlled thinning/shaping.
-98|Care for thickened and deformed nails
-99|Nail deformity refers to changes in the normal shape, thickness, colour or surface of the nail. These changes, seen especially in toenails, can appear as thickening, loss of shape, a rough surface or a change in the way the nail grows.
-100|Deformed nails are not only a cosmetic issue. In advanced cases they can cause discomfort in shoes, tenderness under pressure and a loss of everyday comfort.
-101|Podological nail care includes assessing the current condition of the nail and, where appropriate, controlled care of the nail plate. The approach depends on the cause of the deformity and on your needs.
-102|What Causes Deformed Nails?
-103|Nail deformities can develop for different reasons. To choose the right care, the possible causes of the change in the nail should be assessed first.
-104|1. Trauma and repeated pressure
-105|Knocks to the toes, constant pressure on the nail or long-term use of ill-fitting shoes can change the shape and structure of the nail plate.
-106|2. Nail fungus
-107|Fungal nail infections can cause thickening, yellowing, brittleness and changes in shape. However, these signs alone are not enough to diagnose a fungal infection.
-108|3. Changes related to the nail bed and nail matrix
-109|If the structures responsible for forming and growing the nail are affected, the nail may grow with a different shape or surface.
-110|4. Systemic conditions and age-related changes
-111|Certain health problems, circulation problems and changes that come with age can affect how nails grow and their structure.
-112|5. Incorrect nail cutting and unsuitable care
-113|Cutting nails incorrectly or uncontrolled interventions on the nail plate can cause problems in the nail and the surrounding tissue.
-114|What Are the Signs of a Deformed Nail?
-115|Nail deformity can look different from person to person. The most common signs are:
-116|Thickening of the nail plate
-117|Yellowing or other changes in nail colour
-118|Rough or uneven nail surface
-119|Bending, curling or loss of shape of the nail
-120|Partial separation of the nail from its bed
-121|The nail growing in an unusual direction
-122|A feeling of pressure and discomfort inside shoes
-123|Because these signs can have different causes, the current condition of the nail needs to be assessed to decide on the right care.
-124|The Role of Podology in Deformed Nail Care
-125|Podology is a field covering assessment and care aimed at protecting foot health. For deformed nails, the podological approach aims to provide care suited to the nail's current condition and to identify your foot-health needs.
-126|In suitable cases, podological nail care includes:
-127|Assessing the thickness and structure of the nail plate.
-128|Controlled care of thickened and uneven areas of the nail.
-129|Taking care to protect the tissue around the nail.
-130|Aiming to reduce pressure and discomfort caused by footwear.
-131|Advice on nail care and choosing shoes that suit you.
-132|Referral to a doctor when necessary.
-133|The procedures depend on the condition of the nail, your medical history and existing risk factors. Podological care does not replace the diagnosis and treatment of an underlying disease.
-134|How Is Deformed Nail Care Done?
-135|The first step is assessing the nail and the surrounding tissue. The thickness, shape and colour of the nail, the condition of the surrounding tissue and possible risk factors are taken into account.
-136|Where appropriate, care such as controlled thinning and shaping of the nail plate can be carried out within professional limits and in line with hygiene and sterilisation rules.
-137|After the care, regular follow-up, suitable footwear and correct nail cutting are important.
-138|Because nails grow slowly, it can take time to follow changes in appearance. Results depend on the cause of the deformity, the nail's growth rate and your general health.
-139|How Should You Care for Deformed Nails at Home?
-140|Daily care habits are important to protect nail health and reduce the risk of new problems.
-141|Keep your feet clean and dry.
-142|Cut your nails carefully to a suitable length.
-143|Avoid tight shoes that press on the toes.
-144|Do not force, pull off or thin the nail plate in an uncontrolled way.
-145|If the nail is clearly thickened or discoloured, do not use random products.
-146|Watch for changes in the nail and see a health professional when needed.
-147|People with diabetes, circulation problems or reduced feeling in the feet should get professional advice before treating their own nails.
-148|When Should You See a Doctor About Deformed Nails?
-149|A nail deformity may be caused by a fungal infection, trauma or another health problem, so in some cases a doctor's assessment is needed.
-150|Seek medical care if you notice the following:
-151|Redness, swelling or discharge around the nail
-152|Marked or increasing pain
-153|The nail separating from its bed
-154|Persistent colour changes with no known cause
-155|Bleeding or a dark area under the nail
-156|Nail changes that become noticeable within a short time
-157|If nail fungus is suspected, a doctor's assessment and, if necessary, a laboratory test can confirm the diagnosis.
-158|Why Is Regular Follow-up Important?
-159|Nails grow continuously, so a single treatment may not remove the cause of the deformity. If repeated pressure, trauma or conditions affecting nail growth continue, similar changes can come back.
-160|Regular follow-up helps monitor changes as the nail grows and reassess your care needs.
-161|Get Professional Support for Your Nail Health
-162|The right approach to deformed nails starts with understanding the cause of the change and choosing care that suits you.
-163|If you notice thickening, loss of shape, an uneven surface or discolouration in your nails, a professional assessment can tell you about suitable care options.
-164|Remember: caring for healthy nails is not only about appearance but also about protecting the nail and the surrounding tissue.
-165|The information on this page is for general information only. Podological care does not replace the diagnosis and treatment of an underlying disease; please see your doctor when necessary.
-166|Book an appointment
-167|Book an assessment and care appointment for thickened and deformed nails.
-168|Call Now
-169|Hello, I would like to book an appointment for thickened/deformed nail care.
-170|Related articles
-171|Thickened Toenails with Age
-172|How to Recognise Nail Fungus
-173|Podological care
-174|Beylikdüzü, Istanbul
-175|Diabetic Foot Care in Istanbul | Podologist E. Didem Aksoy
-176|Regular podological foot care and check-ups for people with diabetes under sterile conditions, with referral to a doctor when needed. Book in Beylikdüzü, Istanbul.
-177|Regular podological care under sterile conditions to help prevent foot problems in people with diabetes.
-178|Diabetic foot care and check-ups
-179|Diabetes, one of the most common conditions of our time, plays a role in many health problems.
-180|Diabetes affects many systems of the body, so people with diabetes have many things to pay attention to. Foot care is an important one. People with diabetes should have regular podological assessments and find out whether they need professional care support.
-181|Regular foot care is very important for people with diabetes to prevent problems that may develop.
-182|Ingrown nails and infections caused by incorrect nail cutting, corns that break the skin, neuropathy in the hands and feet, being unable to feel foreign objects underfoot because of lost sensation, losing the sense of hot and cold, and burning, numbness or tingling are some of the foot problems that can come with diabetes.
-183|Regular podological foot care under hygienic conditions with sterile instruments and methods helps people with diabetes protect their foot health and prevent problems.
-184|Book an assessment and care appointment for diabetic foot care.
-185|Hello, I would like to book an appointment for diabetic foot care.
-186|Diabetic Daily Foot Care
-187|Pregnancy Foot Care in Istanbul | Podologist E. Didem Aksoy
-188|Comfortable, hygienic podological foot care during pregnancy for added load, swelling and dry heels. Book with podologist E. Didem Aksoy in Beylikdüzü, Istanbul.
-189|Regular podological care during pregnancy for more comfort with added load, swelling and dry heels.
-190|Foot care during pregnancy
-191|During pregnancy the body changes not only in the torso; as body weight increases, so does the load on the feet. Many changes can follow from this extra weight.
-192|The most common change in the feet is flattening of the arch. This is a form of deformity, and after the arch flattens, foot pain and ingrown toenails may occur.
-193|As pregnancy progresses, hormonal changes lead the body to retain more water; this is normal in pregnancy, but it can cause discomfort for the mother.
-194|Water retention causes swelling and oedema in the feet. To relieve swollen feet, many mothers switch to slippers, which in turn can lead to dry, cracked heels.
-195|Pregnancy foot care is very important to prevent these problems. With regular podological foot care during pregnancy you can help prevent them and go through pregnancy more comfortably.
-196|Book an assessment and care appointment for pregnancy foot care.
-197|Hello, I would like to book an appointment for pregnancy foot care.
-198|What Causes Cracked Heels?
-199|Podological Care Services | Podologist in Beylikdüzü, Istanbul
-200|Preventive foot care, diabetic foot, ingrown toenails, nail fungus, corns, cracked heels, deformed nails, sports and pregnancy foot care in Beylikdüzü, Istanbul.
-201|All our podological services, from preventive care to ingrown toenails and from diabetic foot to pregnancy foot care.
-202|Preventive foot care with sterile instruments by a podologist
-203|Preventive, relieving care with correct nail cutting using podological instruments, the burr (drill) technique and removal of dead skin.
-204|Learn more
-205|Podological care for ingrown toenails
-206|Podological care and nail bracing for ingrown toenails, aiming to correct the problem at the nail bed without damaging the nail grooves.
-207|Podological care for nail fungus with the burr technique
-208|A podological approach with mechanical cleaning of the nail using the burr technique, helping the nail grow out healthy from root to tip.
-209|Podological care for cracked heels
-210|Keeping dry, hard and calloused heel skin under control with regular podological care.
-211|Sports foot care
-212|Care to help prevent ingrown toenails, corns and deformities in athletes' feet, which are under constant pressure.
-213|Corn care on the foot
-214|Regular podological care for corns caused by pressure and friction; the differences between a corn and a wart.
-215|<strong>Transparency note:</strong> Cosmetic or medical products used in foot care differ from person to person. Which procedures are suitable becomes clear at the examination.
-216|Preventive Foot Care in Istanbul | Podologist E. Didem Aksoy
-217|Preventive foot care with correct nail cutting using podological instruments, the burr technique and removal of dead skin. Book in a sterile setting in Beylikdüzü, Istanbul.
-218|This is protective, preventive and relieving care. It includes correct nail cutting with podological instruments, smoothing the nail surface with the burr technique, cleaning the nail grooves and removing dead skin from the feet. All steps are carried out under hygienic conditions with sterile instruments, keeping your comfort in mind.
-219|The aim of preventive foot care is to prevent problems that may develop in the feet or nails and to bring relief. It is care for both appearance and foot health.
-220|Small foot problems should not be ignored!
-221|Regular podological care under hygienic conditions helps protect the integrity of the skin and nails and reduce the risk of infection. In people who have preventive care regularly, many foot and nail problems can be noticed at an early stage.
-222|Book an assessment and care appointment for preventive foot care.
-223|Hello, I would like to book an appointment for preventive foot care.
-224|What Is a Podologist?
-225|Sweaty and smelly feet
-226|Choosing the Right Shoes
-227|Corn and Callus Care in Istanbul | Podologist E. Didem Aksoy
-228|Podological care for corns caused by pressure and friction, the difference between corns and warts, and prevention tips. Book in a sterile setting in Beylikdüzü, Istanbul.
-229|A corn (callus) is one of the most common skin problems. It forms because of excess pressure, friction, bone deformities and pressure imbalances. Regular podological care of the affected area is very important.
-230|The location and size of corns can vary depending on their cause. It is very hard to get a lasting result without removing the cause of the corn. Without professional support, corns can become painful.
-231|Careless use of corn plasters, acid drops and ointments can make the affected area larger and damage the skin.
-232|Corns, which come in many types, are more common in people whose feet sweat, who stand for long periods during the day, or who wear shoes that don't suit their foot shape.
-233|Differences Between Corns and Warts
-234|A corn can sometimes be confused with a wart that appears as a white plaque. The differences are:
-235|Warts become visible when the white plaque on the surface thins, and they have clusters of small black dots.
-236|Corns are thick, hard, white and uniform. Corns between the toes, however, can be thin because of sweat and moisture.
-237|Warts may bleed at their centre.
-238|A wart is a viral condition. It is contagious and may bleed, so it should be treated by a doctor in a medical setting.
-239|With regular podological care of corns, which form a hard layer of skin through excess pressure and friction, it is possible to regain comfort and quality of daily life.
-240|Book an assessment and care appointment for corns and calluses.
-241|Hello, I would like to book an appointment for corn care.
-242|Corns vs. Warts
-243|Preventing Corns
-244|Sports Foot Care in Istanbul | Podologist E. Didem Aksoy
-245|Podological care to help prevent ingrown toenails, corns and nail problems in feet under running and training load. Book in Beylikdüzü, Istanbul.
-246|Foot care is something professional athletes and anyone who exercises regularly should not neglect, because their feet are constantly active and under pressure. Without regular foot care, pressure on the feet, nails and soles can cause problems such as ingrown toenails, corns and nail deformities.
-247|Regular podological foot care helps prevent problems that may develop and protect athletes' foot health.
-248|Book an assessment and care appointment for sports foot care.
-249|Hello, I would like to book an appointment for sports foot care.
-250|What Causes an Ingrown Toenail?
-251|Ingrown Toenail Treatment and Nail Bracing in Istanbul | Podologist
-252|Podological care and nail bracing for ingrown toenails without damaging the nail grooves. Book with podologist E. Didem Aksoy in Beylikdüzü, Istanbul.
-253|An ingrown toenail is when, for various reasons, the nail grows into the nail bed and the nail and nail bed are disrupted. It happens when the nail curls and digs into the skin. It first shows as tenderness and a slight pricking feeling at the nail edges. If not addressed in time, severe pain, warmth, swelling and discharge may develop. The course can be harder especially for people with diabetes, pregnant women and active athletes.
-254|With podological care of an ingrown nail, it is possible to regain everyday comfort and improve quality of life.
-255|What Causes an Ingrown Toenail?
-256|Incorrect nail cutting
-257|Tight shoes and socks that squeeze the foot and nail
-258|Lack or loss of balance between nail length and nail bed width
-259|Nail deformities
-260|Injury to the nail
-261|Losing the nail after various knocks
-262|Aggressive manicure and pedicure that ignores the nail's anatomy
-263|What Are the Signs of an Ingrown Toenail?
-264|Tenderness at the nail bed
-265|A pricking feeling under pressure
-266|Redness around the nail
-267|Swelling around the nail
-268|Warmth and discharge around the nail
-269|When an ingrown toenail occurs, correcting the nail with podological methods helps the nail grow healthily, relieves the pricking feeling and improves daily comfort. The aim of podology for ingrown nails is to correct the problem where it is, at the nail bed, without damaging the nail grooves, and to support healthy nail growth.
-270|Podological Nail Bracing
-271|Podological nail bracing is a method that aims to correct the misshapen nail plate in ingrown nails and support the nail's natural direction of growth.
-272|A suitable brace (wire) system is placed on the nail plate. The aim is to apply a controlled corrective force to the nail.
-273|For most people the procedure is comfortable. You can continue your daily life without a break afterwards; with less pressure on the nail, daily activities may even become more comfortable.
-274|Nail bracing for an ingrown toenail
-275|Podological nail bracing
-276|Book an assessment and care appointment for ingrown toenails and nail bracing.
-277|Hello, I would like to book an appointment for an ingrown toenail / nail bracing.
-278|Nail Fungus Care in Istanbul | Podologist E. Didem Aksoy
-279|Nail fungus symptoms, risk factors and podological care with the burr technique, supporting your doctor's treatment. Book in Beylikdüzü, Istanbul.
-280|It is a common fungal infection that starts as a white or yellow spot just under the tip of a fingernail or toenail. It is also called onychomycosis or tinea unguium.
-281|As nail fungus goes deeper into the nail, it can cause discolouration, thickening and crumbling of the nail edges.
-282|Although older people and those with systemic conditions such as diabetes are among the highest risk groups, nail fungus can occur at any age.
-283|Nail fungus affects health and can be cosmetically distressing; if left untreated, it can spread from the affected nail to other nails.
-284|Risk Factors for Nail Fungus
-285|Older age
-286|Systemic diseases such as diabetes
-287|Weakened immune system
-288|Excessive sweating
-289|History of athlete's foot
-290|Walking barefoot in damp shared areas such as swimming pools, gyms, hammams and showers
-291|Using someone else's slippers or shoes
-292|Manicure and pedicure done in unhygienic conditions without sterilisation
-293|Injury or trauma to the nail
-294|Having skin conditions such as psoriasis
-295|Circulation problems
-296|Symptoms of Nail Fungus
-297|Thickened tissue in or under the nail
-298|Nail turning white, yellow or brown
-299|Crumbling, splitting and an irregular structure on the surface or edges of the nail
-300|Change in nail shape
-301|Change in odour
-302|The Podological Approach to Nail Fungus
-303|Nail fungus is diagnosed and treated with medication by a doctor; podological care supports this process. Knowing the nail's anatomy and without destroying its living structures, podology mechanically cleans the nail with the burr technique and keeps it under control, helping the nail grow out healthy from root to tip.
-304|Book an assessment and care appointment for nail fungus.
-305|Hello, I would like to book an appointment for nail fungus.
-306|Cracked Heel Care in Istanbul | Podologist E. Didem Aksoy
-307|Regular podological care and home-care tips for dry, hard and cracked heels. Book with podologist E. Didem Aksoy in Beylikdüzü, Istanbul.
-308|A skin problem caused by dry, hard skin on the heel. Cracked heels develop in several stages. First, dry, hard skin forms around the heel; this is called a callus.
-309|Over time, the fat pads under the heel spread under pressure and turn this calloused skin into cracks. It is more common in people with dry skin. Podological care is very important for people with cracked heels.
-310|If not treated, the cracks can deepen and become painful. Deep cracks are also open to microorganisms, which can lead to infection.
-311|Cracked heels are more common especially in people with dry skin, who walk barefoot, neglect foot care, whose feet lack moisture, who wear open-backed shoes or who have gained weight.
-312|With regular podological foot care, people with cracked heels can keep the problem under control, regain daily comfort and improve their quality of life.
-313|Book an assessment and care appointment for cracked heels.
-314|Hello, I would like to book an appointment for cracked heels.
-315|Contact and Appointments | Podologist E. Didem Aksoy, Beylikdüzü Istanbul
-316|Ekinoks Residence E1 Block, Beylikdüzü, Istanbul. Phone and WhatsApp: +90 538 742 85 95. Mon–Sat 10:00–18:00, closed Sundays. Online appointment form and directions.
-317|Contact and Appointments
-318|For appointments and information, reach us by phone, WhatsApp or the form below.
-319|Contact details
-320|<small>Phone</small>
-321|<small>E-mail</small>
-322|<small>Address</small>
-323|Opening hours
-324|Monday
-325|Tuesday
-326|Wednesday
-327|Thursday
-328|Friday
-329|Saturday
-330|Sunday
-331|Closed
-332|Location
-333|Appointment request form
-334|Full name *
-335|Phone *
-336|+90 5xx xxx xx xx
-337|E-mail (optional)
-338|If you would like us to reply by e-mail
-339|Web
-340|Service
-341|Please select
-342|Foot care for older adults
-343|Nail problems
-344|Ingrown toenail
-345|Nail brace application
-346|Thickened / deformed nails
-347|Nail trimming and shaping
-348|Skin and heels
-349|Hard skin on the soles
-350|Other
-351|I'm not sure what I need, I'd like an assessment
-352|Follow-up appointment
-353|Other (please specify)
-354|What would you like help with?
-355|e.g. foot pain, blister, discolouration
-356|Visit type
-357|First visit
-358|I have been before
-359|How long have you had the problem?
-360|No problem, routine care
-361|Less than 1 week
-362|1–4 weeks
-363|1–6 months
-364|More than 6 months
-365|Tick if applicable
-366|Pain
-367|Redness or swelling
-368|Discharge or infection
-369|Diabetes
-370|Taking blood thinners
-371|Pregnancy
-372|Optional. If you prefer not to share health information, leave this blank; we can talk about it at your appointment.
-373|What would you like to ask?
-374|Available days and times
-375|Treatment time and number of sessions
-376|How to prepare for the appointment
-377|Price information
-378|Another question
-379|Your question
-380|Write your question briefly
-381|Preferred day / time
-382|e.g. Tuesday afternoon
-383|Preferred language
-384|Turkish
-385|English
-386|Deutsch
-387|Language
-388|Your note
-389|Briefly describe your complaint
-390| — I have read it and consent to the processing of my personal data for my appointment/contact request. This consent does not create a medical record. *
-391|I <strong>optionally</strong> consent to receiving commercial electronic messages (SMS/e-mail/WhatsApp). This is not required for an appointment.
-392|Send via WhatsApp
-393|Send via SMS
-394|Send via e-mail
-395|If you choose WhatsApp or SMS, your request opens as a ready-made message to <strong>+90 (538) 742 85 95</strong> – just press "Send". If you choose e-mail, your request is sent directly to <strong>info@podologdidemaksoy.com</strong>.
-396|Getting here
-397|<strong>Public transport:</strong> Easy to reach by Metrobus and IETT bus lines from Beylikdüzü, Esenyurt, Büyükçekmece and Avcılar. Use the “Get directions” button below for the best route.
-398|<strong>Parking:</strong> If you are coming by car, ask about parking when you book.
-399|<strong>Building entrance:</strong> Ekinoks Residence on Cumhuriyet Caddesi, E1 Block, 3rd floor, flat 107.
-400|Get directions
-401|Podologist in Istanbul (Beylikdüzü) | Ingrown Toenail, Nail Fungus, Foot Care | E. Didem Aksoy
-402|Podologist E. Didem Aksoy in Beylikdüzü, Istanbul: ingrown toenails, nail fungus, corns, cracked heels and diabetic foot care. Sterile setting. Appointments: +90 538 742 85 95.
-403|Podologist · Beylikdüzü / Istanbul
-404|Podologist in Istanbul: <em>trustworthy, measured</em> foot and nail care
-405|Hygienic assessment of corns, cracked heels, nail fungus and ingrown toenails; planned care that keeps your comfort in mind, with referral to a doctor when needed.
-406|Ingrown toenails and nail bracing
-407|Ingrown nails: correction <em>at the nail bed</em>
-408|Care that supports healthy nail growth without damaging the nail grooves.
-409|Previous
-410|Slide 1
-411|Slide 2
-412|Next
-413|<strong>Hygiene and sterilisation</strong>
-414|Single-use materials; procedures that reduce the risk of cross-infection
-415|<strong>Comfortable care</strong>
-416|Sterile instruments, with your comfort first
-417|<strong>Clear information</strong>
-418|Before, after, and referral to a doctor if needed
-419|<strong>Doctor referral</strong>
-420|To a dermatologist, orthopaedist or diabetes specialist when needed
-421|What Is Podology?
-422|Podology is a health field that covers protecting foot health, assessing the skin and nails of the feet, and care for calluses, nail deformities and various foot problems.
-423|Its scope includes assessing foot problems from a podological perspective, carrying out the necessary care within professional authority and responsibility, and referring patients to the relevant health institutions when needed.
-424|Who comes to us?
-425|People come for many reasons: corns from shoe friction, thickened skin on the heel, ingrown toenails, thickened or discoloured nails, pain after sport, swelling or discomfort in pregnancy, and the need for regular foot checks because of diabetes.
-426|Not every complaint follows the same protocol; first a safe assessment, then a step-by-step plan that suits you.
-427|<strong>Commercial and medical limits:</strong> We do not sell products or promise a “guaranteed cure” on our website, and we have no commercial ties with any brand.
-428|Podological care services
-429|Personalised podological care for your foot and nail health, carried out under hygienic conditions.
-430|<strong>Sterile</strong>
-431|Sterilisation for every procedure
-432|Why podology?
-433|Small foot problems should not be ignored
-434|Small problems in the nails and skin of the feet can, if neglected, turn into conditions that make daily life difficult. Regular podological care under hygienic conditions helps protect the integrity of the skin and nails and reduce the risk of infection.
-435|Correct nail cutting with podological instruments and the burr technique
-436|Care under hygienic conditions with sterile instruments
-437|Care that respects the nail's anatomy without damaging the nail grooves
-438|Referral to a doctor's assessment when necessary
-439|Process
-440|How does your appointment work?
-441|Appointment
-442|Choose a day and time that suits you by phone, WhatsApp or the form, Monday – Saturday 10:00 – 18:00. We are closed on Sundays.
-443|Assessment
-444|Your feet and nails, medical history and risk factors are assessed.
-445|Care is provided with sterile instruments, under hygienic conditions and with your comfort in mind.
-446|Follow-up and advice
-447|You receive advice on home care and how often to come back.
-448|Gallery
-449|Practice and setting
-450|A hygienic, tidy and comfortable care environment.
-451|Waiting / reception area
-452|Sterilisation and hygiene area
-453|Treatment unit and equipment
-454|Informative articles
-455|General advice; not a personal diagnosis or treatment instruction.
-456|Choosing socks and foot care
-457|Foot health
-458|Why feet sweat and smell, choosing socks and shoes, daily care habits and when to see a doctor.
-459|Read more
-460|Why toenails thicken with age, the risks of cutting them at home, podological care and when to see a doctor.
-461|The problems a podologist deals with, how they differ from a doctor and a foot spa, and what to expect at your first appointment.
-462|Patient reviews
-463|You can read genuine reviews from our visitors on our Google Business Profile and share your own experience.
-464|See Google reviews
-465|Frequently asked questions
-466|Common questions
-467|What is a podologist and what do they do?
-468|A podologist is a health professional who assesses and cares for the health of the feet and nails and refers you to a doctor when necessary. Podologists provide care for ingrown toenails, nail fungus, corns, cracked heels and deformed nails.
-469|What is the difference between a podologist and a foot spa?
-470|Podology usually involves a more clinical assessment that takes medical risks, suspected infection and chronic disease into account. Care respects the nail's anatomy and is done with podological instruments and the burr technique, under hygienic conditions with sterile instruments.
-471|How long does the first session take?
-472|It depends on the complaint and the procedure; many first assessments take around 30–60 minutes. Contact us for the exact time.
-473|Is it painful?
-474|The aim is comfort; the procedure is controlled and we pause whenever you feel discomfort. Sensitivity varies from person to person, and you are informed beforehand.
-475|How should I prepare?
-476|Clean socks and comfortable shoes are enough. It helps to tell us about any topical products and medication you use.
-477|I have diabetes; when should I come?
-478|If you have a wound, discolouration, swelling, sudden pain or numbness, get assessed without delay. How often you need routine check-ups depends on your doctor and your risk profile.
-479|Can I have podological care during pregnancy?
-480|Yes. Regular podological care helps make pregnancy more comfortable despite the extra load on the feet, swelling and dry heels.
-481|How much does a podologist cost?
-482|The fee depends on your complaint, the type of care and the number of sessions. You will get clear information after the first assessment. For current prices, contact us by phone or WhatsApp.
-483|How many sessions are needed?
-484|Preventive care is usually completed in one session. Ingrown toenails, nail fungus or deformed nails may need a follow-up plan of several sessions; the plan is explained after the assessment.
-485|Cancelling an appointment
-486|If you cannot make your appointment, please let us know at least one working day in advance.
-487|Privacy Notice and Cookie Policy | Podologist E. Didem Aksoy
-488|Privacy notice on the protection of personal data and information about cookies used on this website.
-489|Privacy
-490|Information under Turkish Personal Data Protection Law No. 6698 (KVKK).
-491|Data controller
-492|E. Didem Aksoy — Büyükşehir Mahallesi, Cumhuriyet Caddesi, Ekinoks Rezidans E1 Blok, Kat: 3, Daire: 107, Beylikdüzü / İstanbul. Contact: +90 (538) 742 85 95,
-493|Personal data processed and purposes
-494|Identity and contact details (name, phone, e-mail): to create appointments and communicate with you.
-495|Notes you share in the appointment form: to assess your request.
-496|Information required by legal obligations: compliance with the relevant legislation.
-497|Legal basis and collection method
-498|Your personal data are collected via the website form, phone, WhatsApp and e-mail and processed on the legal bases set out in Article 5 of the KVKK: being directly related to the conclusion of a contract, and your explicit consent.
-499|Transfer
-500|Your personal data are not shared with third parties except where required by law. The servers of WhatsApp and e-mail providers may be located abroad.
-501|Your rights
-502|You can submit requests regarding your rights under Article 11 of the KVKK in writing to the address above, by e-mail to
-503|or via +90 (538) 742 85 95.
-504|Cookies and web analytics
-505|No cookies that are not necessary for the website to work are used without your consent. Google Analytics (Google LLC) runs only if you choose “Accept” in the cookie notice, to understand the number of visitors and which pages are read. This tool may process data such as a shortened version of your IP address and browser and device information, and these data may be transferred to servers abroad. You can withdraw your consent at any time by deleting your browser cookies; the notice will then be shown again. Fonts and images are loaded from our own server.
-506|Sweaty and Smelly Feet: What Causes Them and What Helps in Daily Care? | Podologist E. Didem Aksoy
-507|Why do feet sweat and smell, why do socks and shoes matter, and what can you do in daily care? When should you see a doctor?
-508|Sweaty and Smelly Feet: What Causes Them and What Helps in Daily Care?
-509|The feet have some of the densest sweat glands in the body. Sweat itself has no smell; odour develops when bacteria that multiply in a warm, closed environment break down sweat and dead skin. So foot odour is usually less about poor hygiene and more about feet staying damp all day.
-510|What makes sweating and odour worse
-511|Wearing the same non-breathable shoes all day
-512|Synthetic socks that hold moisture
-513|Putting shoes back on before they have dried completely
-514|Stress, hot weather and intense physical activity
-515|Thickened skin on the soles, which holds moisture and gives bacteria a place to grow
-516|A fungal infection between the toes (it may come with itching, peeling or whitish skin)
-517|What helps in daily care?
-518|Wash your feet every day with lukewarm water and soap, and dry carefully between the toes.
-519|Choose cotton, wool or moisture-wicking technical socks; change them every day, or during the day if needed.
-520|Rotate your shoes so each pair can rest and dry for at least a day.
-521|Dry removable insoles separately and replace them when worn.
-522|At home, leave your feet uncovered as much as possible.
-523|Do not scrape thickened skin on the soles with sharp tools at home; deep cuts increase the risk of infection.
-524|Where podological care helps
-525|The podologist safely removes thickened skin on the soles and build-up around the nails with sterile instruments, and checks the skin and the spaces between the toes. This reduces the surface where moisture and bacteria cling. You get personal advice on socks, shoes and daily care habits. If there is a finding such as suspected fungus, you are referred to a doctor for diagnosis and treatment.
-526|When should you see a doctor?
-527|See a dermatologist if sweating clearly affects your daily life, does not improve despite changing socks and shoes, or if you also sweat excessively on your hands or underarms. Excessive sweating (hyperhidrosis) is a condition that should be assessed by a doctor. A doctor's assessment is also needed if there is itching, peeling, redness or a wound.
-528|This article is for general information only; it is not a personal diagnosis or treatment instruction.
-529|Get an assessment
-530|Book a podological assessment before the problem grows.
-531|Other articles
-532|en
-533|Diabetic Daily Foot Care: How to Do It | Podologist E. Didem Aksoy
-534|Daily checks, washing and drying, moisturising, nail cutting and choosing shoes for diabetic feet. Which signs mean you should see a doctor immediately?
-535|How to Care for Diabetic Feet Every Day
-536|An introduction to daily checks, washing and drying in lukewarm water, and proper moisturising.
-537|Over time, diabetes can affect the nerves and circulation in the feet. With reduced feeling, a small cut, blister or corn can grow without being noticed. That is why daily foot care is the most effective way for people with diabetes to act before a wound forms.
-538|Every day
-539|<strong>Check:</strong> Examine your feet every day, including the soles and between the toes; if you cannot see them, use a mirror or ask someone to help.
-540|<strong>Wash:</strong> Use lukewarm water; check the temperature with your hand or elbow. Don't soak your feet for long.
-541|<strong>Dry:</strong> Dry thoroughly with a soft towel, especially between the toes.
-542|<strong>Moisturise:</strong> Apply moisturiser to the heels and soles, but not between the toes.
-543|<strong>Socks:</strong> Wear clean, seamless socks that are not tight.
-544|What to avoid
-545|Walking barefoot, or putting a hot-water bottle or heater close to your feet
-546|Trying to remove a corn yourself with a razor, acid plaster or corn remover
-547|Cutting nails deep into the corners
-548|Nail and corn care
-549|Nails should be cut straight across with the corners filed lightly. If you have poor eyesight, reduced feeling or thick nails, nail cutting and corn care should be done by a podologist under sterile conditions.
-550|See a doctor immediately
-551|If you notice a wound, colour change (redness, bruising, blackening), swelling, warmth, discharge or sudden pain in your foot, see your doctor without waiting. For regular foot examinations, follow the check-up schedule your doctor recommends.
-552|How to Choose the Right Shoes: Tips for Foot Health | Podologist E. Didem Aksoy
-553|Toe box width, heel support, sole structure and the right size: what to look for when choosing shoes for foot health, and common mistakes.
-554|How to Choose the Right Shoes: Tips for Foot Health
-555|Practical notes on a roomy toe box, heel support and a stable sole.
-556|Choosing shoes that are good for your feet
-557|Wrong shoes are behind many foot problems such as corns, ingrown toenails and heel pain. The right shoe supports the natural shape of the foot without squeezing it.
-558|What to look for when choosing shoes
-559|<strong>Toe box:</strong> Your toes should move freely; there should be about a finger's width between your longest toe and the tip of the shoe.
-560|<strong>Width:</strong> The widest part of your foot should not be squeezed; narrow, pointed shoes can increase ingrown toenails and corns.
-561|<strong>Heel support:</strong> The back of the shoe should hold the heel, and your foot should not slide inside.
-562|<strong>Sole:</strong> Choose a shock-absorbing, non-slip sole that is not too thin.
-563|<strong>Heel height:</strong> For everyday use, a 2–4 cm heel is comfortable for most people.
-564|Tips for trying on and buying
-565|Feet swell during the day, so try shoes on in the afternoon.
-566|Try both shoes with the socks you will wear and walk around the shop.
-567|Don't buy tight shoes thinking they will “stretch with time”.
-568|If you have diabetes, check the inside of the shoe with your hand before putting it on.
-569|Choosing socks
-570|Choose cotton or moisture-wicking socks that reduce sweating and change them every day. When exercising, use sports socks with seams that don't rub.
-571|Foot Health Articles | Podologist E. Didem Aksoy, Istanbul
-572|Articles from a podologist on what a podologist does, ingrown toenails, nail fungus, thickened nails, sweaty feet, cracked heels, corns and diabetic foot care.
-573|Articles from a podologist on daily care for diabetic feet, choosing the right shoes and preventing corns.
-574|Common causes of ingrown toenails, mistakes to avoid at home, and when professional care is needed.
-575|The first signs of nail fungus, how it spreads, and the role of podological care alongside your doctor's treatment.
-576|Causes of cracked heels, proper home care and when professional support is needed.
-577|The causes of corns and warts, which are often confused, how they look different and where to seek help.
-578|Managing friction and pressure; when might a professional assessment be needed?
-579|What Causes Corns and How to Prevent Them | Podologist E. Didem Aksoy
-580|The role of friction and pressure in corns, ways to prevent them, what not to do at home and when a professional assessment is needed.
-581|What Causes Corns and How to Prevent Them
-582|A corn is the skin thickening to protect itself against repeated pressure and friction. Corns usually appear on top of the toes, between the toes and on the weight-bearing areas of the sole.
-583|Main causes of corns
-584|Tight, stiff or ill-fitting shoes
-585|Foot deformities such as hammer toe or hallux valgus (bunion)
-586|Walking style and uneven distribution of load on the sole
-587|Wearing shoes without socks
-588|To reduce corns
-589|Choose shoes that fit well and have a wide toe box.
-590|Use silicone pads and toe spacers to protect pressure points.
-591|Moisturise your skin regularly.
-592|If needed, ask a doctor to assess you for insoles.
-593|What not to do at home
-594|Acid corn plasters and deep cutting increase the risk of wounds and infection, especially for people with diabetes or circulation problems. Do not try to cut a corn with a razor or scissors.
-595|In podological care, the calloused and hardened skin is thinned in a controlled way with sterile instruments, any corn core is removed, and advice is given to reduce pressure. As corns can come back until their cause is removed, regular care and the right shoes should go together.
-596|If redness, warmth, discharge or pain gets worse, seek care without delay.
-597|What Is the Difference Between a Corn and a Wart? | Podologist E. Didem Aksoy
-598|How can you tell whether a hard spot on your foot is a corn or a wart? Causes, differences in appearance, and who to see for each.
-599|What Is the Difference Between a Corn and a Wart?
-600|Hard, painful spots on the sole are often taken for “corns”, but some are warts. Because their cause and care are different, it is important to tell them apart.
-601|A corn is the skin thickening against repeated pressure and friction. It is not contagious. It usually forms where the shoe presses or where the most load falls on the sole. It may have a hard core in the middle and hurts when pressed from above.
-602|Wart
-603|A wart is a skin growth caused by the human papillomavirus (HPV) and is contagious. It can be picked up in shared areas such as pools and showers. Small black dots (capillaries) may be visible on its surface, and the normal skin lines are interrupted over the wart. It usually hurts when squeezed from the sides.
-604|The differences in short
-605|<strong>Cause:</strong> Corns come from pressure and friction, warts from a virus.
-606|<strong>Spread:</strong> Corns are not contagious; warts can be.
-607|<strong>Appearance:</strong> Warts may have black dots, and skin lines are interrupted.
-608|<strong>Pain:</strong> Corns hurt more when pressed from above, warts when squeezed from the sides.
-609|Who should you see?
-610|For corns, podological care thins the hardened skin in a controlled way and gives advice to reduce pressure. If a wart is suspected, see a dermatologist for diagnosis and treatment. If you are not sure, this distinction is made during the assessment and you are referred to a doctor if needed.
-611|People with diabetes should not treat corns or warts at home with cauterising products, acid plasters or cutting tools.
-612|What Is a Podologist and What Do They Do? When to See One | E. Didem Aksoy
-613|Who is a podologist, which problems do they treat, and how do they differ from a dermatologist and a foot spa? When should you see one, and what happens at the first appointment?
-614|What Is a Podologist and What Do They Do? When Should You See One?
-615|A podologist is a health professional who assesses and cares for the health of the skin and nails of the feet. In Türkiye, podology is taught in two-year associate degree programmes at universities. A podologist does not diagnose or prescribe medication; they provide mechanical care for the feet and nails and refer you to a doctor when they see a risk.
-616|Which problems does a podologist deal with?
-617|Ingrown toenails and nail bracing for ingrown toenails
-618|Mechanical cleaning and thinning of nails affected by fungus
-619|Thickened, misshapen (deformed) nails
-620|Corns and hardened skin (hyperkeratosis)
-621|Cracked heels
-622|Regular, preventive foot care for people with diabetes
-623|Foot care for athletes and during pregnancy
-624|Podologist, dermatologist and foot spa: the differences
-625|A dermatologist is a doctor who diagnoses skin and nail diseases and starts medical treatment if needed. A podologist works on the care side that supports this treatment; for example, by reducing the thickness of a fungal nail, they can help the medication work on the nail. Foot spas mostly offer cosmetic pedicures. In podological care, the nail's anatomy is respected, sterile instruments and single-use materials are used, and risks such as diabetes or circulation problems are taken into account.
-626|When should you see a podologist?
-627|When pain, redness or swelling starts at the edge of a nail
-628|When you notice discolouration, thickening or crumbling of a nail
-629|When a corn starts to hurt when you walk
-630|If you have diabetes, for regular check-ups even without complaints
-631|When you cannot safely cut your own nails (older age, poor eyesight, etc.)
-632|If there is discharge, spreading redness, fever or an open wound on a diabetic foot, you should see a doctor first.
-633|What happens at the first appointment?
-634|You will be asked about your complaint, medication and chronic conditions, and your feet and nails will be examined. Then suitable care is provided and you are told what to pay attention to at home. Many first assessments take 30–60 minutes.
-635|What Causes an Ingrown Toenail? What Not to Do at Home | Podologist
-636|Why do ingrown toenails happen and what are the signs? Common mistakes at home, when to see a podologist or doctor, and what nail bracing is.
-637|What Causes an Ingrown Toenail? What Not to Do at Home
-638|An ingrown toenail occurs when the edge of the nail digs into the surrounding skin. It is most common on the big toe. It starts as slight tenderness; if neglected, it can progress to redness, swelling and infection.
-639|Common causes of ingrown toenails
-640|Cutting the nail rounded at the corners or too short
-641|Narrow-toed or small shoes, frequent use of high heels
-642|Knocks to the nail, repeated pressure during sport
-643|A naturally curved (convex) nail shape
-644|Excessive sweating of the feet and softened skin
-645|Symptoms
-646|Pain, tenderness to pressure, redness and swelling at the nail edge. In later stages, discharge and excess tissue (granulation) may form at the nail edge.
-647|Trying to cut the ingrown corner deeply with scissors or tweezers
-648|Pushing cotton or hard objects into the nail edge
-649|Using non-sterile instruments
-650|Continuing to wait when there is discharge or spreading redness
-651|These attempts often make the nail dig in deeper as it grows and increase the risk of infection.
-652|Podological care and nail bracing
-653|In podological care, the ingrown nail edge is relieved with sterile instruments and the nail is shaped correctly. In recurring cases, special brace or strip systems placed on the nail can help correct its curve over time. This method is applied without removing the nail; the number of sessions depends on the nail and is explained after the assessment.
-654|When should you see a doctor?
-655|If there is marked discharge, fever, redness spreading along the toe, or a risk factor such as diabetes, see a doctor first. Podological care does not replace the treatment of an infection.
-656|Prevention
-657|Cut nails straight across, file the corners lightly and don't cut them too short.
-658|Choose shoes with a wide toe box that fit your feet.
-659|Keep your feet dry and wear cotton socks.
-660|How to Recognise Nail Fungus and How It Spreads | Podologist E. Didem Aksoy
-661|The first signs of nail fungus (onychomycosis), how it spreads, who gets it more often and the role of podological care during treatment.
-662|How to Recognise Nail Fungus and How It Spreads
-663|Nail fungus (onychomycosis) is a fungal infection of the nail and nail bed. It is much more common in toenails than fingernails and usually progresses slowly.
-664|First signs
-665|White-yellow spots at the tip or edge of the nail
-666|Thickening and dulling of the nail
-667|Debris under the nail, crumbling and breaking
-668|Change in nail shape, sometimes a slight odour
-669|Not every discolouration is fungus; psoriasis, trauma and other causes can look similar. A doctor's assessment and, if needed, a laboratory test are required for a definite diagnosis.
-670|How does it spread?
-671|Walking barefoot in damp shared areas such as pools, gyms and hammams
-672|Sharing towels, slippers and shoes
-673|Pedicures with unsterilised instruments
-674|Athlete's foot (fungus between the toes) spreading to the nail
-675|Who gets it more often?
-676|It is more common in older people, people with diabetes or circulation problems, people with weakened immunity, those whose feet sweat a lot, and athletes.
-677|Podological care during treatment
-678|Nail fungus is diagnosed and treated with medication by a doctor. Podological care supports this process: the thickened nail is thinned and mechanically cleaned with the burr technique. This makes the nail more comfortable and can help topical medication reach the nail. Because a nail takes months to grow out completely, regular follow-up is important.
-679|Prevention tips
-680|Wear slippers in shared areas and don't share towels or slippers.
-681|Dry your feet thoroughly, especially between the toes.
-682|Air your shoes and change your socks every day.
-683|Make sure pedicures are done with sterile instruments.
-684|What Causes Cracked Heels and How to Prevent Them | Podologist E. Didem Aksoy
-685|Causes of cracked heels, the risks of deep cracks, home-care tips and how podological care helps.
-686|What Causes Cracked Heels and How to Prevent Them
-687|Cracked heels are fissures that form when heel skin dries out, thickens and loses its elasticity. Superficial cracks are mostly cosmetic; when they deepen, they can cause pain when walking, bleeding and a risk of infection.
-688|Common causes
-689|Dry skin, not enough moisturising
-690|Walking for long periods in open-backed slippers and sandals
-691|Standing for long periods, excess weight
-692|Washing feet often and for long in hot water
-693|Conditions such as diabetes, thyroid disease, eczema and psoriasis
-694|Home-care tips
-695|Wash your feet in lukewarm water and dry them thoroughly.
-696|Use a moisturiser containing urea every day, ideally in the evening.
-697|Don't cut hard skin with a razor or knife; this can cause deep wounds.
-698|Choose supportive shoes that hold the heel.
-699|In podological care, thickened and hardened skin is thinned in a controlled way with sterile instruments and the edges of the cracks are smoothed. This helps the moisturiser work better and aims to stop the cracks from deepening. How often you need care depends on the condition of your skin.
-700|When should you see a doctor?
-701|If a crack is bleeding, has discharge or redness, or if you have diabetes, don't ignore it; a doctor's assessment is needed.
-702|Why Do Toenails Thicken with Age? Caring for Thick Nails | Podologist E. Didem Aksoy
-703|Why do toenails get thicker and harder to cut with age? What not to do at home, podological care and when to see a doctor.
-704|Why Do Toenails Thicken with Age? Caring for Thick Nails
-705|As we get older, toenails grow more slowly, layers of nail build up and the nail can thicken. A thickened nail becomes hard, may turn yellowish and is difficult to cut with ordinary scissors. When poor eyesight, stiff joints or difficulty bending are added, regular nail care can easily fall behind.
-706|Common causes of thickened nails
-707|Slower nail growth with age
-708|Tight shoes or repeated knocks over the years
-709|Chronic conditions such as circulation problems and diabetes
-710|Skin conditions such as psoriasis
-711|Do not try to shorten a thick nail in one go by cutting deep into the corners; this can lead to an ingrown toenail.
-712|Do not use razor blades, craft knives or similar cutting tools.
-713|If you have diabetes or circulation problems, even a small cut around the nail can cause serious problems; do not force the care yourself.
-714|What happens in podological care?
-715|The podologist thins the thickened nail in a controlled way with sterile instruments and a rotary file, cuts it to the right length and tidies the edges. This reduces pressure and pain inside the shoe and lowers the risk of an ingrown nail. The care interval is agreed together based on how fast your nail grows; for most people regular care every few weeks is enough. If discolouration, crumbling or suspected fungus is seen, you are referred to a doctor for diagnosis and treatment.
-716|See a doctor if there is pain, redness, discharge or a dark discolouration under or around the nail, or if one single nail has thickened quickly. If you have diabetes, talk to your doctor about every new change you notice in your feet.
-717|We use analytics cookies, with your consent, to improve our website. Details:
-718|Privacy and Cookie Policy
-719|Accept
-720|Decline
-721|Cookie notice
-722|Hello, my appointment request:
-723|Full name
-724|Phone
-725|Preferred time
-726|Note
-727|Consent to commercial messages
-728|Yes
-729|No
-730|Appointment request
-731|Sending…
-732|Your request has been sent. We will get back to you as soon as possible.
-733|Please check your name and phone number (at least 7 digits).
-734|Too many attempts in a short time. Please try again in a minute.
-735|It could not be sent right now. Please send it via WhatsApp or give us a call.
+60|Instagram
+61|Menu
+62|Privacy Notice (KVKK)
+63|Services
+64|Opening Hours
+65|Monday: 10:00 – 18:00
+66|Tuesday: 10:00 – 18:00
+67|Wednesday: 10:00 – 18:00
+68|Thursday: 10:00 – 18:00
+69|Friday: 10:00 – 18:00
+70|Saturday: 10:00 – 18:00
+71|Sunday: Closed
+72|Message us on WhatsApp
+73|info@podologdidemaksoy.com
+74|Online appointment form
+75|Address
+76|Büyükşehir Mahallesi, Cumhuriyet Caddesi, Ekinoks Rezidans E1 Blok, Kat: 3, Daire: 107, Beylikdüzü / İstanbul
+77|© 2026 E. Didem Aksoy — All rights reserved.
+78|Last updated:
+79|· Content responsibility: Podologist E. Didem Aksoy,
+80|Medical disclaimer: The content on this website is for promotional and general information purposes only and does not constitute diagnosis, treatment or personal medical advice. In an emergency, call 112.
+81|Call now
+82|Podological foot and nail care in Beylikdüzü, Istanbul: ingrown toenails, nail fungus, corns, cracked heels and diabetic foot care.
+83|Podiatric
+84|Büyükşehir Mah. Cumhuriyet Cad. Ekinoks Rezidans E1 Blok Kat: 3 Daire: 107
+85|Beylikdüzü
+86|Istanbul
+87|Esenyurt
+88|Büyükçekmece
+89|Avcılar
+90|Ingrown toenail
+91|Nail fungus
+92|Corns
+93|Cracked heels
+94|Diabetic foot care
+95|https://www.instagram.com/podologdidemaksoy/
+96|Thickened and Deformed Nail Care in Istanbul | Podologist
+97|Assessment and controlled thinning of thickened, misshapen nails as part of podological care. Book with podologist E. Didem Aksoy in Beylikdüzü, Istanbul.
+98|What Is a Deformed Nail? Causes and Podological Care
+99|Podological care for thickened, misshapen nails with assessment and controlled thinning/shaping.
+100|Care for thickened and deformed nails
+101|Nail deformity refers to changes in the normal shape, thickness, colour or surface of the nail. These changes, seen especially in toenails, can appear as thickening, loss of shape, a rough surface or a change in the way the nail grows.
+102|Deformed nails are not only a cosmetic issue. In advanced cases they can cause discomfort in shoes, tenderness under pressure and a loss of everyday comfort.
+103|Podological nail care includes assessing the current condition of the nail and, where appropriate, controlled care of the nail plate. The approach depends on the cause of the deformity and on your needs.
+104|What Causes Deformed Nails?
+105|Nail deformities can develop for different reasons. To choose the right care, the possible causes of the change in the nail should be assessed first.
+106|1. Trauma and repeated pressure
+107|Knocks to the toes, constant pressure on the nail or long-term use of ill-fitting shoes can change the shape and structure of the nail plate.
+108|2. Nail fungus
+109|Fungal nail infections can cause thickening, yellowing, brittleness and changes in shape. However, these signs alone are not enough to diagnose a fungal infection.
+110|3. Changes related to the nail bed and nail matrix
+111|If the structures responsible for forming and growing the nail are affected, the nail may grow with a different shape or surface.
+112|4. Systemic conditions and age-related changes
+113|Certain health problems, circulation problems and changes that come with age can affect how nails grow and their structure.
+114|5. Incorrect nail cutting and unsuitable care
+115|Cutting nails incorrectly or uncontrolled interventions on the nail plate can cause problems in the nail and the surrounding tissue.
+116|What Are the Signs of a Deformed Nail?
+117|Nail deformity can look different from person to person. The most common signs are:
+118|Thickening of the nail plate
+119|Yellowing or other changes in nail colour
+120|Rough or uneven nail surface
+121|Bending, curling or loss of shape of the nail
+122|Partial separation of the nail from its bed
+123|The nail growing in an unusual direction
+124|A feeling of pressure and discomfort inside shoes
+125|Because these signs can have different causes, the current condition of the nail needs to be assessed to decide on the right care.
+126|The Role of Podology in Deformed Nail Care
+127|Podology is a field covering assessment and care aimed at protecting foot health. For deformed nails, the podological approach aims to provide care suited to the nail's current condition and to identify your foot-health needs.
+128|In suitable cases, podological nail care includes:
+129|Assessing the thickness and structure of the nail plate.
+130|Controlled care of thickened and uneven areas of the nail.
+131|Taking care to protect the tissue around the nail.
+132|Aiming to reduce pressure and discomfort caused by footwear.
+133|Advice on nail care and choosing shoes that suit you.
+134|Referral to a doctor when necessary.
+135|The procedures depend on the condition of the nail, your medical history and existing risk factors. Podological care does not replace the diagnosis and treatment of an underlying disease.
+136|How Is Deformed Nail Care Done?
+137|The first step is assessing the nail and the surrounding tissue. The thickness, shape and colour of the nail, the condition of the surrounding tissue and possible risk factors are taken into account.
+138|Where appropriate, care such as controlled thinning and shaping of the nail plate can be carried out within professional limits and in line with hygiene and sterilisation rules.
+139|After the care, regular follow-up, suitable footwear and correct nail cutting are important.
+140|Because nails grow slowly, it can take time to follow changes in appearance. Results depend on the cause of the deformity, the nail's growth rate and your general health.
+141|How Should You Care for Deformed Nails at Home?
+142|Daily care habits are important to protect nail health and reduce the risk of new problems.
+143|Keep your feet clean and dry.
+144|Cut your nails carefully to a suitable length.
+145|Avoid tight shoes that press on the toes.
+146|Do not force, pull off or thin the nail plate in an uncontrolled way.
+147|If the nail is clearly thickened or discoloured, do not use random products.
+148|Watch for changes in the nail and see a health professional when needed.
+149|People with diabetes, circulation problems or reduced feeling in the feet should get professional advice before treating their own nails.
+150|When Should You See a Doctor About Deformed Nails?
+151|A nail deformity may be caused by a fungal infection, trauma or another health problem, so in some cases a doctor's assessment is needed.
+152|Seek medical care if you notice the following:
+153|Redness, swelling or discharge around the nail
+154|Marked or increasing pain
+155|The nail separating from its bed
+156|Persistent colour changes with no known cause
+157|Bleeding or a dark area under the nail
+158|Nail changes that become noticeable within a short time
+159|If nail fungus is suspected, a doctor's assessment and, if necessary, a laboratory test can confirm the diagnosis.
+160|Why Is Regular Follow-up Important?
+161|Nails grow continuously, so a single treatment may not remove the cause of the deformity. If repeated pressure, trauma or conditions affecting nail growth continue, similar changes can come back.
+162|Regular follow-up helps monitor changes as the nail grows and reassess your care needs.
+163|Get Professional Support for Your Nail Health
+164|The right approach to deformed nails starts with understanding the cause of the change and choosing care that suits you.
+165|If you notice thickening, loss of shape, an uneven surface or discolouration in your nails, a professional assessment can tell you about suitable care options.
+166|Remember: caring for healthy nails is not only about appearance but also about protecting the nail and the surrounding tissue.
+167|The information on this page is for general information only. Podological care does not replace the diagnosis and treatment of an underlying disease; please see your doctor when necessary.
+168|Book an appointment
+169|Book an assessment and care appointment for thickened and deformed nails.
+170|Call Now
+171|Hello, I would like to book an appointment for thickened/deformed nail care.
+172|Related articles
+173|Thickened Toenails with Age
+174|How to Recognise Nail Fungus
+175|Podological care
+176|Beylikdüzü, Istanbul
+177|Diabetic Foot Care in Istanbul | Podologist E. Didem Aksoy
+178|Regular podological foot care and check-ups for people with diabetes under sterile conditions, with referral to a doctor when needed. Book in Beylikdüzü, Istanbul.
+179|Regular podological care under sterile conditions to help prevent foot problems in people with diabetes.
+180|Diabetic foot care and check-ups
+181|Diabetes, one of the most common conditions of our time, plays a role in many health problems.
+182|Diabetes affects many systems of the body, so people with diabetes have many things to pay attention to. Foot care is an important one. People with diabetes should have regular podological assessments and find out whether they need professional care support.
+183|Regular foot care is very important for people with diabetes to prevent problems that may develop.
+184|Ingrown nails and infections caused by incorrect nail cutting, corns that break the skin, neuropathy in the hands and feet, being unable to feel foreign objects underfoot because of lost sensation, losing the sense of hot and cold, and burning, numbness or tingling are some of the foot problems that can come with diabetes.
+185|Regular podological foot care under hygienic conditions with sterile instruments and methods helps people with diabetes protect their foot health and prevent problems.
+186|Book an assessment and care appointment for diabetic foot care.
+187|Hello, I would like to book an appointment for diabetic foot care.
+188|Diabetic Daily Foot Care
+189|Pregnancy Foot Care in Istanbul | Podologist E. Didem Aksoy
+190|Comfortable, hygienic podological foot care during pregnancy for added load, swelling and dry heels. Book with podologist E. Didem Aksoy in Beylikdüzü, Istanbul.
+191|Regular podological care during pregnancy for more comfort with added load, swelling and dry heels.
+192|Foot care during pregnancy
+193|During pregnancy the body changes not only in the torso; as body weight increases, so does the load on the feet. Many changes can follow from this extra weight.
+194|The most common change in the feet is flattening of the arch. This is a form of deformity, and after the arch flattens, foot pain and ingrown toenails may occur.
+195|As pregnancy progresses, hormonal changes lead the body to retain more water; this is normal in pregnancy, but it can cause discomfort for the mother.
+196|Water retention causes swelling and oedema in the feet. To relieve swollen feet, many mothers switch to slippers, which in turn can lead to dry, cracked heels.
+197|Pregnancy foot care is very important to prevent these problems. With regular podological foot care during pregnancy you can help prevent them and go through pregnancy more comfortably.
+198|Book an assessment and care appointment for pregnancy foot care.
+199|Hello, I would like to book an appointment for pregnancy foot care.
+200|What Causes Cracked Heels?
+201|Podological Care Services | Podologist in Beylikdüzü, Istanbul
+202|Preventive foot care, diabetic foot, ingrown toenails, nail fungus, corns, cracked heels, deformed nails, sports and pregnancy foot care in Beylikdüzü, Istanbul.
+203|All our podological services, from preventive care to ingrown toenails and from diabetic foot to pregnancy foot care.
+204|Preventive foot care with sterile instruments by a podologist
+205|Preventive, relieving care with correct nail cutting using podological instruments, the burr (drill) technique and removal of dead skin.
+206|Learn more
+207|Podological care for ingrown toenails
+208|Podological care and nail bracing for ingrown toenails, aiming to correct the problem at the nail bed without damaging the nail grooves.
+209|Podological care for nail fungus with the burr technique
+210|A podological approach with mechanical cleaning of the nail using the burr technique, helping the nail grow out healthy from root to tip.
+211|Podological care for cracked heels
+212|Keeping dry, hard and calloused heel skin under control with regular podological care.
+213|Sports foot care
+214|Care to help prevent ingrown toenails, corns and deformities in athletes' feet, which are under constant pressure.
+215|Corn care on the foot
+216|Regular podological care for corns caused by pressure and friction; the differences between a corn and a wart.
+217|<strong>Transparency note:</strong> Cosmetic or medical products used in foot care differ from person to person. Which procedures are suitable becomes clear at the examination.
+218|Preventive Foot Care in Istanbul | Podologist E. Didem Aksoy
+219|Preventive foot care with correct nail cutting using podological instruments, the burr technique and removal of dead skin. Book in a sterile setting in Beylikdüzü, Istanbul.
+220|This is protective, preventive and relieving care. It includes correct nail cutting with podological instruments, smoothing the nail surface with the burr technique, cleaning the nail grooves and removing dead skin from the feet. All steps are carried out under hygienic conditions with sterile instruments, keeping your comfort in mind.
+221|The aim of preventive foot care is to prevent problems that may develop in the feet or nails and to bring relief. It is care for both appearance and foot health.
+222|Small foot problems should not be ignored!
+223|Regular podological care under hygienic conditions helps protect the integrity of the skin and nails and reduce the risk of infection. In people who have preventive care regularly, many foot and nail problems can be noticed at an early stage.
+224|Book an assessment and care appointment for preventive foot care.
+225|Hello, I would like to book an appointment for preventive foot care.
+226|What Is a Podologist?
+227|Sweaty and smelly feet
+228|Choosing the Right Shoes
+229|Corn and Callus Care in Istanbul | Podologist E. Didem Aksoy
+230|Podological care for corns caused by pressure and friction, the difference between corns and warts, and prevention tips. Book in a sterile setting in Beylikdüzü, Istanbul.
+231|A corn (callus) is one of the most common skin problems. It forms because of excess pressure, friction, bone deformities and pressure imbalances. Regular podological care of the affected area is very important.
+232|The location and size of corns can vary depending on their cause. It is very hard to get a lasting result without removing the cause of the corn. Without professional support, corns can become painful.
+233|Careless use of corn plasters, acid drops and ointments can make the affected area larger and damage the skin.
+234|Corns, which come in many types, are more common in people whose feet sweat, who stand for long periods during the day, or who wear shoes that don't suit their foot shape.
+235|Differences Between Corns and Warts
+236|A corn can sometimes be confused with a wart that appears as a white plaque. The differences are:
+237|Warts become visible when the white plaque on the surface thins, and they have clusters of small black dots.
+238|Corns are thick, hard, white and uniform. Corns between the toes, however, can be thin because of sweat and moisture.
+239|Warts may bleed at their centre.
+240|A wart is a viral condition. It is contagious and may bleed, so it should be treated by a doctor in a medical setting.
+241|With regular podological care of corns, which form a hard layer of skin through excess pressure and friction, it is possible to regain comfort and quality of daily life.
+242|Book an assessment and care appointment for corns and calluses.
+243|Hello, I would like to book an appointment for corn care.
+244|Corns vs. Warts
+245|Preventing Corns
+246|Sports Foot Care in Istanbul | Podologist E. Didem Aksoy
+247|Podological care to help prevent ingrown toenails, corns and nail problems in feet under running and training load. Book in Beylikdüzü, Istanbul.
+248|Foot care is something professional athletes and anyone who exercises regularly should not neglect, because their feet are constantly active and under pressure. Without regular foot care, pressure on the feet, nails and soles can cause problems such as ingrown toenails, corns and nail deformities.
+249|Regular podological foot care helps prevent problems that may develop and protect athletes' foot health.
+250|Book an assessment and care appointment for sports foot care.
+251|Hello, I would like to book an appointment for sports foot care.
+252|What Causes an Ingrown Toenail?
+253|Ingrown Toenail Treatment and Nail Bracing in Istanbul | Podologist
+254|Podological care and nail bracing for ingrown toenails without damaging the nail grooves. Book with podologist E. Didem Aksoy in Beylikdüzü, Istanbul.
+255|An ingrown toenail is when, for various reasons, the nail grows into the nail bed and the nail and nail bed are disrupted. It happens when the nail curls and digs into the skin. It first shows as tenderness and a slight pricking feeling at the nail edges. If not addressed in time, severe pain, warmth, swelling and discharge may develop. The course can be harder especially for people with diabetes, pregnant women and active athletes.
+256|With podological care of an ingrown nail, it is possible to regain everyday comfort and improve quality of life.
+257|What Causes an Ingrown Toenail?
+258|Incorrect nail cutting
+259|Tight shoes and socks that squeeze the foot and nail
+260|Lack or loss of balance between nail length and nail bed width
+261|Nail deformities
+262|Injury to the nail
+263|Losing the nail after various knocks
+264|Aggressive manicure and pedicure that ignores the nail's anatomy
+265|What Are the Signs of an Ingrown Toenail?
+266|Tenderness at the nail bed
+267|A pricking feeling under pressure
+268|Redness around the nail
+269|Swelling around the nail
+270|Warmth and discharge around the nail
+271|When an ingrown toenail occurs, correcting the nail with podological methods helps the nail grow healthily, relieves the pricking feeling and improves daily comfort. The aim of podology for ingrown nails is to correct the problem where it is, at the nail bed, without damaging the nail grooves, and to support healthy nail growth.
+272|Podological Nail Bracing
+273|Podological nail bracing is a method that aims to correct the misshapen nail plate in ingrown nails and support the nail's natural direction of growth.
+274|A suitable brace (wire) system is placed on the nail plate. The aim is to apply a controlled corrective force to the nail.
+275|For most people the procedure is comfortable. You can continue your daily life without a break afterwards; with less pressure on the nail, daily activities may even become more comfortable.
+276|Nail bracing for an ingrown toenail
+277|Podological nail bracing
+278|Book an assessment and care appointment for ingrown toenails and nail bracing.
+279|Hello, I would like to book an appointment for an ingrown toenail / nail bracing.
+280|Nail Fungus Care in Istanbul | Podologist E. Didem Aksoy
+281|Nail fungus symptoms, risk factors and podological care with the burr technique, supporting your doctor's treatment. Book in Beylikdüzü, Istanbul.
+282|It is a common fungal infection that starts as a white or yellow spot just under the tip of a fingernail or toenail. It is also called onychomycosis or tinea unguium.
+283|As nail fungus goes deeper into the nail, it can cause discolouration, thickening and crumbling of the nail edges.
+284|Although older people and those with systemic conditions such as diabetes are among the highest risk groups, nail fungus can occur at any age.
+285|Nail fungus affects health and can be cosmetically distressing; if left untreated, it can spread from the affected nail to other nails.
+286|Risk Factors for Nail Fungus
+287|Older age
+288|Systemic diseases such as diabetes
+289|Weakened immune system
+290|Excessive sweating
+291|History of athlete's foot
+292|Walking barefoot in damp shared areas such as swimming pools, gyms, hammams and showers
+293|Using someone else's slippers or shoes
+294|Manicure and pedicure done in unhygienic conditions without sterilisation
+295|Injury or trauma to the nail
+296|Having skin conditions such as psoriasis
+297|Circulation problems
+298|Symptoms of Nail Fungus
+299|Thickened tissue in or under the nail
+300|Nail turning white, yellow or brown
+301|Crumbling, splitting and an irregular structure on the surface or edges of the nail
+302|Change in nail shape
+303|Change in odour
+304|The Podological Approach to Nail Fungus
+305|Nail fungus is diagnosed and treated with medication by a doctor; podological care supports this process. Knowing the nail's anatomy and without destroying its living structures, podology mechanically cleans the nail with the burr technique and keeps it under control, helping the nail grow out healthy from root to tip.
+306|Book an assessment and care appointment for nail fungus.
+307|Hello, I would like to book an appointment for nail fungus.
+308|Cracked Heel Care in Istanbul | Podologist E. Didem Aksoy
+309|Regular podological care and home-care tips for dry, hard and cracked heels. Book with podologist E. Didem Aksoy in Beylikdüzü, Istanbul.
+310|A skin problem caused by dry, hard skin on the heel. Cracked heels develop in several stages. First, dry, hard skin forms around the heel; this is called a callus.
+311|Over time, the fat pads under the heel spread under pressure and turn this calloused skin into cracks. It is more common in people with dry skin. Podological care is very important for people with cracked heels.
+312|If not treated, the cracks can deepen and become painful. Deep cracks are also open to microorganisms, which can lead to infection.
+313|Cracked heels are more common especially in people with dry skin, who walk barefoot, neglect foot care, whose feet lack moisture, who wear open-backed shoes or who have gained weight.
+314|With regular podological foot care, people with cracked heels can keep the problem under control, regain daily comfort and improve their quality of life.
+315|Book an assessment and care appointment for cracked heels.
+316|Hello, I would like to book an appointment for cracked heels.
+317|Contact and Appointments | Podologist E. Didem Aksoy, Beylikdüzü Istanbul
+318|Ekinoks Residence E1 Block, Beylikdüzü, Istanbul. Phone and WhatsApp: +90 538 742 85 95. Mon–Sat 10:00–18:00, closed Sundays. Online appointment form and directions.
+319|Contact and Appointments
+320|For appointments and information, reach us by phone, WhatsApp or the form below.
+321|Contact details
+322|<small>Phone</small>
+323|<small>E-mail</small>
+324|<small>Address</small>
+325|Opening hours
+326|Monday
+327|Tuesday
+328|Wednesday
+329|Thursday
+330|Friday
+331|Saturday
+332|Sunday
+333|Closed
+334|Location
+335|Appointment request form
+336|Full name *
+337|Phone *
+338|+90 5xx xxx xx xx
+339|E-mail (optional)
+340|If you would like us to reply by e-mail
+341|Web
+342|Service
+343|Please select
+344|Foot care for older adults
+345|Nail problems
+346|Ingrown toenail
+347|Nail brace application
+348|Thickened / deformed nails
+349|Nail trimming and shaping
+350|Skin and heels
+351|Hard skin on the soles
+352|Other
+353|I'm not sure what I need, I'd like an assessment
+354|Follow-up appointment
+355|Other (please specify)
+356|What would you like help with?
+357|e.g. foot pain, blister, discolouration
+358|Visit type
+359|First visit
+360|I have been before
+361|How long have you had the problem?
+362|No problem, routine care
+363|Less than 1 week
+364|1–4 weeks
+365|1–6 months
+366|More than 6 months
+367|Tick if applicable
+368|Pain
+369|Redness or swelling
+370|Discharge or infection
+371|Diabetes
+372|Taking blood thinners
+373|Pregnancy
+374|Optional. If you prefer not to share health information, leave this blank; we can talk about it at your appointment.
+375|What would you like to ask?
+376|Available days and times
+377|Treatment time and number of sessions
+378|How to prepare for the appointment
+379|Price information
+380|Another question
+381|Your question
+382|Write your question briefly
+383|Preferred day / time
+384|e.g. Tuesday afternoon
+385|Preferred language
+386|Turkish
+387|English
+388|Deutsch
+389|Language
+390|Your note
+391|Briefly describe your complaint
+392| — I have read it and consent to the processing of my personal data for my appointment/contact request. This consent does not create a medical record. *
+393|I <strong>optionally</strong> consent to receiving commercial electronic messages (SMS/e-mail/WhatsApp). This is not required for an appointment.
+394|Send via WhatsApp
+395|Send via SMS
+396|Send via e-mail
+397|If you choose WhatsApp or SMS, your request opens as a ready-made message to <strong>+90 (538) 742 85 95</strong> – just press "Send". If you choose e-mail, your request is sent directly to <strong>info@podologdidemaksoy.com</strong>.
+398|Getting here
+399|<strong>Public transport:</strong> Easy to reach by Metrobus and IETT bus lines from Beylikdüzü, Esenyurt, Büyükçekmece and Avcılar. Use the “Get directions” button below for the best route.
+400|<strong>Parking:</strong> If you are coming by car, ask about parking when you book.
+401|<strong>Building entrance:</strong> Ekinoks Residence on Cumhuriyet Caddesi, E1 Block, 3rd floor, flat 107.
+402|Get directions
+403|Podologist in Istanbul (Beylikdüzü) | Ingrown Toenail, Nail Fungus, Foot Care | E. Didem Aksoy
+404|Podologist E. Didem Aksoy in Beylikdüzü, Istanbul: ingrown toenails, nail fungus, corns, cracked heels and diabetic foot care. Sterile setting. Appointments: +90 538 742 85 95.
+405|Podologist · Beylikdüzü / Istanbul
+406|Podologist in Istanbul: <em>trustworthy, measured</em> foot and nail care
+407|Hygienic assessment of corns, cracked heels, nail fungus and ingrown toenails; planned care that keeps your comfort in mind, with referral to a doctor when needed.
+408|Ingrown toenails and nail bracing
+409|Ingrown nails: correction <em>at the nail bed</em>
+410|Care that supports healthy nail growth without damaging the nail grooves.
+411|Previous
+412|Slide 1
+413|Slide 2
+414|Next
+415|<strong>Hygiene and sterilisation</strong>
+416|Single-use materials; procedures that reduce the risk of cross-infection
+417|<strong>Comfortable care</strong>
+418|Sterile instruments, with your comfort first
+419|<strong>Clear information</strong>
+420|Before, after, and referral to a doctor if needed
+421|<strong>Doctor referral</strong>
+422|To a dermatologist, orthopaedist or diabetes specialist when needed
+423|What Is Podology?
+424|Podology is a health field that covers protecting foot health, assessing the skin and nails of the feet, and care for calluses, nail deformities and various foot problems.
+425|Its scope includes assessing foot problems from a podological perspective, carrying out the necessary care within professional authority and responsibility, and referring patients to the relevant health institutions when needed.
+426|Who comes to us?
+427|People come for many reasons: corns from shoe friction, thickened skin on the heel, ingrown toenails, thickened or discoloured nails, pain after sport, swelling or discomfort in pregnancy, and the need for regular foot checks because of diabetes.
+428|Not every complaint follows the same protocol; first a safe assessment, then a step-by-step plan that suits you.
+429|<strong>Commercial and medical limits:</strong> We do not sell products or promise a “guaranteed cure” on our website, and we have no commercial ties with any brand.
+430|Podological care services
+431|Personalised podological care for your foot and nail health, carried out under hygienic conditions.
+432|<strong>Sterile</strong>
+433|Sterilisation for every procedure
+434|Why podology?
+435|Small foot problems should not be ignored
+436|Small problems in the nails and skin of the feet can, if neglected, turn into conditions that make daily life difficult. Regular podological care under hygienic conditions helps protect the integrity of the skin and nails and reduce the risk of infection.
+437|Correct nail cutting with podological instruments and the burr technique
+438|Care under hygienic conditions with sterile instruments
+439|Care that respects the nail's anatomy without damaging the nail grooves
+440|Referral to a doctor's assessment when necessary
+441|Process
+442|How does your appointment work?
+443|Appointment
+444|Choose a day and time that suits you by phone, WhatsApp or the form, Monday – Saturday 10:00 – 18:00. We are closed on Sundays.
+445|Assessment
+446|Your feet and nails, medical history and risk factors are assessed.
+447|Care is provided with sterile instruments, under hygienic conditions and with your comfort in mind.
+448|Follow-up and advice
+449|You receive advice on home care and how often to come back.
+450|Gallery
+451|Practice and setting
+452|A hygienic, tidy and comfortable care environment.
+453|Waiting / reception area
+454|Sterilisation and hygiene area
+455|Treatment unit and equipment
+456|Informative articles
+457|General advice; not a personal diagnosis or treatment instruction.
+458|Foot health
+459|Why feet sweat and smell, choosing socks and shoes, daily care habits and when to see a doctor.
+460|Read more
+461|Why toenails thicken with age, the risks of cutting them at home, podological care and when to see a doctor.
+462|The problems a podologist deals with, how they differ from a doctor and a foot spa, and what to expect at your first appointment.
+463|Patient reviews
+464|You can read genuine reviews from our visitors on our Google Business Profile and share your own experience.
+465|See Google reviews
+466|Frequently asked questions
+467|Common questions
+468|What is a podologist and what do they do?
+469|A podologist is a health professional who assesses and cares for the health of the feet and nails and refers you to a doctor when necessary. Podologists provide care for ingrown toenails, nail fungus, corns, cracked heels and deformed nails.
+470|What is the difference between a podologist and a foot spa?
+471|Podology usually involves a more clinical assessment that takes medical risks, suspected infection and chronic disease into account. Care respects the nail's anatomy and is done with podological instruments and the burr technique, under hygienic conditions with sterile instruments.
+472|How long does the first session take?
+473|It depends on the complaint and the procedure; many first assessments take around 30–60 minutes. Contact us for the exact time.
+474|Is it painful?
+475|The aim is comfort; the procedure is controlled and we pause whenever you feel discomfort. Sensitivity varies from person to person, and you are informed beforehand.
+476|How should I prepare?
+477|Clean socks and comfortable shoes are enough. It helps to tell us about any topical products and medication you use.
+478|I have diabetes; when should I come?
+479|If you have a wound, discolouration, swelling, sudden pain or numbness, get assessed without delay. How often you need routine check-ups depends on your doctor and your risk profile.
+480|Can I have podological care during pregnancy?
+481|Yes. Regular podological care helps make pregnancy more comfortable despite the extra load on the feet, swelling and dry heels.
+482|How much does a podologist cost?
+483|The fee depends on your complaint, the type of care and the number of sessions. You will get clear information after the first assessment. For current prices, contact us by phone or WhatsApp.
+484|How many sessions are needed?
+485|Preventive care is usually completed in one session. Ingrown toenails, nail fungus or deformed nails may need a follow-up plan of several sessions; the plan is explained after the assessment.
+486|Cancelling an appointment
+487|If you cannot make your appointment, please let us know at least one working day in advance.
+488|Privacy Notice and Cookie Policy | Podologist E. Didem Aksoy
+489|Privacy notice on the protection of personal data and information about cookies used on this website.
+490|Privacy
+491|Information under Turkish Personal Data Protection Law No. 6698 (KVKK).
+492|Data controller
+493|E. Didem Aksoy — Büyükşehir Mahallesi, Cumhuriyet Caddesi, Ekinoks Rezidans E1 Blok, Kat: 3, Daire: 107, Beylikdüzü / İstanbul. Contact: +90 (538) 742 85 95,
+494|Personal data processed and purposes
+495|Identity and contact details (name, phone, e-mail): to create appointments and communicate with you.
+496|Notes you share in the appointment form: to assess your request.
+497|Information required by legal obligations: compliance with the relevant legislation.
+498|Legal basis and collection method
+499|Your personal data are collected via the website form, phone, WhatsApp and e-mail and processed on the legal bases set out in Article 5 of the KVKK: being directly related to the conclusion of a contract, and your explicit consent.
+500|Transfer
+501|Your personal data are not shared with third parties except where required by law. The servers of WhatsApp and e-mail providers may be located abroad.
+502|Your rights
+503|You can submit requests regarding your rights under Article 11 of the KVKK in writing to the address above, by e-mail to
+504|or via +90 (538) 742 85 95.
+505|Cookies and web analytics
+506|No cookies that are not necessary for the website to work are used without your consent. Google Analytics (Google LLC) runs only if you choose “Accept” in the cookie notice, to understand the number of visitors and which pages are read. This tool may process data such as a shortened version of your IP address and browser and device information, and these data may be transferred to servers abroad. You can withdraw your consent at any time by deleting your browser cookies; the notice will then be shown again. Fonts and images are loaded from our own server.
+507|Sweaty and Smelly Feet: What Causes Them and What Helps in Daily Care? | Podologist E. Didem Aksoy
+508|Why do feet sweat and smell, why do socks and shoes matter, and what can you do in daily care? When should you see a doctor?
+509|Sweaty and Smelly Feet: What Causes Them and What Helps in Daily Care?
+510|The feet have some of the densest sweat glands in the body. Sweat itself has no smell; odour develops when bacteria that multiply in a warm, closed environment break down sweat and dead skin. So foot odour is usually less about poor hygiene and more about feet staying damp all day.
+511|What makes sweating and odour worse
+512|Wearing the same non-breathable shoes all day
+513|Synthetic socks that hold moisture
+514|Putting shoes back on before they have dried completely
+515|Stress, hot weather and intense physical activity
+516|Thickened skin on the soles, which holds moisture and gives bacteria a place to grow
+517|A fungal infection between the toes (it may come with itching, peeling or whitish skin)
+518|What helps in daily care?
+519|Wash your feet every day with lukewarm water and soap, and dry carefully between the toes.
+520|Choose cotton, wool or moisture-wicking technical socks; change them every day, or during the day if needed.
+521|Rotate your shoes so each pair can rest and dry for at least a day.
+522|Dry removable insoles separately and replace them when worn.
+523|At home, leave your feet uncovered as much as possible.
+524|Do not scrape thickened skin on the soles with sharp tools at home; deep cuts increase the risk of infection.
+525|Where podological care helps
+526|The podologist safely removes thickened skin on the soles and build-up around the nails with sterile instruments, and checks the skin and the spaces between the toes. This reduces the surface where moisture and bacteria cling. You get personal advice on socks, shoes and daily care habits. If there is a finding such as suspected fungus, you are referred to a doctor for diagnosis and treatment.
+527|When should you see a doctor?
+528|See a dermatologist if sweating clearly affects your daily life, does not improve despite changing socks and shoes, or if you also sweat excessively on your hands or underarms. Excessive sweating (hyperhidrosis) is a condition that should be assessed by a doctor. A doctor's assessment is also needed if there is itching, peeling, redness or a wound.
+529|This article is for general information only; it is not a personal diagnosis or treatment instruction.
+530|Get an assessment
+531|Book a podological assessment before the problem grows.
+532|Other articles
+533|en
+534|Diabetic Daily Foot Care: How to Do It | Podologist E. Didem Aksoy
+535|Daily checks, washing and drying, moisturising, nail cutting and choosing shoes for diabetic feet. Which signs mean you should see a doctor immediately?
+536|How to Care for Diabetic Feet Every Day
+537|An introduction to daily checks, washing and drying in lukewarm water, and proper moisturising.
+538|Over time, diabetes can affect the nerves and circulation in the feet. With reduced feeling, a small cut, blister or corn can grow without being noticed. That is why daily foot care is the most effective way for people with diabetes to act before a wound forms.
+539|Every day
+540|<strong>Check:</strong> Examine your feet every day, including the soles and between the toes; if you cannot see them, use a mirror or ask someone to help.
+541|<strong>Wash:</strong> Use lukewarm water; check the temperature with your hand or elbow. Don't soak your feet for long.
+542|<strong>Dry:</strong> Dry thoroughly with a soft towel, especially between the toes.
+543|<strong>Moisturise:</strong> Apply moisturiser to the heels and soles, but not between the toes.
+544|<strong>Socks:</strong> Wear clean, seamless socks that are not tight.
+545|What to avoid
+546|Walking barefoot, or putting a hot-water bottle or heater close to your feet
+547|Trying to remove a corn yourself with a razor, acid plaster or corn remover
+548|Cutting nails deep into the corners
+549|Nail and corn care
+550|Nails should be cut straight across with the corners filed lightly. If you have poor eyesight, reduced feeling or thick nails, nail cutting and corn care should be done by a podologist under sterile conditions.
+551|See a doctor immediately
+552|If you notice a wound, colour change (redness, bruising, blackening), swelling, warmth, discharge or sudden pain in your foot, see your doctor without waiting. For regular foot examinations, follow the check-up schedule your doctor recommends.
+553|How to Choose the Right Shoes: Tips for Foot Health | Podologist E. Didem Aksoy
+554|Toe box width, heel support, sole structure and the right size: what to look for when choosing shoes for foot health, and common mistakes.
+555|How to Choose the Right Shoes: Tips for Foot Health
+556|Practical notes on a roomy toe box, heel support and a stable sole.
+557|Choosing shoes that are good for your feet
+558|Wrong shoes are behind many foot problems such as corns, ingrown toenails and heel pain. The right shoe supports the natural shape of the foot without squeezing it.
+559|What to look for when choosing shoes
+560|<strong>Toe box:</strong> Your toes should move freely; there should be about a finger's width between your longest toe and the tip of the shoe.
+561|<strong>Width:</strong> The widest part of your foot should not be squeezed; narrow, pointed shoes can increase ingrown toenails and corns.
+562|<strong>Heel support:</strong> The back of the shoe should hold the heel, and your foot should not slide inside.
+563|<strong>Sole:</strong> Choose a shock-absorbing, non-slip sole that is not too thin.
+564|<strong>Heel height:</strong> For everyday use, a 2–4 cm heel is comfortable for most people.
+565|Tips for trying on and buying
+566|Feet swell during the day, so try shoes on in the afternoon.
+567|Try both shoes with the socks you will wear and walk around the shop.
+568|Don't buy tight shoes thinking they will “stretch with time”.
+569|If you have diabetes, check the inside of the shoe with your hand before putting it on.
+570|Choosing socks
+571|Choose cotton or moisture-wicking socks that reduce sweating and change them every day. When exercising, use sports socks with seams that don't rub.
+572|Foot Health Articles | Podologist E. Didem Aksoy, Istanbul
+573|Articles from a podologist on what a podologist does, ingrown toenails, nail fungus, thickened nails, sweaty feet, cracked heels, corns and diabetic foot care.
+574|Articles from a podologist on daily care for diabetic feet, choosing the right shoes and preventing corns.
+575|Common causes of ingrown toenails, mistakes to avoid at home, and when professional care is needed.
+576|The first signs of nail fungus, how it spreads, and the role of podological care alongside your doctor's treatment.
+577|Causes of cracked heels, proper home care and when professional support is needed.
+578|The causes of corns and warts, which are often confused, how they look different and where to seek help.
+579|Managing friction and pressure; when might a professional assessment be needed?
+580|What Causes Corns and How to Prevent Them | Podologist E. Didem Aksoy
+581|The role of friction and pressure in corns, ways to prevent them, what not to do at home and when a professional assessment is needed.
+582|What Causes Corns and How to Prevent Them
+583|A corn is the skin thickening to protect itself against repeated pressure and friction. Corns usually appear on top of the toes, between the toes and on the weight-bearing areas of the sole.
+584|Main causes of corns
+585|Tight, stiff or ill-fitting shoes
+586|Foot deformities such as hammer toe or hallux valgus (bunion)
+587|Walking style and uneven distribution of load on the sole
+588|Wearing shoes without socks
+589|To reduce corns
+590|Choose shoes that fit well and have a wide toe box.
+591|Use silicone pads and toe spacers to protect pressure points.
+592|Moisturise your skin regularly.
+593|If needed, ask a doctor to assess you for insoles.
+594|What not to do at home
+595|Acid corn plasters and deep cutting increase the risk of wounds and infection, especially for people with diabetes or circulation problems. Do not try to cut a corn with a razor or scissors.
+596|In podological care, the calloused and hardened skin is thinned in a controlled way with sterile instruments, any corn core is removed, and advice is given to reduce pressure. As corns can come back until their cause is removed, regular care and the right shoes should go together.
+597|If redness, warmth, discharge or pain gets worse, seek care without delay.
+598|What Is the Difference Between a Corn and a Wart? | Podologist E. Didem Aksoy
+599|How can you tell whether a hard spot on your foot is a corn or a wart? Causes, differences in appearance, and who to see for each.
+600|What Is the Difference Between a Corn and a Wart?
+601|Hard, painful spots on the sole are often taken for “corns”, but some are warts. Because their cause and care are different, it is important to tell them apart.
+602|A corn is the skin thickening against repeated pressure and friction. It is not contagious. It usually forms where the shoe presses or where the most load falls on the sole. It may have a hard core in the middle and hurts when pressed from above.
+603|Wart
+604|A wart is a skin growth caused by the human papillomavirus (HPV) and is contagious. It can be picked up in shared areas such as pools and showers. Small black dots (capillaries) may be visible on its surface, and the normal skin lines are interrupted over the wart. It usually hurts when squeezed from the sides.
+605|The differences in short
+606|<strong>Cause:</strong> Corns come from pressure and friction, warts from a virus.
+607|<strong>Spread:</strong> Corns are not contagious; warts can be.
+608|<strong>Appearance:</strong> Warts may have black dots, and skin lines are interrupted.
+609|<strong>Pain:</strong> Corns hurt more when pressed from above, warts when squeezed from the sides.
+610|Who should you see?
+611|For corns, podological care thins the hardened skin in a controlled way and gives advice to reduce pressure. If a wart is suspected, see a dermatologist for diagnosis and treatment. If you are not sure, this distinction is made during the assessment and you are referred to a doctor if needed.
+612|People with diabetes should not treat corns or warts at home with cauterising products, acid plasters or cutting tools.
+613|What Is a Podologist and What Do They Do? When to See One | E. Didem Aksoy
+614|Who is a podologist, which problems do they treat, and how do they differ from a dermatologist and a foot spa? When should you see one, and what happens at the first appointment?
+615|What Is a Podologist and What Do They Do? When Should You See One?
+616|A podologist is a health professional who assesses and cares for the health of the skin and nails of the feet. In Türkiye, podology is taught in two-year associate degree programmes at universities. A podologist does not diagnose or prescribe medication; they provide mechanical care for the feet and nails and refer you to a doctor when they see a risk.
+617|Which problems does a podologist deal with?
+618|Ingrown toenails and nail bracing for ingrown toenails
+619|Mechanical cleaning and thinning of nails affected by fungus
+620|Thickened, misshapen (deformed) nails
+621|Corns and hardened skin (hyperkeratosis)
+622|Cracked heels
+623|Regular, preventive foot care for people with diabetes
+624|Foot care for athletes and during pregnancy
+625|Podologist, dermatologist and foot spa: the differences
+626|A dermatologist is a doctor who diagnoses skin and nail diseases and starts medical treatment if needed. A podologist works on the care side that supports this treatment; for example, by reducing the thickness of a fungal nail, they can help the medication work on the nail. Foot spas mostly offer cosmetic pedicures. In podological care, the nail's anatomy is respected, sterile instruments and single-use materials are used, and risks such as diabetes or circulation problems are taken into account.
+627|When should you see a podologist?
+628|When pain, redness or swelling starts at the edge of a nail
+629|When you notice discolouration, thickening or crumbling of a nail
+630|When a corn starts to hurt when you walk
+631|If you have diabetes, for regular check-ups even without complaints
+632|When you cannot safely cut your own nails (older age, poor eyesight, etc.)
+633|If there is discharge, spreading redness, fever or an open wound on a diabetic foot, you should see a doctor first.
+634|What happens at the first appointment?
+635|You will be asked about your complaint, medication and chronic conditions, and your feet and nails will be examined. Then suitable care is provided and you are told what to pay attention to at home. Many first assessments take 30–60 minutes.
+636|What Causes an Ingrown Toenail? What Not to Do at Home | Podologist
+637|Why do ingrown toenails happen and what are the signs? Common mistakes at home, when to see a podologist or doctor, and what nail bracing is.
+638|What Causes an Ingrown Toenail? What Not to Do at Home
+639|An ingrown toenail occurs when the edge of the nail digs into the surrounding skin. It is most common on the big toe. It starts as slight tenderness; if neglected, it can progress to redness, swelling and infection.
+640|Common causes of ingrown toenails
+641|Cutting the nail rounded at the corners or too short
+642|Narrow-toed or small shoes, frequent use of high heels
+643|Knocks to the nail, repeated pressure during sport
+644|A naturally curved (convex) nail shape
+645|Excessive sweating of the feet and softened skin
+646|Symptoms
+647|Pain, tenderness to pressure, redness and swelling at the nail edge. In later stages, discharge and excess tissue (granulation) may form at the nail edge.
+648|Trying to cut the ingrown corner deeply with scissors or tweezers
+649|Pushing cotton or hard objects into the nail edge
+650|Using non-sterile instruments
+651|Continuing to wait when there is discharge or spreading redness
+652|These attempts often make the nail dig in deeper as it grows and increase the risk of infection.
+653|Podological care and nail bracing
+654|In podological care, the ingrown nail edge is relieved with sterile instruments and the nail is shaped correctly. In recurring cases, special brace or strip systems placed on the nail can help correct its curve over time. This method is applied without removing the nail; the number of sessions depends on the nail and is explained after the assessment.
+655|When should you see a doctor?
+656|If there is marked discharge, fever, redness spreading along the toe, or a risk factor such as diabetes, see a doctor first. Podological care does not replace the treatment of an infection.
+657|Prevention
+658|Cut nails straight across, file the corners lightly and don't cut them too short.
+659|Choose shoes with a wide toe box that fit your feet.
+660|Keep your feet dry and wear cotton socks.
+661|How to Recognise Nail Fungus and How It Spreads | Podologist E. Didem Aksoy
+662|The first signs of nail fungus (onychomycosis), how it spreads, who gets it more often and the role of podological care during treatment.
+663|How to Recognise Nail Fungus and How It Spreads
+664|Nail fungus (onychomycosis) is a fungal infection of the nail and nail bed. It is much more common in toenails than fingernails and usually progresses slowly.
+665|First signs
+666|White-yellow spots at the tip or edge of the nail
+667|Thickening and dulling of the nail
+668|Debris under the nail, crumbling and breaking
+669|Change in nail shape, sometimes a slight odour
+670|Not every discolouration is fungus; psoriasis, trauma and other causes can look similar. A doctor's assessment and, if needed, a laboratory test are required for a definite diagnosis.
+671|How does it spread?
+672|Walking barefoot in damp shared areas such as pools, gyms and hammams
+673|Sharing towels, slippers and shoes
+674|Pedicures with unsterilised instruments
+675|Athlete's foot (fungus between the toes) spreading to the nail
+676|Who gets it more often?
+677|It is more common in older people, people with diabetes or circulation problems, people with weakened immunity, those whose feet sweat a lot, and athletes.
+678|Podological care during treatment
+679|Nail fungus is diagnosed and treated with medication by a doctor. Podological care supports this process: the thickened nail is thinned and mechanically cleaned with the burr technique. This makes the nail more comfortable and can help topical medication reach the nail. Because a nail takes months to grow out completely, regular follow-up is important.
+680|Prevention tips
+681|Wear slippers in shared areas and don't share towels or slippers.
+682|Dry your feet thoroughly, especially between the toes.
+683|Air your shoes and change your socks every day.
+684|Make sure pedicures are done with sterile instruments.
+685|What Causes Cracked Heels and How to Prevent Them | Podologist E. Didem Aksoy
+686|Causes of cracked heels, the risks of deep cracks, home-care tips and how podological care helps.
+687|What Causes Cracked Heels and How to Prevent Them
+688|Cracked heels are fissures that form when heel skin dries out, thickens and loses its elasticity. Superficial cracks are mostly cosmetic; when they deepen, they can cause pain when walking, bleeding and a risk of infection.
+689|Common causes
+690|Dry skin, not enough moisturising
+691|Walking for long periods in open-backed slippers and sandals
+692|Standing for long periods, excess weight
+693|Washing feet often and for long in hot water
+694|Conditions such as diabetes, thyroid disease, eczema and psoriasis
+695|Home-care tips
+696|Wash your feet in lukewarm water and dry them thoroughly.
+697|Use a moisturiser containing urea every day, ideally in the evening.
+698|Don't cut hard skin with a razor or knife; this can cause deep wounds.
+699|Choose supportive shoes that hold the heel.
+700|In podological care, thickened and hardened skin is thinned in a controlled way with sterile instruments and the edges of the cracks are smoothed. This helps the moisturiser work better and aims to stop the cracks from deepening. How often you need care depends on the condition of your skin.
+701|When should you see a doctor?
+702|If a crack is bleeding, has discharge or redness, or if you have diabetes, don't ignore it; a doctor's assessment is needed.
+703|Why Do Toenails Thicken with Age? Caring for Thick Nails | Podologist E. Didem Aksoy
+704|Why do toenails get thicker and harder to cut with age? What not to do at home, podological care and when to see a doctor.
+705|Why Do Toenails Thicken with Age? Caring for Thick Nails
+706|As we get older, toenails grow more slowly, layers of nail build up and the nail can thicken. A thickened nail becomes hard, may turn yellowish and is difficult to cut with ordinary scissors. When poor eyesight, stiff joints or difficulty bending are added, regular nail care can easily fall behind.
+707|Common causes of thickened nails
+708|Slower nail growth with age
+709|Tight shoes or repeated knocks over the years
+710|Chronic conditions such as circulation problems and diabetes
+711|Skin conditions such as psoriasis
+712|Do not try to shorten a thick nail in one go by cutting deep into the corners; this can lead to an ingrown toenail.
+713|Do not use razor blades, craft knives or similar cutting tools.
+714|If you have diabetes or circulation problems, even a small cut around the nail can cause serious problems; do not force the care yourself.
+715|What happens in podological care?
+716|The podologist thins the thickened nail in a controlled way with sterile instruments and a rotary file, cuts it to the right length and tidies the edges. This reduces pressure and pain inside the shoe and lowers the risk of an ingrown nail. The care interval is agreed together based on how fast your nail grows; for most people regular care every few weeks is enough. If discolouration, crumbling or suspected fungus is seen, you are referred to a doctor for diagnosis and treatment.
+717|See a doctor if there is pain, redness, discharge or a dark discolouration under or around the nail, or if one single nail has thickened quickly. If you have diabetes, talk to your doctor about every new change you notice in your feet.
+718|We use analytics cookies, with your consent, to improve our website. Details:
+719|Privacy and Cookie Policy
+720|Accept
+721|Decline
+722|Cookie notice
+723|Hello, my appointment request:
+724|Full name
+725|Phone
+726|Preferred time
+727|Note
+728|Consent to commercial messages
+729|Yes
+730|No
+731|Appointment request
+732|Sending…
+733|Your request has been sent. We will get back to you as soon as possible.
+734|Please check your name and phone number (at least 7 digits).
+735|Too many attempts in a short time. Please try again in a minute.
+736|It could not be sent right now. Please send it via WhatsApp or give us a call.
