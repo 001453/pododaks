@@ -331,6 +331,9 @@
 "Randevu talep formu": "Форма заявки на приём",
 "Ad Soyad *": "Имя и фамилия *",
 "Telefon *": "Телефон *",
+"E-posta (isteğe bağlı)": "E-mail (необязательно)",
+"Size e-postayla dönüş yapmamızı isterseniz": "Если хотите, чтобы мы ответили по e-mail",
+"Web": "Web",
 "Hizmet": "Услуга",
 "Seçiniz": "Выберите",
 "Yaşlılar İçin Ayak Bakımı": "Уход за стопами для пожилых",
@@ -387,7 +390,7 @@
 "WhatsApp ile gönder": "Отправить в WhatsApp",
 "SMS ile gönder": "Отправить по SMS",
 "E-posta ile gönder": "Отправить по e-mail",
-"Formu doldurup butona bastığınızda talebiniz <strong>+90 (538) 742 85 95</strong> numarasına WhatsApp ya da SMS olarak, e-postayı seçerseniz <strong>info@podologdidemaksoy.com</strong> adresine hazır mesaj şeklinde açılır; son olarak \"Gönder\"e basmanız yeterlidir.": "После заполнения формы и нажатия кнопки ваша заявка откроется как готовое сообщение на номер <strong>+90 (538) 742 85 95</strong> в WhatsApp или SMS, а при выборе e-mail — на адрес <strong>info@podologdidemaksoy.com</strong>; останется только нажать «Отправить».",
+"WhatsApp veya SMS seçerseniz talebiniz <strong>+90 (538) 742 85 95</strong> numarasına hazır mesaj olarak açılır, \"Gönder\"e basmanız yeterlidir. E-postayı seçerseniz talebiniz doğrudan <strong>info@podologdidemaksoy.com</strong> adresine iletilir.": "Если вы выберете WhatsApp или SMS, заявка откроется готовым сообщением на номер <strong>+90 (538) 742 85 95</strong> – просто нажмите «Отправить». Если выберете e-mail, заявка будет отправлена напрямую на <strong>info@podologdidemaksoy.com</strong>.",
 "Ulaşım": "Как добраться",
 "<strong>Toplu taşıma:</strong> Metrobüs ve İETT otobüs hatlarıyla Beylikdüzü, Esenyurt, Büyükçekmece ve Avcılar&#x27;dan kolayca ulaşabilirsiniz. Size en uygun güzergâh için aşağıdaki &quot;Yol tarifi al&quot; butonunu kullanabilirsiniz.": "<strong>Общественный транспорт:</strong> удобно добраться на метробусе и автобусах IETT из Бейликдюзю, Эсеньюрта, Бююкчекмедже и Авджылара. Для лучшего маршрута воспользуйтесь кнопкой «Проложить маршрут» ниже.",
 "<strong>Otopark:</strong> Araçla gelecekseniz park durumu hakkında randevu alırken bilgi alabilirsiniz.": "<strong>Парковка:</strong> если вы на машине, уточните о парковке при записи.",
@@ -682,5 +685,8 @@
 "Ticari ileti onayı": "Согласие на рекламные сообщения",
 "Evet": "Да",
 "Hayır": "Нет",
-"Randevu talebi": "Заявка на приём"
+"Randevu talebi": "Заявка на приём",
+"Gönderiliyor…": "Отправка…",
+"Talebiniz iletildi. En kısa sürede size dönüş yapacağız.": "Ваша заявка отправлена. Мы свяжемся с вами как можно скорее.",
+"Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın.": "Сейчас не удалось отправить. Пожалуйста, отправьте заявку через WhatsApp или позвоните нам."
 }

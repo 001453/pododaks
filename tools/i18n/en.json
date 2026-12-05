@@ -331,6 +331,9 @@
 "Randevu talep formu": "Appointment request form",
 "Ad Soyad *": "Full name *",
 "Telefon *": "Phone *",
+"E-posta (isteğe bağlı)": "E-mail (optional)",
+"Size e-postayla dönüş yapmamızı isterseniz": "If you would like us to reply by e-mail",
+"Web": "Web",
 "Hizmet": "Service",
 "Seçiniz": "Please select",
 "Yaşlılar İçin Ayak Bakımı": "Foot care for older adults",
@@ -387,7 +390,7 @@
 "WhatsApp ile gönder": "Send via WhatsApp",
 "SMS ile gönder": "Send via SMS",
 "E-posta ile gönder": "Send via e-mail",
-"Formu doldurup butona bastığınızda talebiniz <strong>+90 (538) 742 85 95</strong> numarasına WhatsApp ya da SMS olarak, e-postayı seçerseniz <strong>info@podologdidemaksoy.com</strong> adresine hazır mesaj şeklinde açılır; son olarak \"Gönder\"e basmanız yeterlidir.": "When you fill in the form and press a button, your request opens as a ready message to <strong>+90 (538) 742 85 95</strong> on WhatsApp or SMS, or to <strong>info@podologdidemaksoy.com</strong> if you choose e-mail; then just press “Send”.",
+"WhatsApp veya SMS seçerseniz talebiniz <strong>+90 (538) 742 85 95</strong> numarasına hazır mesaj olarak açılır, \"Gönder\"e basmanız yeterlidir. E-postayı seçerseniz talebiniz doğrudan <strong>info@podologdidemaksoy.com</strong> adresine iletilir.": "If you choose WhatsApp or SMS, your request opens as a ready-made message to <strong>+90 (538) 742 85 95</strong> – just press \"Send\". If you choose e-mail, your request is sent directly to <strong>info@podologdidemaksoy.com</strong>.",
 "Ulaşım": "Getting here",
 "<strong>Toplu taşıma:</strong> Metrobüs ve İETT otobüs hatlarıyla Beylikdüzü, Esenyurt, Büyükçekmece ve Avcılar&#x27;dan kolayca ulaşabilirsiniz. Size en uygun güzergâh için aşağıdaki &quot;Yol tarifi al&quot; butonunu kullanabilirsiniz.": "<strong>Public transport:</strong> Easy to reach by Metrobus and IETT bus lines from Beylikdüzü, Esenyurt, Büyükçekmece and Avcılar. Use the “Get directions” button below for the best route.",
 "<strong>Otopark:</strong> Araçla gelecekseniz park durumu hakkında randevu alırken bilgi alabilirsiniz.": "<strong>Parking:</strong> If you are coming by car, ask about parking when you book.",
@@ -682,5 +685,8 @@
 "Ticari ileti onayı": "Consent to commercial messages",
 "Evet": "Yes",
 "Hayır": "No",
-"Randevu talebi": "Appointment request"
+"Randevu talebi": "Appointment request",
+"Gönderiliyor…": "Sending…",
+"Talebiniz iletildi. En kısa sürede size dönüş yapacağız.": "Your request has been sent. We will get back to you as soon as possible.",
+"Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın.": "It could not be sent right now. Please send it via WhatsApp or give us a call."
 }

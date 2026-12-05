@@ -33,7 +33,16 @@ function _t(k,d){return I18N[k]||d;}
     m+='\n'+_t('msg_eti','Ticari ileti onayı')+': '+(f.elements['eti'].checked?_t('yes','Evet'):_t('no','Hayır'));
     if(via==='wa'){window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener');}
     else if(via==='sms'){location.href='sms:'+f.dataset.tel+'?body='+encodeURIComponent(m);}
-    else if(via==='mail'&&f.dataset.mail){location.href='mailto:'+f.dataset.mail+'?subject='+encodeURIComponent(_t('mail_subject','Randevu talebi')+' - '+v('ad'))+'&body='+encodeURIComponent(m);}
+    else if(via==='mail'){
+      var st=document.getElementById('form-status'),bt=f.querySelector('[data-via=mail]');
+      var show=function(t,bad){st.hidden=false;st.textContent=t;st.classList.toggle('err',!!bad);};
+      show(_t('sending','Gönderiliyor…'));bt.disabled=true;
+      fetch('/api/randevu',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('ad'),phone:v('tel'),email:v('eposta'),website:v('website'),kvkk:f.querySelector('#f-kvkk').checked,lang:(document.documentElement.lang||'tr').slice(0,2),message:m})})
+      .then(function(r){return r.json().catch(function(){return{};}).then(function(j){if(!r.ok||!j.ok)throw 0;});})
+      .then(function(){show(_t('sent_ok','Talebiniz iletildi. En kısa sürede size dönüş yapacağız.'));f.reset();sync();if(dl&&li!=null)dl.selectedIndex=li;if(window.gtag)gtag('event','randevu_eposta');})
+      .catch(function(){show(_t('sent_err','Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın.'),1);})
+      .then(function(){bt.disabled=false;});
+    }
   });
 })();
 

@@ -278,6 +278,9 @@ section { padding: 5rem 0; }
 .opts-grid .check input { margin-top: 0; width: 20px; height: 20px; accent-color: var(--teal); }
 .opts-grid .check label { font-size: .9rem; color: var(--ink); }
 .form [hidden] { display: none !important; }
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { margin: 0; padding: .8rem 1rem; border-radius: 12px; font-weight: 600; font-size: .92rem; background: var(--teal-100, #e3f1ef); color: var(--ink); }
+.form-status.err { background: #fde8e4; color: #8a2b1a; }
 .form-hint { font-size: .8rem; color: var(--ink-soft); margin: 0; }
 
 /* ---------- Footer ---------- */

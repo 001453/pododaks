@@ -331,6 +331,9 @@
 "Randevu talep formu": "Terminanfrage-Formular",
 "Ad Soyad *": "Vor- und Nachname *",
 "Telefon *": "Telefon *",
+"E-posta (isteğe bağlı)": "E-Mail (optional)",
+"Size e-postayla dönüş yapmamızı isterseniz": "Falls wir Ihnen per E-Mail antworten sollen",
+"Web": "Web",
 "Hizmet": "Leistung",
 "Seçiniz": "Bitte wählen",
 "Yaşlılar İçin Ayak Bakımı": "Fußpflege für Senioren",
@@ -387,7 +390,7 @@
 "WhatsApp ile gönder": "Per WhatsApp senden",
 "SMS ile gönder": "Per SMS senden",
 "E-posta ile gönder": "Per E-Mail senden",
-"Formu doldurup butona bastığınızda talebiniz <strong>+90 (538) 742 85 95</strong> numarasına WhatsApp ya da SMS olarak, e-postayı seçerseniz <strong>info@podologdidemaksoy.com</strong> adresine hazır mesaj şeklinde açılır; son olarak \"Gönder\"e basmanız yeterlidir.": "Wenn Sie das Formular ausfüllen und auf eine Schaltfläche tippen, öffnet sich Ihre Anfrage als fertige Nachricht an <strong>+90 (538) 742 85 95</strong> per WhatsApp oder SMS bzw. an <strong>info@podologdidemaksoy.com</strong>, wenn Sie E-Mail wählen; dann nur noch auf „Senden“ tippen.",
+"WhatsApp veya SMS seçerseniz talebiniz <strong>+90 (538) 742 85 95</strong> numarasına hazır mesaj olarak açılır, \"Gönder\"e basmanız yeterlidir. E-postayı seçerseniz talebiniz doğrudan <strong>info@podologdidemaksoy.com</strong> adresine iletilir.": "Wenn Sie WhatsApp oder SMS wählen, öffnet sich Ihre Anfrage als fertige Nachricht an <strong>+90 (538) 742 85 95</strong> – tippen Sie einfach auf „Senden“. Wenn Sie E-Mail wählen, wird Ihre Anfrage direkt an <strong>info@podologdidemaksoy.com</strong> gesendet.",
 "Ulaşım": "Anfahrt",
 "<strong>Toplu taşıma:</strong> Metrobüs ve İETT otobüs hatlarıyla Beylikdüzü, Esenyurt, Büyükçekmece ve Avcılar&#x27;dan kolayca ulaşabilirsiniz. Size en uygun güzergâh için aşağıdaki &quot;Yol tarifi al&quot; butonunu kullanabilirsiniz.": "<strong>Öffentliche Verkehrsmittel:</strong> Mit Metrobus und IETT-Buslinien bequem aus Beylikdüzü, Esenyurt, Büyükçekmece und Avcılar erreichbar. Für die beste Route nutzen Sie die Schaltfläche „Route planen“ unten.",
 "<strong>Otopark:</strong> Araçla gelecekseniz park durumu hakkında randevu alırken bilgi alabilirsiniz.": "<strong>Parken:</strong> Wenn Sie mit dem Auto kommen, fragen Sie bei der Terminvereinbarung nach Parkmöglichkeiten.",
@@ -682,5 +685,8 @@
 "Ticari ileti onayı": "Einwilligung in Werbenachrichten",
 "Evet": "Ja",
 "Hayır": "Nein",
-"Randevu talebi": "Terminanfrage"
+"Randevu talebi": "Terminanfrage",
+"Gönderiliyor…": "Wird gesendet…",
+"Talebiniz iletildi. En kısa sürede size dönüş yapacağız.": "Ihre Anfrage wurde gesendet. Wir melden uns so schnell wie möglich bei Ihnen.",
+"Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın.": "Das Senden ist gerade nicht möglich. Bitte senden Sie die Anfrage per WhatsApp oder rufen Sie uns an."
 }

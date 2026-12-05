@@ -34,11 +34,11 @@
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:locale:alternate" content="ar_AR">
 <!-- /i18n-head -->
-<link rel="stylesheet" href="/css/style.css?v=4cb8dd8d">
+<link rel="stylesheet" href="/css/style.css?v=e8da1a53">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["MedicalBusiness", "LocalBusiness"], "@id": "https://podologdidemaksoy.com/en/#isletme", "name": "Podolog E. Didem Aksoy", "description": "Podological foot and nail care in Beylikdüzü, Istanbul: ingrown toenails, nail fungus, corns, cracked heels and diabetic foot care.", "url": "https://podologdidemaksoy.com/en/", "logo": "https://podologdidemaksoy.com/images/logo.png", "image": "https://podologdidemaksoy.com/images/og-image.jpg", "telephone": "+905387428595", "email": "info@podologdidemaksoy.com", "medicalSpecialty": "Podiatric", "address": {"@type": "PostalAddress", "streetAddress": "Büyükşehir Mah. Cumhuriyet Cad. Ekinoks Rezidans E1 Blok Kat: 3 Daire: 107", "addressLocality": "Beylikdüzü", "addressRegion": "Istanbul", "addressCountry": "TR"}, "areaServed": ["Beylikdüzü", "Esenyurt", "Büyükçekmece", "Avcılar", "Istanbul"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "18:00"}], "founder": {"@type": "Person", "name": "E. Didem Aksoy", "jobTitle": "Podologist"}, "knowsAbout": ["Podology", "Foot care", "Ingrown toenail", "Nail fungus", "Corns", "Cracked heels", "Diabetic foot care"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://podologdidemaksoy.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Contact and Appointments", "item": "https://podologdidemaksoy.com/en/contact/"}]}</script>
-<script type="application/json" id="i18n">{"cookie_text": "We use analytics cookies, with your consent, to improve our website. Details:", "cookie_link": "Privacy and Cookie Policy", "cookie_ok": "Accept", "cookie_no": "Decline", "cookie_aria": "Cookie notice", "msg_head": "Hello, my appointment request:", "msg_name": "Full name", "msg_tel": "Phone", "msg_svc": "Service", "msg_time": "Preferred time", "msg_note": "Note", "msg_eti": "Consent to commercial messages", "yes": "Yes", "no": "No", "mail_subject": "Appointment request", "privacy_url": "/en/privacy/"}</script>
+<script type="application/json" id="i18n">{"cookie_text": "We use analytics cookies, with your consent, to improve our website. Details:", "cookie_link": "Privacy and Cookie Policy", "cookie_ok": "Accept", "cookie_no": "Decline", "cookie_aria": "Cookie notice", "msg_head": "Hello, my appointment request:", "msg_name": "Full name", "msg_tel": "Phone", "msg_svc": "Service", "msg_time": "Preferred time", "msg_note": "Note", "msg_eti": "Consent to commercial messages", "yes": "Yes", "no": "No", "mail_subject": "Appointment request", "sending": "Sending…", "sent_ok": "Your request has been sent. We will get back to you as soon as possible.", "sent_err": "It could not be sent right now. Please send it via WhatsApp or give us a call.", "privacy_url": "/en/privacy/"}</script>
 </head>
 <body data-ga="G-N2V48VKF3M">
 
@@ -93,6 +93,8 @@
         <div data-q><label for="f-ad">Full name *</label><input id="f-ad" name="ad" required autocomplete="name"></div>
         <div data-q><label for="f-tel">Phone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
       </div>
+      <div data-q><label for="f-eposta">E-mail (optional)</label><input id="f-eposta" name="eposta" type="email" autocomplete="email" placeholder="If you would like us to reply by e-mail"></div>
+      <div class="hp" aria-hidden="true"><label for="f-web">Web</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
       <div data-q><label for="f-hizmet">Service</label><select id="f-hizmet" name="hizmet"><option value="">Please select</option><optgroup label="Foot care"><option>Preventive Foot Care</option><option>Diabetic Foot Care</option><option>Pregnancy Foot Care</option><option>Sports Foot Care</option><option>Foot care for older adults</option></optgroup><optgroup label="Nail problems"><option>Ingrown toenail</option><option>Nail brace application</option><option>Nail Fungus</option><option>Thickened / deformed nails</option><option>Nail trimming and shaping</option></optgroup><optgroup label="Skin and heels"><option>Cracked Heels</option><option>Corns and Calluses</option><option>Hard skin on the soles</option><option>Sweaty and smelly feet</option></optgroup><optgroup label="Other"><option>I'm not sure what I need, I'd like an assessment</option><option>Follow-up appointment</option><option data-other="w-hizmet-diger">Other (please specify)</option></optgroup></select></div>
       <div data-q hidden id="w-hizmet-diger"><label for="f-hizmet-diger">What would you like help with?</label><input id="f-hizmet-diger" name="hizmet_diger" placeholder="e.g. foot pain, blister, discolouration"></div>
       <div class="form-row">
@@ -115,7 +117,8 @@
         <button class="btn btn-ghost" type="submit" data-via="sms">Send via SMS</button>
         <button class="btn btn-ghost" type="submit" data-via="mail">Send via e-mail</button>
       </div>
-      <p class="form-hint">When you fill in the form and press a button, your request opens as a ready message to <strong>+90 (538) 742 85 95</strong> on WhatsApp or SMS, or to <strong>info@podologdidemaksoy.com</strong> if you choose e-mail; then just press “Send”.</p>
+      <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+      <p class="form-hint">If you choose WhatsApp or SMS, your request opens as a ready-made message to <strong>+90 (538) 742 85 95</strong> – just press "Send". If you choose e-mail, your request is sent directly to <strong>info@podologdidemaksoy.com</strong>.</p>
     </form>
   </div>
 </div></section>
@@ -160,6 +163,6 @@
   <a class="f-tel" href="tel:+905387428595" aria-label="Call now"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
 </div>
 
-<script src="/js/main.js?v=f9c6c233"></script>
+<script src="/js/main.js?v=9710a5b2"></script>
 </body>
 </html>

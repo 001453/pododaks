@@ -331,6 +331,9 @@
 "Randevu talep formu": "نموذج طلب موعد",
 "Ad Soyad *": "الاسم الكامل *",
 "Telefon *": "الهاتف *",
+"E-posta (isteğe bağlı)": "البريد الإلكتروني (اختياري)",
+"Size e-postayla dönüş yapmamızı isterseniz": "إذا كنت تفضّل أن نرد عليك عبر البريد الإلكتروني",
+"Web": "Web",
 "Hizmet": "الخدمة",
 "Seçiniz": "اختر",
 "Yaşlılar İçin Ayak Bakımı": "العناية بالقدم لكبار السن",
@@ -387,7 +390,7 @@
 "WhatsApp ile gönder": "أرسل عبر واتساب",
 "SMS ile gönder": "أرسل برسالة نصية",
 "E-posta ile gönder": "أرسل بالبريد الإلكتروني",
-"Formu doldurup butona bastığınızda talebiniz <strong>+90 (538) 742 85 95</strong> numarasına WhatsApp ya da SMS olarak, e-postayı seçerseniz <strong>info@podologdidemaksoy.com</strong> adresine hazır mesaj şeklinde açılır; son olarak \"Gönder\"e basmanız yeterlidir.": "عند ملء النموذج والضغط على أحد الأزرار، يُفتح طلبك كرسالة جاهزة إلى الرقم <strong class=\"ltr\">+90 (538) 742 85 95</strong> عبر واتساب أو الرسائل النصية، أو إلى <strong class=\"ltr\">info@podologdidemaksoy.com</strong> إذا اخترت البريد الإلكتروني؛ ثم اضغط «إرسال» فقط.",
+"WhatsApp veya SMS seçerseniz talebiniz <strong>+90 (538) 742 85 95</strong> numarasına hazır mesaj olarak açılır, \"Gönder\"e basmanız yeterlidir. E-postayı seçerseniz talebiniz doğrudan <strong>info@podologdidemaksoy.com</strong> adresine iletilir.": "إذا اخترت واتساب أو الرسائل القصيرة، سيُفتح طلبك كرسالة جاهزة إلى الرقم <strong>+90 (538) 742 85 95</strong>، وما عليك إلا الضغط على \"إرسال\". وإذا اخترت البريد الإلكتروني، يُرسل طلبك مباشرة إلى <strong>info@podologdidemaksoy.com</strong>.",
 "Ulaşım": "طريقة الوصول",
 "<strong>Toplu taşıma:</strong> Metrobüs ve İETT otobüs hatlarıyla Beylikdüzü, Esenyurt, Büyükçekmece ve Avcılar&#x27;dan kolayca ulaşabilirsiniz. Size en uygun güzergâh için aşağıdaki &quot;Yol tarifi al&quot; butonunu kullanabilirsiniz.": "<strong>المواصلات العامة:</strong> يسهل الوصول بالمتروبوس وخطوط حافلات IETT من بيليك دوزو وإسنيورت وبويوك تشكمجه وأفجيلار. استخدم زر «احصل على الاتجاهات» أدناه لأفضل طريق.",
 "<strong>Otopark:</strong> Araçla gelecekseniz park durumu hakkında randevu alırken bilgi alabilirsiniz.": "<strong>المواقف:</strong> إذا كنت قادمًا بالسيارة، اسأل عن الموقف عند الحجز.",
@@ -682,5 +685,8 @@
 "Ticari ileti onayı": "الموافقة على الرسائل التجارية",
 "Evet": "نعم",
 "Hayır": "لا",
-"Randevu talebi": "طلب موعد"
+"Randevu talebi": "طلب موعد",
+"Gönderiliyor…": "جارٍ الإرسال…",
+"Talebiniz iletildi. En kısa sürede size dönüş yapacağız.": "تم إرسال طلبك. سنتواصل معك في أقرب وقت ممكن.",
+"Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın.": "تعذّر الإرسال حاليًا. يرجى الإرسال عبر واتساب أو الاتصال بنا."
 }

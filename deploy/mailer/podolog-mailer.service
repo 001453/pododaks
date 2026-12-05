@@ -1,0 +1,22 @@
+[Unit]
+Description=podologdidemaksoy.com randevu formu e-posta servisi
+After=network-online.target
+
+[Service]
+EnvironmentFile=/etc/podolog-mailer.env
+ExecStart=/usr/bin/python3 -I /opt/podolog-mailer/randevu_mailer.py
+DynamicUser=yes
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

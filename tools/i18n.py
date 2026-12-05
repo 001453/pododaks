@@ -45,6 +45,8 @@ JS_KEYS = {
  'msg_head': 'Merhaba, randevu talebim:', 'msg_name': 'Ad Soyad', 'msg_tel': 'Telefon', 'msg_svc': 'Hizmet',
  'msg_time': 'Tercih', 'msg_note': 'Not', 'msg_eti': 'Ticari ileti onayı', 'yes': 'Evet', 'no': 'Hayır',
  'mail_subject': 'Randevu talebi',
+ 'sending': 'Gönderiliyor…', 'sent_ok': 'Talebiniz iletildi. En kısa sürede size dönüş yapacağız.',
+ 'sent_err': 'Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın.',
 }
 
 def pages(root):

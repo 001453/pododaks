@@ -34,7 +34,7 @@
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:locale:alternate" content="ar_AR">
 <!-- /i18n-head -->
-<link rel="stylesheet" href="/css/style.css?v=4cb8dd8d">
+<link rel="stylesheet" href="/css/style.css?v=e8da1a53">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["MedicalBusiness", "LocalBusiness"], "@id": "https://podologdidemaksoy.com/#isletme", "name": "Podolog E. Didem Aksoy", "description": "Beylikdüzü'nde podolojik ayak ve tırnak bakımı: tırnak batması, tırnak mantarı, nasır, topuk çatlağı, diyabetik ayak bakımı.", "url": "https://podologdidemaksoy.com/", "logo": "https://podologdidemaksoy.com/images/logo.png", "image": "https://podologdidemaksoy.com/images/og-image.jpg", "telephone": "+905387428595", "email": "info@podologdidemaksoy.com", "medicalSpecialty": "Podiatric", "address": {"@type": "PostalAddress", "streetAddress": "Büyükşehir Mah. Cumhuriyet Cad. Ekinoks Rezidans E1 Blok Kat: 3 Daire: 107", "addressLocality": "Beylikdüzü", "addressRegion": "İstanbul", "addressCountry": "TR"}, "areaServed": ["Beylikdüzü", "Esenyurt", "Büyükçekmece", "Avcılar", "İstanbul"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "18:00"}], "founder": {"@type": "Person", "name": "E. Didem Aksoy", "jobTitle": "Podolog"}, "knowsAbout": ["Podoloji", "Ayak bakımı", "Tırnak batması", "Tırnak mantarı", "Nasır", "Topuk çatlağı", "Diyabetik ayak bakımı"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Anasayfa", "item": "https://podologdidemaksoy.com/"}, {"@type": "ListItem", "position": 2, "name": "İletişim ve Randevu", "item": "https://podologdidemaksoy.com/iletisim/"}]}</script>
@@ -92,6 +92,8 @@
         <div data-q><label for="f-ad">Ad Soyad *</label><input id="f-ad" name="ad" required autocomplete="name"></div>
         <div data-q><label for="f-tel">Telefon *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div>
       </div>
+      <div data-q><label for="f-eposta">E-posta (isteğe bağlı)</label><input id="f-eposta" name="eposta" type="email" autocomplete="email" placeholder="Size e-postayla dönüş yapmamızı isterseniz"></div>
+      <div class="hp" aria-hidden="true"><label for="f-web">Web</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
       <div data-q><label for="f-hizmet">Hizmet</label><select id="f-hizmet" name="hizmet"><option value="">Seçiniz</option><optgroup label="Ayak bakımı"><option>Koruyucu Ayak Bakımı</option><option>Diyabetik Ayak Bakımı</option><option>Gebe Ayak Bakımı</option><option>Sporcu Ayak Bakımı</option><option>Yaşlılar İçin Ayak Bakımı</option></optgroup><optgroup label="Tırnak sorunları"><option>Tırnak Batması</option><option>Tırnak Teli Uygulaması</option><option>Tırnak Mantarı</option><option>Kalınlaşmış / Deforme Tırnak</option><option>Tırnak Kesimi ve Şekillendirme</option></optgroup><optgroup label="Cilt ve topuk"><option>Topuk Çatlağı</option><option>Nasır Bakımı</option><option>Ayak Tabanında Sertleşme</option><option>Ayak Terlemesi ve Koku</option></optgroup><optgroup label="Diğer"><option>Ne gerektiğinden emin değilim, değerlendirme istiyorum</option><option>Kontrol randevusu</option><option data-other="w-hizmet-diger">Diğer (lütfen yazınız)</option></optgroup></select></div>
       <div data-q hidden id="w-hizmet-diger"><label for="f-hizmet-diger">Hangi konuda destek istiyorsunuz?</label><input id="f-hizmet-diger" name="hizmet_diger" placeholder="Örn. ayakta ağrı, kabarcık, renk değişikliği"></div>
       <div class="form-row">
@@ -114,7 +116,8 @@
         <button class="btn btn-ghost" type="submit" data-via="sms">SMS ile gönder</button>
         <button class="btn btn-ghost" type="submit" data-via="mail">E-posta ile gönder</button>
       </div>
-      <p class="form-hint">Formu doldurup butona bastığınızda talebiniz <strong>+90 (538) 742 85 95</strong> numarasına WhatsApp ya da SMS olarak, e-postayı seçerseniz <strong>info@podologdidemaksoy.com</strong> adresine hazır mesaj şeklinde açılır; son olarak "Gönder"e basmanız yeterlidir.</p>
+      <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+      <p class="form-hint">WhatsApp veya SMS seçerseniz talebiniz <strong>+90 (538) 742 85 95</strong> numarasına hazır mesaj olarak açılır, "Gönder"e basmanız yeterlidir. E-postayı seçerseniz talebiniz doğrudan <strong>info@podologdidemaksoy.com</strong> adresine iletilir.</p>
     </form>
   </div>
 </div></section>
@@ -159,6 +162,6 @@
   <a class="f-tel" href="tel:+905387428595" aria-label="Hemen arayın"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
 </div>
 
-<script src="/js/main.js?v=f9c6c233"></script>
+<script src="/js/main.js?v=9710a5b2"></script>
 </body>
 </html>

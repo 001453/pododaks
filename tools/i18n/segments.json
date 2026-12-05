@@ -331,6 +331,9 @@
 "Randevu talep formu",
 "Ad Soyad *",
 "Telefon *",
+"E-posta (isteğe bağlı)",
+"Size e-postayla dönüş yapmamızı isterseniz",
+"Web",
 "Hizmet",
 "Seçiniz",
 "Yaşlılar İçin Ayak Bakımı",
@@ -387,7 +390,7 @@
 "WhatsApp ile gönder",
 "SMS ile gönder",
 "E-posta ile gönder",
-"Formu doldurup butona bastığınızda talebiniz <strong>+90 (538) 742 85 95</strong> numarasına WhatsApp ya da SMS olarak, e-postayı seçerseniz <strong>info@podologdidemaksoy.com</strong> adresine hazır mesaj şeklinde açılır; son olarak \"Gönder\"e basmanız yeterlidir.",
+"WhatsApp veya SMS seçerseniz talebiniz <strong>+90 (538) 742 85 95</strong> numarasına hazır mesaj olarak açılır, \"Gönder\"e basmanız yeterlidir. E-postayı seçerseniz talebiniz doğrudan <strong>info@podologdidemaksoy.com</strong> adresine iletilir.",
 "Ulaşım",
 "<strong>Toplu taşıma:</strong> Metrobüs ve İETT otobüs hatlarıyla Beylikdüzü, Esenyurt, Büyükçekmece ve Avcılar&#x27;dan kolayca ulaşabilirsiniz. Size en uygun güzergâh için aşağıdaki &quot;Yol tarifi al&quot; butonunu kullanabilirsiniz.",
 "<strong>Otopark:</strong> Araçla gelecekseniz park durumu hakkında randevu alırken bilgi alabilirsiniz.",
@@ -682,5 +685,8 @@
 "Ticari ileti onayı",
 "Evet",
 "Hayır",
-"Randevu talebi"
+"Randevu talebi",
+"Gönderiliyor…",
+"Talebiniz iletildi. En kısa sürede size dönüş yapacağız.",
+"Şu anda gönderilemedi. Lütfen WhatsApp ile gönderin ya da bizi arayın."
 ]
