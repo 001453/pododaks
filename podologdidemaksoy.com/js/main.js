@@ -22,6 +22,7 @@ function _t(k,d){return I18N[k]||d;}
   f.addEventListener('change',sync);sync();
   f.addEventListener('submit',function(ev){ev.preventDefault();
     if(!f.checkValidity()){f.reportValidity();return;}
+    if(window.gtag)gtag('event','randevu_formu',{yontem:via,dil:(document.documentElement.lang||'tr').slice(0,2)});
     var v=function(n){return (f.elements[n].value||'').trim();};
     var m=_t('msg_head','Merhaba, randevu talebim:')+'\n';
     f.querySelectorAll('[data-q]').forEach(function(q){if(q.hidden)return;
@@ -55,9 +56,11 @@ function _t(k,d){return I18N[k]||d;}
     window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments);};
     gtag('js',new Date()); gtag('config',id,{anonymize_ip:true});
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a'); if(!a) return;
-      var h=a.getAttribute('href')||''; if(h.indexOf('tel:')===0) gtag('event','telefon_tiklama');
-      else if(h.indexOf('wa.me')>-1) gtag('event','whatsapp_tiklama');},true);
-    var f=document.getElementById('randevu-form'); if(f) f.addEventListener('submit',function(){gtag('event','randevu_formu');});
+      var h=a.getAttribute('href')||'',p={dil:(document.documentElement.lang||'tr').slice(0,2),sayfa:location.pathname};
+      if(h.indexOf('tel:')===0) gtag('event','telefon_tiklama',p);
+      else if(h.indexOf('wa.me')>-1) gtag('event','whatsapp_tiklama',p);
+      else if(h.indexOf('mailto:')===0) gtag('event','eposta_tiklama',p);
+      else if(h.indexOf('google.com/maps')>-1) gtag('event','yol_tarifi',p);},true);
   }
   var v=null; try{v=localStorage.getItem(K);}catch(e){}
   if(v==='1'){load();return;} if(v==='0') return;
