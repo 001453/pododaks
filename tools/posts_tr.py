@@ -1,6 +1,97 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='medikal-ayak-bakimi-nedir', img='koruyucu', date='2026-12-07',
+  title='Medikal Ayak Bakımı Nedir? Pedikürden Farkı Ne?',
+  short='Medikal Ayak Bakımı Nedir?',
+  desc='Medikal (podolojik) ayak bakımı nedir, klasik pedikürden farkı nedir, kimler için önerilir ve bakım nasıl ilerler? Hijyen ve hekime yönlendirme konusunda bilmeniz gerekenler.',
+  lead='Medikal ayak bakımının klasik pedikürden farkı, kimler için önerildiği, bakımın nasıl ilerlediği ve hijyenin önemi.',
+  body='''<p>Medikal ayak bakımı, ayak derisi ve tırnaklarındaki sorunların podolog tarafından steril aletlerle ve kuru sistemle ele alındığı bakımdır. Amaç ayağı yalnızca güzel göstermek değil; nasır, kalınlaşmış deri, batık ya da kalın tırnak gibi sorunların yol açtığı baskıyı azaltmak ve ayağın sağlığını korumaktır.</p>
+<h2>Klasik pedikürden farkı nedir?</h2>
+<ul><li><strong>Kuru sistem:</strong> Ayak suya bekletilmeden, freze adı verilen döner uçlu cihazlarla çalışılır. Deri yumuşatılmadığı için sorunlu doku ile sağlıklı doku daha net ayırt edilir.</li>
+<li><strong>Steril aletler ve tek kullanımlık malzeme:</strong> Her kişi için sterilize edilmiş aletler ve tek kullanımlık uçlar kullanılır; bu, mantar ve bakteri bulaşma riskini azaltır.</li>
+<li><strong>Sorun odaklı bakım:</strong> Nasır, topuk çatlağı, tırnak batması, kalın ya da mantarlı tırnak gibi durumlar ayrı ayrı değerlendirilir.</li>
+<li><strong>Önleme ve öneri:</strong> Bakımın ardından ayakkabı, çorap ve evde bakım konusunda kişiye uygun öneriler verilir.</li></ul>
+<h2>Kimler için önerilir?</h2>
+<ul><li>Diyabeti olanlar (hekim takibiyle birlikte)</li>
+<li>Yaşla birlikte tırnakları kalınlaşan veya tırnak kesmekte zorlananlar</li>
+<li>Sık tekrarlayan nasır, kalınlaşmış deri veya topuk çatlağı yaşayanlar</li>
+<li>Tırnak batması veya tırnak şekil bozukluğu olanlar</li>
+<li>Uzun süre ayakta çalışanlar, sporcular ve gebeler</li></ul>
+<h2>Bakım nasıl ilerler?</h2>
+<p>Önce ayak ve tırnaklar gözden geçirilir, şikâyetleriniz ve varsa kronik hastalıklarınız sorulur. Ardından tırnaklar uygun şekilde kesilip düzenlenir, kalınlaşmış deri ve nasırlar canlı dokuya zarar vermeden inceltilir. Gerekirse koruyucu ped ya da bant uygulanır. Bakım sonrasında ne sıklıkla kontrole gelmeniz gerektiği kişiye göre anlatılır.</p>
+<h2>Ne zaman hekime başvurmalısınız?</h2>
+<p>Yara, akıntı, yayılan kızarıklık, ateş, ayakta his kaybı veya renk değişikliği gibi durumlar podolojik bakımın değil, hekim değerlendirmesinin konusudur. Böyle bir durumda podolog sizi hekime yönlendirir; podolojik bakım teşhis ve tedavinin yerine geçmez.</p>'''),
+ dict(slug='vho-tel-uygulamasi-nedir', img='tel-uygulamasi', date='2026-12-07',
+  title='VHO Tel Uygulaması Nedir? Batık Tırnakta Kimlere Uygulanır?',
+  short='VHO Tel Uygulaması Nedir?',
+  desc='Batık tırnakta kullanılan VHO tel (tırnak teli) nedir, nasıl takılır, kimlere uygulanabilir, ne kadar süre takılı kalır? Uygulama sonrası bakımda dikkat edilecekler.',
+  lead='Batık tırnakta tırnak teli nasıl çalışır, nasıl takılır, kimlere uygulanabilir ve uygulama sonrası nelere dikkat edilir.',
+  body='''<p>VHO tel, batık (içe kıvrılmış) tırnakta tırnağın kenarlarını kaldırmaya ve doğal uzama yönünü desteklemeye yönelik ince bir tel sistemidir. Tırnak çekilmeden, tırnak plağının üzerine yerleştirilir. Tel, tırnağın iki kenarına tutturulur ve ortasındaki halka ile gerilerek tırnağa kontrollü, yukarı doğru bir kuvvet uygular.</p>
+<h2>Nasıl çalışır?</h2>
+<p>Batık tırnakta tırnağın kenarları içe doğru kıvrılarak çevredeki deriye baskı yapar. Tel, bu kenarları yavaş yavaş yukarı yönlendirir; böylece deriye yapılan baskı azalır ve tırnak zamanla daha düz bir biçimde uzayabilir. Düzeltme tek seferde değil, tırnağın uzamasıyla birlikte aşamalı olarak gerçekleşir.</p>
+<h2>Nasıl takılır?</h2>
+<ul><li>Tırnak ve çevresi değerlendirilir; tırnak kenarı steril aletlerle rahatlatılır.</li>
+<li>Tel, tırnağın genişliğine ve kıvrımına göre kişiye özel şekillendirilir.</li>
+<li>Telin uçları tırnağın iki kenarının altına yerleştirilir.</li>
+<li>Ortadaki halka çevrilerek tel gerilir, fazla kısım kısaltılır.</li></ul>
+<p>Uygulama genellikle ağrısızdır ve kısa sürer. Kişi aynı gün günlük yaşamına dönebilir.</p>
+<h2>Kimlere uygulanabilir?</h2>
+<p>Tekrarlayan tırnak batması yaşayanlar, doğuştan bombeli (kıvrık) tırnak yapısı olanlar ve tırnak çekme işlemi istemeyen kişiler için değerlendirilebilir. Diyabeti olan kişilerde uygulama öncesinde hekim görüşü alınması önerilir. Tırnak çevresinde belirgin enfeksiyon, akıntı veya fazla doku varsa önce hekim tedavisi gerekir.</p>
+<h2>Ne kadar süre takılı kalır?</h2>
+<p>Süre tırnağın kıvrımına, kalınlığına ve uzama hızına göre değişir. Tel belirli aralıklarla kontrol edilir; gerekirse yeniden gerilir veya yenisiyle değiştirilir. Kaç kontrol gerekeceği ilk değerlendirmeden sonra anlatılır.</p>
+<h2>Uygulama sonrası dikkat edilecekler</h2>
+<ul><li>Teli kendiniz çekmeyin, bükmeyin veya kesmeyin.</li>
+<li>Burnu geniş, tırnağa baskı yapmayan ayakkabı tercih edin.</li>
+<li>Telin bir yere takılmaması için çorap giyerken dikkatli olun.</li>
+<li>Ağrı artarsa, kızarıklık veya akıntı olursa kontrol için başvurun.</li></ul>'''),
+ dict(slug='ayak-tirnagi-nasil-kesilir', img='podolog', date='2026-12-07',
+  title='Ayak Tırnağı Nasıl Kesilir? Doğru Tırnak Kesimi',
+  short='Ayak Tırnağı Nasıl Kesilir?',
+  desc='Ayak tırnağı nasıl kesilmeli, ne sıklıkla kesilmeli, hangi alet kullanılmalı? Batık tırnağı önlemek için doğru tırnak kesimi ve kalın tırnakta dikkat edilecekler.',
+  lead='Ayak tırnağını doğru kesmenin adımları, kullanılacak alet, kesim sıklığı ve batık tırnağı önlemek için dikkat edilecekler.',
+  body='''<p>Yanlış tırnak kesimi, tırnak batmasının en sık nedenlerinden biridir. Ayak tırnakları el tırnaklarından farklı olarak yuvarlak değil, düze yakın kesilmelidir. Birkaç basit kurala dikkat ederek pek çok sorunun önüne geçebilirsiniz.</p>
+<h2>Doğru kesim adım adım</h2>
+<ul><li>Tırnakları banyodan sonra, biraz yumuşamışken kesin; ayaklarınızı iyice kurulayın.</li>
+<li>Ayak tırnakları için düz ağızlı, temiz bir tırnak makası veya tırnak kesici kullanın.</li>
+<li>Tırnağı düz kesin; köşeleri yuvarlamayın ve derinden almayın.</li>
+<li>Tırnağı çok kısa kesmeyin; parmak ucuyla aynı hizada bırakın.</li>
+<li>Keskin kalan köşeleri törpüyle hafifçe yumuşatın.</li></ul>
+<h2>Ne sıklıkla kesilmeli?</h2>
+<p>Ayak tırnakları elden daha yavaş uzar. Çoğu kişi için 3–4 haftada bir kesmek yeterlidir. Spor yapanlarda veya tırnağı ayakkabıya değenlerde bu süre kısalabilir.</p>
+<h2>Sık yapılan hatalar</h2>
+<ul><li>Köşeleri derinden ve yuvarlak kesmek; tırnak uzarken kenarın deriye gömülmesine yol açabilir.</li>
+<li>Tırnağı koparmak veya dişle kesmek</li>
+<li>Tırnak kenarındaki deriyi kesmek ya da itmek</li>
+<li>Başkalarıyla aynı makası ortak kullanmak; mantar bulaşma riskini artırır.</li></ul>
+<h2>Kalın tırnak ve görme veya hareket kısıtlılığı</h2>
+<p>Kalınlaşmış tırnaklar olağan makasla kesilmeye çalışıldığında çatlayabilir veya kırılabilir. Görme sorunu, eklem kısıtlılığı ya da eğilmekte zorlanma varsa tırnak kesimini podoloğa bıraktırmak daha güvenlidir. Podolog kalın tırnağı steril aletlerle inceltir ve doğru şekilde keser.</p>
+<h2>Diyabetiniz varsa</h2>
+<p>Diyabeti olan kişilerde küçük bir kesik bile yavaş iyileşebilir. Tırnaklarınızı kendiniz kesiyorsanız çok dikkatli olun, ayaklarınızı her gün kontrol edin; zorlanıyorsanız podolojik bakım alın. Ayağınızda yara veya renk değişikliği fark ederseniz hekiminize başvurun.</p>'''),
+ dict(slug='tirnak-teli-mi-tirnak-cekme-mi', img='batma', date='2026-12-07',
+  title='Batık Tırnakta Tırnak Teli mi, Tırnak Çekme mi?',
+  short='Tırnak Teli mi, Tırnak Çekme mi?',
+  desc='Batık tırnakta tırnak teli ile tırnak çekme (cerrahi) arasındaki farklar nelerdir? Hangi durumda hangi yöntem değerlendirilir, karar verirken nelere dikkat edilmeli?',
+  lead='Batık tırnakta tel uygulaması ile cerrahi tırnak çekmenin farkları ve karar verirken dikkat edilecek noktalar.',
+  body='''<p>Tekrarlayan tırnak batması yaşayan pek çok kişi iki seçenek arasında kalır: tırnağın üzerine takılan tel ile tırnağı düzeltmek ya da tırnağın batan kısmını cerrahi olarak aldırmak. Her iki yöntemin de yeri vardır; hangisinin uygun olduğu tırnağın durumuna göre belirlenir.</p>
+<h2>Tırnak teli</h2>
+<ul><li>Podolog tarafından, tırnak çekilmeden tırnağın üzerine uygulanır.</li>
+<li>Uyuşturma ve kesi gerektirmez; kişi aynı gün günlük yaşamına döner.</li>
+<li>Tırnağın kıvrımını tırnak uzadıkça aşamalı olarak düzeltmeyi hedefler.</li>
+<li>Düzenli kontrol gerektirir ve sonuç zaman içinde ortaya çıkar.</li>
+<li>Belirgin enfeksiyon veya fazla doku varsa tek başına uygun değildir.</li></ul>
+<h2>Cerrahi tırnak çekme</h2>
+<ul><li>Hekim tarafından, lokal uyuşturma altında yapılır.</li>
+<li>Tırnağın batan kenarı veya gerekirse tırnağın tamamı alınır; bazen tırnak kökü de tedavi edilir.</li>
+<li>Belirgin enfeksiyon, akıntı veya fazla doku (granülasyon) olan durumlarda öncelikli seçenek olabilir.</li>
+<li>İşlem sonrası pansuman ve iyileşme süreci vardır.</li></ul>
+<h2>Karar verirken</h2>
+<p>Tırnak çevresinde akıntı, yayılan kızarıklık, şiddetli ağrı veya ateş varsa önce hekime başvurun; bu durum podolojik bakımın değil, tıbbi tedavinin konusudur. Enfeksiyon yoksa ve batma tekrarlıyorsa tel uygulaması değerlendirilebilir. Diyabeti veya dolaşım sorunu olan kişilerde her iki yöntem için de hekim görüşü alınmalıdır.</p>
+<p>Podolog değerlendirmede tırnağın yapısını, batmanın derecesini ve sağlık durumunuzu dikkate alır; tel uygulaması uygun değilse sizi hekime yönlendirir.</p>
+<h2>Her iki durumda da önleme önemli</h2>
+<ul><li>Tırnakları düz kesin, köşeleri derinden almayın.</li>
+<li>Burnu geniş, ayağınıza uygun ayakkabı giyin.</li>
+<li>Batma belirtilerini erken fark edip ihmal etmeyin.</li></ul>'''),
  dict(slug='ayak-terlemesi-ve-koku', img='sporcu', date='2026-12-05',
   title='Ayak Terlemesi ve Ayak Kokusu Neden Olur? Günlük Bakımda Nelere Dikkat Edilmeli?',
   short='Ayak Terlemesi ve Koku',

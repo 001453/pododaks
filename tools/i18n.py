@@ -36,6 +36,10 @@ PATHS = {
  '/yazilar/nasir-olusumunu-azaltma/': '/articles/preventing-corns/',
  '/yazilar/ayak-terlemesi-ve-koku/': '/articles/sweaty-and-smelly-feet/',
  '/yazilar/yasla-kalinlasan-tirnaklar/': '/articles/thickened-toenails-with-age/',
+ '/yazilar/medikal-ayak-bakimi-nedir/': '/articles/what-is-medical-foot-care/',
+ '/yazilar/vho-tel-uygulamasi-nedir/': '/articles/vho-nail-brace/',
+ '/yazilar/ayak-tirnagi-nasil-kesilir/': '/articles/how-to-cut-toenails/',
+ '/yazilar/tirnak-teli-mi-tirnak-cekme-mi/': '/articles/nail-brace-or-nail-removal/',
 }
 INLINE = {'strong', 'em', 'b', 'i', 'br', 'small'}
 ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'label')
