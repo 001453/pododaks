@@ -530,3 +530,5 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 .steps3 figcaption b{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--teal-dark);color:#fff;font-size:.85rem;margin-right:.35rem;}
 .steps3-more{text-align:center;margin-top:1rem;}
 @media (max-width:640px){.steps3{grid-template-columns:1fr;}.steps3 img{max-width:200px;}}
+
+.slide-art img.hero-unit{object-position:0% 65%;}
