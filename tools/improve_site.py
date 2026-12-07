@@ -82,7 +82,7 @@ TEXT = [
  ('ağrıyı minimize edecek şekilde planlanmış bakım ve yönlendirme', 'konforunuzu gözeten planlı bakım ve gerektiğinde hekime yönlendirme'),
  ('Amaç konforlu ilerlemektir; podolojik bakım kişiye acı vermeden gerçekleştirilmeyi hedefler.', 'Amaç konforlu ilerlemektir; uygulama kontrollü yapılır ve rahatsızlık hissettiğiniz an ara verilir.'),
  ('Ekip iş birliği', 'Hekime yönlendirme'),
- ('Dermatoloji, ortopedi, diyabet takibi', 'Gerektiğinde dermatoloji, ortopedi veya diyabet hekimine'),
+ ('Dermatoloji ve diyabet takibi', 'Gerektiğinde dermatoloji veya diyabet hekimine ya da ilgili hekime'),
  ('Hekim, podolog ve hasta üçgeninde multidisipliner yaklaşım.', 'Gerektiğinde hekiminizle uyumlu, yönlendirmeye açık yaklaşım.'),
  ('Vücudumuzun giriş kapıları tırnaklarımızdır', 'Küçük ayak sorunları ihmal edilmemeli'),
  ('Podolojik sistem; bakteri ve virüs gibi mikroorganizmaların bu giriş kanallarından girmesinin önlenmesine yardımcı olur.',
