@@ -130,8 +130,10 @@ def home():
     today = dt.date.today().isoformat()
     rows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE substr(a.at,1,10)>=? "
                         + vis() + " ORDER BY a.at LIMIT 60", (today,)).fetchall()
+    rows = [dict(r, wa=wa_link(r['phone'], reminder_text(r['name'], r['at']))) for r in rows]
     return page("""<div class=c><b>Yaklaşan randevular</b></div>{% for a in rows %}<div class=c><div class=row><span><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone}}</small>
-<br><small>{{a.status}}{% if a.note %} · {{a.note}}{% endif %}</small></span>
+<br><small>{{a.status}}{% if a.note %} · {{a.note}}{% endif %}</small>
+<br><a class="b g" target=_blank rel=noopener href="{{a.wa}}">WhatsApp</a> <a class="b x" href="tel:{{a.phone}}">Ara</a></span>
 <form method=post action=/panel/durum/{{a.id}} class=row style=flex:0><input type=hidden name=t value={{csrf()}}>
 <button name=s value=geldi class=g>Geldi</button><button name=s value=gelmedi class=d>Gelmedi</button><button name=s value=iptal class=x>İptal</button></form></div></div>{% else %}<div class=c>Randevu yok.</div>{% endfor %}""", rows=rows)
 
