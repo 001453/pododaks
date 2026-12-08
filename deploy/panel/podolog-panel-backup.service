@@ -1,0 +1,9 @@
+[Unit]
+Description=Podolog panel gece yedegi
+[Service]
+Type=oneshot
+User=www-data
+ExecStart=/usr/bin/python3 /opt/podolog-panel/panel.py backup
+ProtectSystem=strict
+ReadWritePaths=/var/lib/podolog-panel /var/backups/podolog-panel
+NoNewPrivileges=true

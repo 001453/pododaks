@@ -176,7 +176,7 @@ def hastalar():
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='gelmedi') gm,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id) n
       FROM patients p WHERE p.name LIKE ? OR p.phone LIKE ? ORDER BY p.name LIMIT 200""", (q, q)).fetchall()
-    return page("""<form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}"></form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi</tr>
+    return page("""<form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' %}<a class="b x" href=/panel/indir>Excel (CSV) indir</a>{% endif %}</form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi</tr>
 {% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone}}</td><td>{{r.g}}</td><td>{{r.gm}}</td></tr>{% endfor %}</table></div>""", rows=rows)
 
 @app.route('/panel/hasta/<int:i>')
@@ -233,6 +233,24 @@ def arandi(i):
     db().execute('UPDATE appts SET followup=NULL WHERE id=?' + own(), (i,)); db().commit()
     log('arandi', i); return redirect('/panel/ara')
 
+def _csv_cell(v):
+    v = '' if v is None else str(v)
+    return "'" + v if v and v[0] in '=+-@' else v
+
+@app.route('/panel/indir')
+@login_required
+@admin_only
+def indir():
+    import io, csv
+    rows = db().execute("""SELECT a.id, p.name, p.phone, a.at, a.status, a.followup, a.note, p.consent, a.created
+      FROM appts a JOIN patients p ON p.id=a.patient_id ORDER BY a.at DESC""").fetchall()
+    o = io.StringIO(); w = csv.writer(o, delimiter=';')
+    w.writerow(['No', 'Hasta', 'Telefon', 'Randevu', 'Durum', 'Takip tarihi', 'Not', 'Hatirlatma onayi', 'Eklendi'])
+    for r in rows: w.writerow([_csv_cell(r[k]) for k in r.keys()])
+    log('csv indirdi')
+    return Response('\ufeff' + o.getvalue(), mimetype='text/csv; charset=utf-8',
+        headers={'Content-Disposition': 'attachment; filename=randevular-%s.csv' % dt.date.today().isoformat()})
+
 @app.route('/panel/kayit')
 @login_required
 def kayit():
@@ -273,6 +291,13 @@ def notify():
 
 def cli():
     if len(sys.argv) >= 2 and sys.argv[1] == 'notify': return notify()
+    if len(sys.argv) >= 2 and sys.argv[1] == 'backup':
+        d = os.environ.get('PANEL_BACKUP_DIR', '/var/backups/podolog-panel'); os.makedirs(d, exist_ok=True)
+        dst = os.path.join(d, 'panel-%s.db' % dt.date.today().isoformat())
+        src = sqlite3.connect(DB); out = sqlite3.connect(dst); src.backup(out); out.close(); src.close()
+        os.chmod(dst, 0o600)
+        for f in sorted(os.listdir(d))[:-30]: os.remove(os.path.join(d, f))
+        return print('yedek:', dst)
     if len(sys.argv) >= 4 and sys.argv[1] == 'adduser':
         if sys.argv[3] not in ('yonetici', 'personel') or not sys.argv[2].isalnum(): sys.exit('rol: yonetici | personel; kullanici adi harf/rakam')
         pw = getpass.getpass('Sifre (en az 10 karakter): ')
