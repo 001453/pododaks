@@ -80,7 +80,7 @@ def phone_wa(p):
     return d
 def wa_link(p, text): return 'https://wa.me/%s?text=%s' % (phone_wa(p), urllib.parse.quote(text))
 def reminder_text(name, at):
-    d = dt.datetime.strptime(at, '%Y-%m-%dT%H:%M')
+    d = dt.datetime.strptime(at.replace(' ', 'T')[:16], '%Y-%m-%dT%H:%M')
     return 'Merhaba %s, %s tarihinde saat %s için %s randevunuzu hatırlatmak isteriz. Gelemeyecekseniz lütfen haber veriniz.' % (
         name, d.strftime('%d.%m.%Y'), d.strftime('%H:%M'), CLINIC)
 
