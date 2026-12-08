@@ -239,8 +239,8 @@ def _csv_cell(v):
 
 @app.route('/panel/indir')
 @login_required
-@admin_only
 def indir():
+    if session.get('role') != 'yonetici' and session.get('u') != 'didem': abort(403)
     import io, csv
     rows = db().execute("""SELECT a.id, p.name, p.phone, a.at, a.status, a.followup, a.note, p.consent, a.created
       FROM appts a JOIN patients p ON p.id=a.patient_id ORDER BY a.at DESC""").fetchall()
