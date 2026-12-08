@@ -1,0 +1,16 @@
+[Unit]
+Description=Podolog randevu paneli
+After=network.target
+[Service]
+User=www-data
+Environment=PANEL_PORT=8791
+ExecStart=/usr/bin/python3 /opt/podolog-panel/panel.py run
+StateDirectory=podolog-panel
+StateDirectoryMode=0700
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/podolog-panel
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
