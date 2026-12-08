@@ -176,7 +176,7 @@ def hastalar():
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='gelmedi') gm,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id) n
       FROM patients p WHERE p.name LIKE ? OR p.phone LIKE ? ORDER BY p.name LIMIT 200""", (q, q)).fetchall()
-    return page("""<form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' %}<a class="b x" href=/panel/indir>Excel (CSV) indir</a>{% endif %}</form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi</tr>
+    return page("""<form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' or session.u=='didem' %}<a class="b x" href=/panel/indir>Excel (CSV) indir</a>{% endif %}</form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi</tr>
 {% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone}}</td><td>{{r.g}}</td><td>{{r.gm}}</td></tr>{% endfor %}</table></div>""", rows=rows)
 
 @app.route('/panel/hasta/<int:i>')
