@@ -64,11 +64,8 @@ def chk():
     if request.method == 'POST' and request.endpoint != 'login' and (not session.get('t') or request.form.get('t') != session.get('t')): abort(400)
 app.jinja_env.globals['csrf'] = csrf
 
-def vis():  # yonetici hepsini gorur; digerleri sadece kendilerine acilan randevulari
-    if session.get('role') == 'yonetici': return ''
-    n = ''.join(c for c in session.get('u', '') if c.isalnum())
-    return " AND (',' || a.viewers || ',') LIKE '%%,%s,%%'" % n
-def own(): return '' if session.get('role') == 'yonetici' else vis().replace('a.viewers', 'viewers')
+def vis(): return ''  # herkes herkesin eklediklerini gorur
+def own(): return ''
 def phone_wa(p):
     d = ''.join(c for c in p if c.isdigit())
     if d.startswith('00'): d = d[2:]
@@ -137,29 +134,25 @@ def yeni():
             if not f.get('name') or not f.get('phone'): abort(400)
             pid = d.execute('INSERT INTO patients(name,phone,consent,created) VALUES(?,?,?,?)',
                             (f['name'].strip(), f['phone'].strip(), 1 if f.get('consent') else 0, now())).lastrowid
-        names = [r['name'] for r in d.execute("SELECT name FROM users WHERE role!='yonetici'")]
-        v = [n for n in names if f.get('v_' + n)]
-        if session['role'] != 'yonetici' and session['u'] not in v: v.append(session['u'])
+        v = [session['u']]  # ekleyen kisi
         d.execute('INSERT INTO appts(patient_id,at,viewers,note,followup,created) VALUES(?,?,?,?,?,?)',
                   (pid, f['at'], ','.join(v), f.get('note', '')[:200], f.get('followup') or None, now())); d.commit()
         log('randevu eklendi hasta #%s' % pid); return redirect('/panel/')
     ps = d.execute('SELECT id,name,phone FROM patients ORDER BY name').fetchall()
-    staff = [r['name'] for r in d.execute("SELECT name FROM users WHERE role!='yonetici' ORDER BY name")]
     return page("""<form method=post class=c><input type=hidden name=t value={{csrf()}}>
 <b>Kayıtlı hasta</b><select name=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
 <div class=row><span>Yeni hasta adı<input name=name></span><span>Telefon<input name=phone placeholder="05xx xxx xx xx"></span></div>
 <label><input type=checkbox name=consent style=width:auto> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label>
 <div class=row><span>Tarih ve saat<input type=datetime-local name=at required></span><span>Kontrol / arama tarihi (isteğe bağlı)<input type=date name=followup></span></div>
 Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200>
-{% if session.role=='yonetici' %}<b>Kimler görsün?</b> <small>(sen her zaman görürsün)</small><br>{% for n in staff %}<label><input type=checkbox name="v_{{n}}" checked style=width:auto> {{n|capitalize}}</label> &nbsp; {% endfor %}<br><br>{% endif %}
-<button>Kaydet</button></form>""", ps=ps, staff=staff)
+
+<button>Kaydet</button></form>""", ps=ps)
 
 @app.route('/panel/hastalar')
 @login_required
 def hastalar():
     q = '%' + request.args.get('q', '') + '%'
     rows = db().execute("SELECT p.*,(SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id" + vis() + ") n FROM patients p WHERE p.name LIKE ? OR p.phone LIKE ? ORDER BY p.name LIMIT 100", (q, q)).fetchall()
-    if session['role'] != 'yonetici': rows = [r for r in rows if r['n']]
     return page("""<form class=c><input name=q placeholder=Ara value="{{request.args.q}}"></form><div class=c><table>{% for r in rows %}<tr><td>{{r.name}}</td><td>{{r.phone}}</td><td>{{r.n}} randevu</td></tr>{% endfor %}</table></div>""", rows=rows)
 
 @app.route('/panel/hatirlat')
