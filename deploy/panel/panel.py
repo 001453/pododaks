@@ -128,8 +128,15 @@ def logout(): session.clear(); return redirect('/panel/giris')
 @login_required
 def home():
     today = dt.date.today().isoformat()
-    rows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE substr(a.at,1,10)>=? "
-                        + vis() + " ORDER BY a.at LIMIT 60", (today,)).fetchall()
+    sek = request.args.get('g', 'yaklasan')
+    if sek not in ('yaklasan', 'gecmis', 'hepsi'): sek = 'yaklasan'
+    ara_q = request.args.get('q', '').strip()[:40]
+    cond = {'yaklasan': 'substr(a.at,1,10)>=?', 'gecmis': 'substr(a.at,1,10)<?', 'hepsi': '?=?'}[sek]
+    prm = [today] if sek != 'hepsi' else [today, today]
+    sql = "SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE " + cond
+    if ara_q: sql += " AND (p.name LIKE ? OR p.phone LIKE ?)"; prm += ['%' + ara_q + '%'] * 2
+    sql += " ORDER BY a.at " + ('ASC' if sek == 'yaklasan' else 'DESC') + " LIMIT 200"
+    rows = db().execute(sql, prm).fetchall()
     rows = [dict(r, wa=wa_link(r['phone'], reminder_text(r['name'], r['at']))) for r in rows]
     n = dt.datetime.now().strftime('%Y-%m-%dT%H:%M'); lim = (dt.datetime.now() + dt.timedelta(days=2)).strftime('%Y-%m-%dT%H:%M')
     q = lambda s, a=(): db().execute(s, a).fetchone()[0]
@@ -141,11 +148,12 @@ def home():
 <a class="b {{'g' if sayi.hat else 'x'}}" href=/panel/hatirlat>Hatırlatılacak: {{sayi.hat}}</a>
 <a class="b {{'g' if sayi.gel else 'x'}}" href=/panel/hatirlat>Gelmeyene yazılacak: {{sayi.gel}}</a>
 <a class="b {{'g' if sayi.ara else 'x'}}" href=/panel/ara>Aranacak / kontrol: {{sayi.ara}}</a></div></div>
-<div class=c><b>Yaklaşan randevular</b></div>{% for a in rows %}<div class=c><div class=row><span><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone}}</small>
+<div class=c><div class=row><a class="b {{'g' if sek=='yaklasan' else 'x'}}" href="/panel/?g=yaklasan">Yaklaşan</a><a class="b {{'g' if sek=='gecmis' else 'x'}}" href="/panel/?g=gecmis">Geçmiş</a><a class="b {{'g' if sek=='hepsi' else 'x'}}" href="/panel/?g=hepsi">Hepsi</a></div>
+<form class=row style=margin-top:8px><input type=hidden name=g value={{sek}}><input name=q value="{{aq}}" placeholder="Hasta adı / telefon ara"><button>Ara</button></form></div>{% for a in rows %}<div class=c><div class=row><span><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone}}</small>
 <br><small>{{a.status}}{% if a.note %} · {{a.note}}{% endif %}</small>
 <br><a class="b g" target=_blank rel=noopener href="{{a.wa}}">WhatsApp</a> <a class="b x" href="tel:{{a.phone}}">Ara</a></span>
 <form method=post action=/panel/durum/{{a.id}} class=row style=flex:0><input type=hidden name=t value={{csrf()}}>
-<button name=s value=geldi class=g>Geldi</button><button name=s value=gelmedi class=d>Gelmedi</button><button name=s value=iptal class=x>İptal</button></form></div></div>{% else %}<div class=c>Randevu yok.</div>{% endfor %}""", rows=rows, sayi=sayi)
+<button name=s value=geldi class=g>Geldi</button><button name=s value=gelmedi class=d>Gelmedi</button><button name=s value=iptal class=x>İptal</button></form></div></div>{% else %}<div class=c>Bu görünümde randevu yok.</div>{% endfor %}""", rows=rows, sayi=sayi, sek=sek, aq=ara_q)
 
 @app.route('/panel/durum/<int:i>', methods=['POST'])
 @login_required
