@@ -1,0 +1,10 @@
+[Unit]
+Description=Podolog panel otomatik hatirlatma
+[Service]
+Type=oneshot
+User=www-data
+EnvironmentFile=-/etc/podolog-panel.env
+ExecStart=/usr/bin/python3 /opt/podolog-panel/panel.py notify
+ProtectSystem=strict
+ReadWritePaths=/var/lib/podolog-panel
+NoNewPrivileges=true

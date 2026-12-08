@@ -36,13 +36,19 @@ def db():
         g.db = sqlite3.connect(DB); g.db.row_factory = sqlite3.Row; g.db.executescript(SCHEMA)
         if 'viewers' not in [r[1] for r in g.db.execute('PRAGMA table_info(appts)')]:
             g.db.execute("ALTER TABLE appts ADD COLUMN viewers TEXT DEFAULT ''"); g.db.execute("UPDATE appts SET viewers=''"); g.db.commit()
+        if 'missed' not in [r[1] for r in g.db.execute('PRAGMA table_info(appts)')]:
+            g.db.execute("ALTER TABLE appts ADD COLUMN missed TEXT"); g.db.commit()
     return g.db
 @app.teardown_appcontext
 def _close(e):
     d = g.pop('db', None)
     if d: d.close()
 def now(): return dt.datetime.now().strftime('%Y-%m-%d %H:%M')
-def log(what): db().execute('INSERT INTO log(at,who,what) VALUES(?,?,?)', (now(), session.get('u', '-'), what)); db().commit()
+def log(what, appt=None):
+    if appt:
+        r = db().execute('SELECT p.name,a.at FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.id=?', (appt,)).fetchone()
+        if r: what += ' - %s (%s)' % (r['name'], r['at'].replace('T', ' '))
+    db().execute('INSERT INTO log(at,who,what) VALUES(?,?,?)', (now(), session.get('u', 'otomatik'), what)); db().commit()
 
 def login_required(f):
     @wraps(f)
@@ -88,7 +94,7 @@ button,.b{font:inherit;background:#2b4a3f;color:#fff;border:0;border-radius:6px;
 .g{background:#25a244}.x{background:#999}.d{background:#b3261e}small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1 1 140px}.row .b,.row button{flex:0 0 auto}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}</style>
 <header><b>Randevu Paneli</b>{% if session.u %}<a href=/panel/>Bugün</a><a href=/panel/yeni>Yeni randevu</a><a href=/panel/hastalar>Hastalar</a><a href=/panel/hatirlat>Hatırlatma</a><a href=/panel/ara>Aranacaklar</a>
-{% if session.role=='yonetici' %}<a href=/panel/kayit>Kayıt</a>{% endif %}<span class=r>{{session.u}} · <a href=/panel/cikis>Çıkış</a></span>{% endif %}</header><main>{{body|safe}}</main></html>"""
+<a href=/panel/kayit>Kim ne yaptı</a><span class=r>{{session.u}} · <a href=/panel/cikis>Çıkış</a></span>{% endif %}</header><main>{{body|safe}}</main></html>"""
 def page(tpl, **k):
     from flask import render_template_string as r
     return r(BASE, body=r(tpl, **k))
@@ -122,7 +128,7 @@ def durum(i):
     s = request.form.get('s')
     if s not in ('geldi', 'gelmedi', 'iptal', 'planlandi'): abort(400)
     db().execute('UPDATE appts SET status=? WHERE id=?' + own(), (s, i)); db().commit()
-    log('durum %s #%s' % (s, i)); return redirect('/panel/')
+    log('durum: %s' % s, i); return redirect('/panel/')
 
 @app.route('/panel/yeni', methods=['GET', 'POST'])
 @login_required
@@ -137,7 +143,7 @@ def yeni():
         v = [session['u']]  # ekleyen kisi
         d.execute('INSERT INTO appts(patient_id,at,viewers,note,followup,created) VALUES(?,?,?,?,?,?)',
                   (pid, f['at'], ','.join(v), f.get('note', '')[:200], f.get('followup') or None, now())); d.commit()
-        log('randevu eklendi hasta #%s' % pid); return redirect('/panel/')
+        log('randevu eklendi: %s %s' % (d.execute('SELECT name FROM patients WHERE id=?', (pid,)).fetchone()['name'], f['at'].replace('T', ' '))); return redirect('/panel/')
     ps = d.execute('SELECT id,name,phone FROM patients ORDER BY name').fetchall()
     return page("""<form method=post class=c><input type=hidden name=t value={{csrf()}}>
 <b>Kayıtlı hasta</b><select name=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
@@ -152,8 +158,27 @@ Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200>
 @login_required
 def hastalar():
     q = '%' + request.args.get('q', '') + '%'
-    rows = db().execute("SELECT p.*,(SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id" + vis() + ") n FROM patients p WHERE p.name LIKE ? OR p.phone LIKE ? ORDER BY p.name LIMIT 100", (q, q)).fetchall()
-    return page("""<form class=c><input name=q placeholder=Ara value="{{request.args.q}}"></form><div class=c><table>{% for r in rows %}<tr><td>{{r.name}}</td><td>{{r.phone}}</td><td>{{r.n}} randevu</td></tr>{% endfor %}</table></div>""", rows=rows)
+    rows = db().execute("""SELECT p.*,
+      (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='geldi') g,
+      (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='gelmedi') gm,
+      (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id) n
+      FROM patients p WHERE p.name LIKE ? OR p.phone LIKE ? ORDER BY p.name LIMIT 200""", (q, q)).fetchall()
+    return page("""<form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}"></form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi</tr>
+{% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone}}</td><td>{{r.g}}</td><td>{{r.gm}}</td></tr>{% endfor %}</table></div>""", rows=rows)
+
+@app.route('/panel/hasta/<int:i>')
+@login_required
+def hasta(i):
+    p = db().execute('SELECT * FROM patients WHERE id=?', (i,)).fetchone() or abort(404)
+    rows = db().execute('SELECT * FROM appts WHERE patient_id=? ORDER BY at DESC', (i,)).fetchall()
+    return page("""<div class=c><b>{{p.name}}</b> <small>{{p.phone}}</small><br><small>Hatırlatma onayı: {{'var' if p.consent else 'işaretli değil'}}</small>
+<form method=post action=/panel/onay/{{p.id}} style=margin-top:8px><input type=hidden name=t value={{csrf()}}><button class=x>Onay durumunu değiştir</button></form></div>
+<div class=c><table><tr><th>Tarih<th>Durum<th>Not</tr>{% for a in rows %}<tr><td>{{a.at.replace('T',' ')}}</td><td>{{a.status}}</td><td>{{a.note or ''}}{% if a.followup %} <small>(kontrol: {{a.followup}})</small>{% endif %}</td></tr>{% endfor %}</table></div>""", p=p, rows=rows)
+
+@app.route('/panel/onay/<int:i>', methods=['POST'])
+@login_required
+def onay(i):
+    db().execute('UPDATE patients SET consent=1-consent WHERE id=?', (i,)); db().commit(); log('hatirlatma onayi degisti hasta #%s' % i); return redirect('/panel/hasta/%d' % i)
 
 @app.route('/panel/hatirlat')
 @login_required
@@ -162,15 +187,24 @@ def hatirlat():
     rows = db().execute("SELECT a.*,p.name,p.phone,p.consent FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status='planlandi' AND a.reminded IS NULL AND a.at>? AND a.at<=? "
                         + vis() + " ORDER BY a.at", (dt.datetime.now().strftime('%Y-%m-%dT%H:%M'), lim)).fetchall()
     items = [dict(r, link=wa_link(r['phone'], reminder_text(r['name'], r['at']))) for r in rows]
+    mrows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status='gelmedi' AND a.missed IS NULL ORDER BY a.at DESC LIMIT 30").fetchall()
+    missed = [dict(r, link=wa_link(r['phone'], 'Merhaba %s, %s tarihli randevunuza gelemediniz. Yeni bir randevu planlamak isterseniz bize yazabilirsiniz. %s' % (r['name'], r['at'][:10], CLINIC))) for r in mrows]
     return page("""<div class=c><b>Önümüzdeki 2 gün: hatırlatma gönderilecekler</b><br><small>WhatsApp'a basınca mesaj hazır açılır, siz gönder'e basarsınız. Sonra "Gönderildi" deyin.</small></div>
 {% for a in items %}<div class=c><div class=row><span><b>{{a.at.replace('T',' ')}}</b> {{a.name}}{% if not a.consent %}<br><small style=color:#b3261e>Onay işaretli değil</small>{% endif %}</span>
 <a class="b g" target=_blank rel=noopener href="{{a.link}}">WhatsApp</a>
-<form method=post action=/panel/gonderildi/{{a.id}}><input type=hidden name=t value={{csrf()}}><button>Gönderildi</button></form></div></div>{% else %}<div class=c>Bekleyen hatırlatma yok.</div>{% endfor %}""", items=items)
+<form method=post action=/panel/gonderildi/{{a.id}}><input type=hidden name=t value={{csrf()}}><button>Gönderildi</button></form></div></div>{% else %}<div class=c>Bekleyen hatırlatma yok.</div>{% endfor %}
+<div class=c><b>Gelmeyenlere yeni randevu mesajı</b></div>{% for a in missed %}<div class=c><div class=row><span>{{a.name}} <small>{{a.at.replace('T',' ')}}</small></span>
+<a class="b g" target=_blank rel=noopener href="{{a.link}}">WhatsApp</a>
+<form method=post action=/panel/yazildi/{{a.id}}><input type=hidden name=t value={{csrf()}}><button class=x>Yazıldı</button></form></div></div>{% else %}<div class=c>Yok.</div>{% endfor %}""", items=items, missed=missed)
+@app.route('/panel/yazildi/<int:i>', methods=['POST'])
+@login_required
+def yazildi(i):
+    db().execute('UPDATE appts SET missed=? WHERE id=?', (now(), i)); db().commit(); log('gelmeyene mesaj yazildi', i); return redirect('/panel/hatirlat')
 @app.route('/panel/gonderildi/<int:i>', methods=['POST'])
 @login_required
 def gonderildi(i):
     db().execute('UPDATE appts SET reminded=? WHERE id=?' + own(), (now(), i)); db().commit()
-    log('hatirlatma gonderildi #%s' % i); return redirect('/panel/hatirlat')
+    log('hatirlatma elle gonderildi', i); return redirect('/panel/hatirlat')
 
 @app.route('/panel/ara')
 @login_required
@@ -184,16 +218,48 @@ def ara():
 @login_required
 def arandi(i):
     db().execute('UPDATE appts SET followup=NULL WHERE id=?' + own(), (i,)); db().commit()
-    log('arandi #%s' % i); return redirect('/panel/ara')
+    log('arandi', i); return redirect('/panel/ara')
 
 @app.route('/panel/kayit')
 @login_required
-@admin_only
 def kayit():
     rows = db().execute('SELECT * FROM log ORDER BY id DESC LIMIT 150').fetchall()
-    return page("<div class=c><b>Son işlemler</b><table>{% for r in rows %}<tr><td>{{r.at}}</td><td>{{r.who}}</td><td>{{r.what}}</td></tr>{% endfor %}</table></div>", rows=rows)
+    return page("<div class=c><b>Son işlemler (herkes görür)</b><table>{% for r in rows %}<tr><td>{{r.at}}</td><td>{{r.who}}</td><td>{{r.what}}</td></tr>{% endfor %}</table></div>", rows=rows)
+
+def http_get(url, params):
+    import urllib.request
+    with urllib.request.urlopen(url + '?' + urllib.parse.urlencode(params), timeout=20) as r: return r.read().decode()
+def sms_netgsm(phone, text):
+    u, pw, h = (os.environ.get(k) for k in ('NETGSM_USER', 'NETGSM_PASS', 'NETGSM_HEADER'))
+    if not (u and pw and h): return None
+    d = phone_wa(phone)[2:] if phone_wa(phone).startswith('90') else phone_wa(phone)
+    res = http_get('https://api.netgsm.com.tr/sms/send/get', dict(usercode=u, password=pw, gsmno=d, message=text, msgheader=h, dil='TR'))
+    return res.split()[0] == '00'
+def telegram(text):
+    t, c = os.environ.get('TG_TOKEN'), os.environ.get('TG_CHAT')
+    if t and c:
+        try: http_get('https://api.telegram.org/bot%s/sendMessage' % t, dict(chat_id=c, text=text))
+        except Exception as e: print('telegram hata', e)
+def notify():
+    # Her 30 dk calisir: 26 saat icindeki randevulara onayli hastalara SMS atar; ekibe Telegram ozeti gonderir.
+    with app.app_context():
+        d = db(); n = dt.datetime.now()
+        lo, hi = n.strftime('%Y-%m-%dT%H:%M'), (n + dt.timedelta(hours=26)).strftime('%Y-%m-%dT%H:%M')
+        for a in d.execute("SELECT a.*,p.name,p.phone,p.consent FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status='planlandi' AND a.reminded IS NULL AND a.at>? AND a.at<=?", (lo, hi)).fetchall():
+            if not a['consent']: continue
+            try: ok = sms_netgsm(a['phone'], reminder_text(a['name'], a['at']))
+            except Exception as e: print('sms hata', e); ok = False
+            if ok:
+                d.execute('UPDATE appts SET reminded=? WHERE id=?', (now() + ' (otomatik SMS)', a['id'])); d.commit()
+                d.execute('INSERT INTO log(at,who,what) VALUES(?,?,?)', (now(), 'otomatik', 'SMS hatirlatma: %s (%s)' % (a['name'], a['at'].replace('T', ' ')))); d.commit()
+        # sabah ozeti (08:00-08:29 arasi bir kez)
+        if n.hour == 8 and n.minute < 30:
+            rs = d.execute("SELECT a.at,p.name FROM appts a JOIN patients p ON p.id=a.patient_id WHERE substr(a.at,1,10)=? AND a.status='planlandi' ORDER BY a.at", (n.date().isoformat(),)).fetchall()
+            ar = d.execute("SELECT p.name FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.followup IS NOT NULL AND a.followup<=? AND a.status!='iptal'", (n.date().isoformat(),)).fetchall()
+            telegram('Bugun %d randevu:\n%s\n\nAranacak: %d kisi' % (len(rs), '\n'.join(r['at'][11:] + ' ' + r['name'] for r in rs), len(ar)))
 
 def cli():
+    if len(sys.argv) >= 2 and sys.argv[1] == 'notify': return notify()
     if len(sys.argv) >= 4 and sys.argv[1] == 'adduser':
         if sys.argv[3] not in ('yonetici', 'personel') or not sys.argv[2].isalnum(): sys.exit('rol: yonetici | personel; kullanici adi harf/rakam')
         pw = getpass.getpass('Sifre (en az 10 karakter): ')

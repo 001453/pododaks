@@ -1,0 +1,7 @@
+[Unit]
+Description=Podolog panel hatirlatma (30 dakikada bir)
+[Timer]
+OnCalendar=*:0/30
+Persistent=true
+[Install]
+WantedBy=timers.target

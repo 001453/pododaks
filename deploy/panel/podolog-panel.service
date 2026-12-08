@@ -4,6 +4,7 @@ After=network.target
 [Service]
 User=www-data
 Environment=PANEL_PORT=8791
+EnvironmentFile=-/etc/podolog-panel.env
 ExecStart=/usr/bin/python3 /opt/podolog-panel/panel.py run
 StateDirectory=podolog-panel
 StateDirectoryMode=0700
