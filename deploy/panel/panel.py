@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Podolog randevu ve takip paneli (2 kullanici). Veri: SQLite, sadece ad/telefon/randevu/kisa not.
-Kullanim:  python3 panel.py adduser <kullanici> <yonetici|asistan>   (sifreyi siz yazarsiniz)
+Kullanim:  python3 panel.py adduser <kullanici> <yonetici|personel>   (sifreyi siz yazarsiniz)
            python3 panel.py run
 """
 import os, sys, sqlite3, secrets, getpass, urllib.parse, datetime as dt
@@ -34,6 +34,8 @@ def db():
     if 'db' not in g:
         os.makedirs(os.path.dirname(DB), exist_ok=True)
         g.db = sqlite3.connect(DB); g.db.row_factory = sqlite3.Row; g.db.executescript(SCHEMA)
+        if 'viewers' not in [r[1] for r in g.db.execute('PRAGMA table_info(appts)')]:
+            g.db.execute("ALTER TABLE appts ADD COLUMN viewers TEXT DEFAULT ''"); g.db.execute("UPDATE appts SET viewers=''"); g.db.commit()
     return g.db
 @app.teardown_appcontext
 def _close(e):
@@ -62,8 +64,11 @@ def chk():
     if request.method == 'POST' and request.endpoint != 'login' and (not session.get('t') or request.form.get('t') != session.get('t')): abort(400)
 app.jinja_env.globals['csrf'] = csrf
 
-def vis():  # asistan sadece paylasilan randevulari gorur
-    return '' if session.get('role') == 'yonetici' else ' AND a.shared=1'
+def vis():  # yonetici hepsini gorur; digerleri sadece kendilerine acilan randevulari
+    if session.get('role') == 'yonetici': return ''
+    n = ''.join(c for c in session.get('u', '') if c.isalnum())
+    return " AND (',' || a.viewers || ',') LIKE '%%,%s,%%'" % n
+def own(): return '' if session.get('role') == 'yonetici' else vis().replace('a.viewers', 'viewers')
 def phone_wa(p):
     d = ''.join(c for c in p if c.isdigit())
     if d.startswith('00'): d = d[2:]
@@ -119,7 +124,7 @@ def home():
 def durum(i):
     s = request.form.get('s')
     if s not in ('geldi', 'gelmedi', 'iptal', 'planlandi'): abort(400)
-    db().execute('UPDATE appts SET status=? WHERE id=?' + (' AND shared=1' if session['role'] != 'yonetici' else ''), (s, i)); db().commit()
+    db().execute('UPDATE appts SET status=? WHERE id=?' + own(), (s, i)); db().commit()
     log('durum %s #%s' % (s, i)); return redirect('/panel/')
 
 @app.route('/panel/yeni', methods=['GET', 'POST'])
@@ -132,19 +137,22 @@ def yeni():
             if not f.get('name') or not f.get('phone'): abort(400)
             pid = d.execute('INSERT INTO patients(name,phone,consent,created) VALUES(?,?,?,?)',
                             (f['name'].strip(), f['phone'].strip(), 1 if f.get('consent') else 0, now())).lastrowid
-        shared = 1 if (session['role'] != 'yonetici' or f.get('shared')) else 0
-        d.execute('INSERT INTO appts(patient_id,at,shared,note,followup,created) VALUES(?,?,?,?,?,?)',
-                  (pid, f['at'], shared, f.get('note', '')[:200], f.get('followup') or None, now())); d.commit()
+        names = [r['name'] for r in d.execute("SELECT name FROM users WHERE role!='yonetici'")]
+        v = [n for n in names if f.get('v_' + n)]
+        if session['role'] != 'yonetici' and session['u'] not in v: v.append(session['u'])
+        d.execute('INSERT INTO appts(patient_id,at,viewers,note,followup,created) VALUES(?,?,?,?,?,?)',
+                  (pid, f['at'], ','.join(v), f.get('note', '')[:200], f.get('followup') or None, now())); d.commit()
         log('randevu eklendi hasta #%s' % pid); return redirect('/panel/')
     ps = d.execute('SELECT id,name,phone FROM patients ORDER BY name').fetchall()
+    staff = [r['name'] for r in d.execute("SELECT name FROM users WHERE role!='yonetici' ORDER BY name")]
     return page("""<form method=post class=c><input type=hidden name=t value={{csrf()}}>
 <b>Kayıtlı hasta</b><select name=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
 <div class=row><span>Yeni hasta adı<input name=name></span><span>Telefon<input name=phone placeholder="05xx xxx xx xx"></span></div>
 <label><input type=checkbox name=consent style=width:auto> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label>
 <div class=row><span>Tarih ve saat<input type=datetime-local name=at required></span><span>Kontrol / arama tarihi (isteğe bağlı)<input type=date name=followup></span></div>
 Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200>
-{% if session.role=='yonetici' %}<label><input type=checkbox name=shared checked style=width:auto> Asistan bu randevuyu görsün</label><br>{% endif %}
-<button>Kaydet</button></form>""", ps=ps)
+{% if session.role=='yonetici' %}<b>Kimler görsün?</b> <small>(sen her zaman görürsün)</small><br>{% for n in staff %}<label><input type=checkbox name="v_{{n}}" checked style=width:auto> {{n|capitalize}}</label> &nbsp; {% endfor %}<br><br>{% endif %}
+<button>Kaydet</button></form>""", ps=ps, staff=staff)
 
 @app.route('/panel/hastalar')
 @login_required
@@ -168,7 +176,7 @@ def hatirlat():
 @app.route('/panel/gonderildi/<int:i>', methods=['POST'])
 @login_required
 def gonderildi(i):
-    db().execute('UPDATE appts SET reminded=? WHERE id=?' + (' AND shared=1' if session['role'] != 'yonetici' else ''), (now(), i)); db().commit()
+    db().execute('UPDATE appts SET reminded=? WHERE id=?' + own(), (now(), i)); db().commit()
     log('hatirlatma gonderildi #%s' % i); return redirect('/panel/hatirlat')
 
 @app.route('/panel/ara')
@@ -182,7 +190,7 @@ def ara():
 @app.route('/panel/arandi/<int:i>', methods=['POST'])
 @login_required
 def arandi(i):
-    db().execute('UPDATE appts SET followup=NULL WHERE id=?' + (' AND shared=1' if session['role'] != 'yonetici' else ''), (i,)); db().commit()
+    db().execute('UPDATE appts SET followup=NULL WHERE id=?' + own(), (i,)); db().commit()
     log('arandi #%s' % i); return redirect('/panel/ara')
 
 @app.route('/panel/kayit')
@@ -194,7 +202,7 @@ def kayit():
 
 def cli():
     if len(sys.argv) >= 4 and sys.argv[1] == 'adduser':
-        if sys.argv[3] not in ('yonetici', 'asistan'): sys.exit('rol: yonetici | asistan')
+        if sys.argv[3] not in ('yonetici', 'personel') or not sys.argv[2].isalnum(): sys.exit('rol: yonetici | personel; kullanici adi harf/rakam')
         pw = getpass.getpass('Sifre (en az 10 karakter): ')
         if len(pw) < 10 or pw != getpass.getpass('Tekrar: '): sys.exit('Sifre kisa veya eslesmiyor')
         with app.app_context():
