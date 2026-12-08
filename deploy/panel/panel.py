@@ -221,7 +221,7 @@ def hastalar():
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='gelmedi') gm,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id) n
       FROM patients p WHERE p.name LIKE ? OR p.phone LIKE ? ORDER BY p.name LIMIT 200""", (q, q)).fetchall()
-    return page("""<form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' or session.u=='didem' %}<a class="b x" href=/panel/indir>Excel (CSV) indir</a>{% endif %}</form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi</tr>
+    return page("""<form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' or session.u=='didem' %}<a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar</a><a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a>{% endif %}</form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi</tr>
 {% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone}}</td><td>{{r.g}}</td><td>{{r.gm}}</td></tr>{% endfor %}</table></div>""", rows=rows)
 
 @app.route('/panel/hasta/<int:i>')
@@ -289,14 +289,21 @@ def _csv_cell(v):
 def indir():
     if session.get('role') != 'yonetici' and session.get('u') != 'didem': abort(403)
     import io, csv
-    rows = db().execute("""SELECT a.id, p.name, p.phone, a.at, a.status, a.followup, a.note, p.consent, a.created
-      FROM appts a JOIN patients p ON p.id=a.patient_id ORDER BY a.at DESC""").fetchall()
+    tur = request.args.get('tur', 'randevu')
     o = io.StringIO(); w = csv.writer(o, delimiter=';')
-    w.writerow(['No', 'Hasta', 'Telefon', 'Randevu', 'Durum', 'Takip tarihi', 'Not', 'Hatirlatma onayi', 'Eklendi'])
-    for r in rows: w.writerow([_csv_cell(r[k]) for k in r.keys()])
-    log('csv indirdi')
+    if tur == 'kayit':
+        w.writerow(['Zaman', 'Kim', 'Ne yapti'])
+        for r in db().execute('SELECT at,who,what FROM log ORDER BY id DESC').fetchall(): w.writerow([_csv_cell(x) for x in r])
+        ad = 'kayit'
+    else:
+        rows = db().execute("""SELECT p.id, p.name, p.phone, p.consent, p.created, a.at, a.status, a.followup, a.note, a.viewers, a.reminded, a.missed
+          FROM patients p LEFT JOIN appts a ON a.patient_id=p.id ORDER BY p.name, a.at DESC""").fetchall()
+        w.writerow(['Hasta no', 'Hasta', 'Telefon', 'Hatirlatma onayi', 'Hasta eklendi', 'Randevu', 'Durum', 'Takip tarihi', 'Not', 'Randevuyu ekleyen', 'Hatirlatma yapildi', 'Gelmeyene yazildi'])
+        for r in rows: w.writerow([_csv_cell('evet' if r[k] else 'hayir') if k == 'consent' else _csv_cell(r[k]) for k in r.keys()])
+        ad = 'randevular'
+    log('csv indirdi: ' + tur)
     return Response('\ufeff' + o.getvalue(), mimetype='text/csv; charset=utf-8',
-        headers={'Content-Disposition': 'attachment; filename=randevular-%s.csv' % dt.date.today().isoformat()})
+        headers={'Content-Disposition': 'attachment; filename=%s-%s.csv' % (ad, dt.date.today().isoformat())})
 
 @app.route('/panel/kayit')
 @login_required
