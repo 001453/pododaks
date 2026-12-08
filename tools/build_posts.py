@@ -14,7 +14,7 @@ ALT = {'podolog':'Podolog E. Didem Aksoy muayenehanesinde ayak bakımı','batma'
        'mantar':'Tırnak mantarında freze tekniğiyle podolojik bakım','topuk':'Topuk çatlağı için podolojik bakım','nasir':'Ayakta nasır bakımı',
        'diyabetik':'Diyabetik ayak bakımı ve kontrolü','ayakkabi':'Ayak sağlığına uygun ayakkabı seçimi',
        'sporcu':'Sporcu ayak bakımı','deforme':'Kalınlaşmış ve deforme tırnak bakımı',
-       'koruyucu':'Podolog tarafından steril aletlerle koruyucu ayak bakımı','tel-uygulamasi':'Tırnak batmasında tel uygulaması'}
+       'koruyucu':'Podolog tarafından steril aletlerle koruyucu ayak bakımı','tel-uygulamasi':'Tırnak batmasında tel uygulaması','gebe':'Gebelikte ayak bakımı'}
 TPL = open(os.path.join(ROOT, 'yazilar/nasir-olusumunu-azaltma/index.html'), encoding='utf-8').read()
 
 def esc(s): return html.escape(s, quote=True)
@@ -59,11 +59,11 @@ def card(p):
     return (f'  <a class="svc svc-art" href="/yazilar/{p["slug"]}/"><span class="svc-img"><img decoding="async" class="ph " src="/images/{p["img"]}.jpg" alt="{ALT[p["img"]]}" width="1200" height="800" loading="lazy"><span class="svc-tag">Ayak sağlığı</span></span>\n'
             f'    <span class="svc-body"><h3>{esc(p["short"])}</h3><p>{esc(p["lead"])}</p><span class="more">Devamını oku {ARROW}</span></span></a>\n')
 
-RELATED = {'tirnak-batmasi':['tirnak-batmasi-neden-olur','vho-tel-uygulamasi-nedir','tirnak-teli-mi-tirnak-cekme-mi','ayak-tirnagi-nasil-kesilir'],'tirnak-mantari':['tirnak-mantari-belirtileri'],
+RELATED = {'tirnak-batmasi':['tirnak-batmasi-neden-olur','cocuklarda-tirnak-batmasi','vho-tel-uygulamasi-nedir','tirnak-teli-mi-tirnak-cekme-mi','ayak-tirnagi-nasil-kesilir'],'tirnak-mantari':['tirnak-mantari-belirtileri'],
  'topuk-catlagi':['topuk-catlagi-neden-olur'],'nasir-bakimi':['nasir-ve-sigil-farki','nasir-olusumunu-azaltma'],
  'diyabetik-ayak-bakimi':['diyabetik-ayakta-gunluk-bakim'],'koruyucu-ayak-bakimi':['medikal-ayak-bakimi-nedir','podolog-nedir','ayak-terlemesi-ve-koku','dogru-ayakkabi-secimi'],
  'sporcu-ayak-bakimi':['ayak-terlemesi-ve-koku','dogru-ayakkabi-secimi','tirnak-batmasi-neden-olur'],'deforme-tirnak':['yasla-kalinlasan-tirnaklar','ayak-tirnagi-nasil-kesilir','tirnak-mantari-belirtileri'],
- 'gebe-ayak-bakimi':['topuk-catlagi-neden-olur']}
+ 'gebe-ayak-bakimi':['hamilelikte-ayak-bakimi','topuk-catlagi-neden-olur']}
 def related():
     by = {p['slug']: p for p in POSTS}
     for svc, slugs in RELATED.items():

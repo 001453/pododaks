@@ -1,6 +1,48 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='hamilelikte-ayak-bakimi', img='gebe', date='2026-12-08',
+  title='Hamilelikte Ayak Bakımı: Şişlik, Tırnak ve Nasırda Dikkat Edilecekler',
+  short='Hamilelikte Ayak Bakımı',
+  desc='Hamilelikte ayaklarda neler değişir, şişlik, tırnak batması, nasır ve topuk çatlağında evde nelere dikkat edilmeli, podolojik bakım ne zaman düşünülebilir?',
+  lead='Gebelikte ayaklarda görülen değişiklikler, evde bakım önerileri ve hangi durumlarda hekime başvurmak gerektiği.',
+  body='''<p>Gebelikte artan kilo, değişen duruş ve vücutta tutulan sıvı en çok ayakları etkiler. Pek çok anne adayı ayakkabılarının daraldığını, akşamları ayaklarının şiştiğini ya da büyüyen karın nedeniyle tırnaklarını kesmekte zorlandığını fark eder. Bu dönemde düzenli ve nazik bir ayak bakımı günlük konforu artırabilir.</p>
+<h2>Gebelikte ayaklarda neler değişir?</h2>
+<ul><li><strong>Şişlik (ödem):</strong> Özellikle gün sonunda ve sıcak havalarda ayak bileği ve ayak sırtında belirginleşebilir.</li>
+<li><strong>Ayak boyutunda değişim:</strong> Bağ dokularının gevşemesiyle ayak kemeri basıklaşabilir, ayakkabı numarası büyüyebilir.</li>
+<li><strong>Nasır ve kalınlaşmış deri:</strong> Artan yük ve dar gelen ayakkabılar baskı noktalarında deri kalınlaşmasına yol açabilir.</li>
+<li><strong>Tırnak batması:</strong> Şişen parmaklar ve sıkan ayakkabılar tırnak kenarının deriye batmasını kolaylaştırabilir.</li>
+<li><strong>Topuk çatlağı:</strong> Ağırlığın topuğa binmesi ve kuruluk çatlakları belirginleştirebilir.</li></ul>
+<h2>Evde nelere dikkat edilmeli?</h2>
+<ul><li>Gün içinde fırsat buldukça ayaklarınızı kalp seviyesine yakın yükseltin; uzun süre aynı pozisyonda kalmayın.</li>
+<li>Burnu geniş, yumuşak, alçak ve ayağı saran ayakkabılar seçin; gerekirse yarım numara büyük alın.</li>
+<li>Pamuklu, lastiği sıkmayan çoraplar kullanın.</li>
+<li>Ayaklarınızı her gün yıkayıp parmak aralarını iyice kurulayın, topuklara nemlendirici sürün (parmak aralarına sürmeyin).</li>
+<li>Tırnakları düz kesin, köşeleri derin oymayın. Eğilmekte zorlanıyorsanız bir yakınınızdan yardım isteyin.</li>
+<li>Nasır ve sert deriyi jilet, bıçak veya nasır ilacıyla kendiniz kesmeye çalışmayın.</li></ul>
+<h2>Podolojik bakım ne zaman düşünülebilir?</h2>
+<p>Tırnak kesmek zorlaştığında, tırnak batması başladığında ya da nasır ve topuk çatlakları rahatsızlık verdiğinde podolojik bakım düşünülebilir. Bakım sırasında rahat bir pozisyonda, yarı oturur şekilde çalışılır; ayak suya bekletilmez ve steril aletler kullanılır. Randevu alırken gebelik haftanızı ve doktorunuzun özel bir önerisi olup olmadığını belirtmeniz yeterlidir.</p>
+<h2>Ne zaman hekime başvurmalısınız?</h2>
+<p>Ani başlayan ya da tek bacakta belirgin şişlik, baldırda ağrı, kızarıklık veya ısı artışı, yüz ve ellerde de şişlik, baş ağrısı ve görme bozukluğu gibi durumlar ayak bakımının konusu değildir; vakit kaybetmeden doktorunuza başvurun. Podolojik bakım, gebelik takibinin yerine geçmez.</p>'''),
+ dict(slug='cocuklarda-tirnak-batmasi', img='batma', date='2026-12-08',
+  title='Çocuklarda Tırnak Batması: Nedenleri ve Evde Dikkat Edilecekler',
+  short='Çocuklarda Tırnak Batması',
+  desc='Çocuklarda ve gençlerde tırnak batması neden olur, evde nelere dikkat edilmeli, tırnak nasıl kesilmeli ve hangi durumda hekime ya da podoloğa başvurulmalı?',
+  lead='Çocuklarda ve gençlerde tırnak batmasının sık nedenleri, doğru tırnak kesimi, ayakkabı seçimi ve başvuru zamanı.',
+  body='''<p>Tırnak batması yalnızca yetişkinlerde görülmez; çocuklarda ve özellikle hızlı büyüme dönemindeki gençlerde de sık karşılaşılan bir sorundur. Genellikle ayak başparmağında, tırnağın kenarının çevredeki deriye baskı yapması ve batmasıyla ortaya çıkar. Erken fark edildiğinde basit önlemlerle rahatlama sağlanabilir.</p>
+<h2>Çocuklarda neden olur?</h2>
+<ul><li><strong>Yanlış tırnak kesimi:</strong> Tırnağın köşelerinin yuvarlak ya da çok kısa kesilmesi en sık nedendir.</li>
+<li><strong>Küçük gelen ayakkabı:</strong> Çocuğun ayağı hızla büyür; birkaç ay önce alınan ayakkabı parmakları sıkıştırabilir.</li>
+<li><strong>Spor ve darbe:</strong> Futbol, basketbol, bale gibi parmaklara yük bindiren sporlar ve tırnağa gelen darbeler.</li>
+<li><strong>Terleme:</strong> Gün boyu kapalı ayakkabı ve sentetik çorap, tırnak çevresindeki derinin yumuşamasına yol açar.</li>
+<li><strong>Tırnak yapısı:</strong> Bazı çocuklarda tırnak doğuştan daha bombeli (kıvrık) olabilir.</li></ul>
+<h2>Evde nelere dikkat edilmeli?</h2>
+<ul><li>Ayak tırnaklarını düz kesin; köşeleri yuvarlamayın ve çok kısa kesmeyin.</li>
+<li>Ayakkabı numarasını birkaç ayda bir kontrol edin; en uzun parmağın önünde yaklaşık bir parmak boşluk kalmalı.</li>
+<li>Pamuklu çorap tercih edin, ayakları her gün yıkayıp iyice kurulayın.</li>
+<li>Batan köşeyi kesip çıkarmaya, tırnağın altını oymaya çalışmayın; bu, sorunun tekrarlamasına ve enfeksiyona zemin hazırlayabilir.</li></ul>
+<h2>Ne zaman başvurmalısınız?</h2>
+<p>Kızarıklık, şişlik, akıntı, ağrının artması, tırnak kenarında fazla doku (et) oluşması veya ateş varsa önce çocuk doktorunuza ya da ilgili hekime başvurun. Enfeksiyon belirtisi olmayan, tekrarlayan tırnak batmalarında ise podolog tırnağı değerlendirip tırnak kenarını rahatlatabilir; uygun görülen durumlarda tırnak teli gibi uygulamalar konuşulabilir. Çocuklarda her uygulama öncesinde ebeveyn bilgilendirilir ve onayı alınır.</p>'''),
  dict(slug='medikal-ayak-bakimi-nedir', img='koruyucu', date='2026-12-07',
   title='Medikal Ayak Bakımı Nedir? Pedikürden Farkı Ne?',
   short='Medikal Ayak Bakımı Nedir?',

@@ -40,6 +40,8 @@ PATHS = {
  '/yazilar/vho-tel-uygulamasi-nedir/': '/articles/vho-nail-brace/',
  '/yazilar/ayak-tirnagi-nasil-kesilir/': '/articles/how-to-cut-toenails/',
  '/yazilar/tirnak-teli-mi-tirnak-cekme-mi/': '/articles/nail-brace-or-nail-removal/',
+ '/yazilar/hamilelikte-ayak-bakimi/': '/articles/foot-care-in-pregnancy/',
+ '/yazilar/cocuklarda-tirnak-batmasi/': '/articles/ingrown-toenails-in-children/',
 }
 INLINE = {'strong', 'em', 'b', 'i', 'br', 'small'}
 ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'label')
