@@ -5,6 +5,8 @@ D=/var/www/pododaks/deploy/panel
 python3 -c "import flask" 2>/dev/null || apt-get install -y python3-flask
 install -d -m 755 /opt/podolog-panel
 install -m 644 $D/panel.py /opt/podolog-panel/
+install -d -m 755 /opt/podolog-panel/static
+install -m 644 $D/static/*.png /opt/podolog-panel/static/
 install -m 644 $D/podolog-panel.service /etc/systemd/system/
 install -m 644 $D/podolog-panel-notify.service $D/podolog-panel-notify.timer /etc/systemd/system/
 [ -f /etc/podolog-panel.env ] || install -m 600 -o root -g www-data $D/podolog-panel.env.example /etc/podolog-panel.env

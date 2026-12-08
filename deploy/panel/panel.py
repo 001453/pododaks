@@ -86,6 +86,8 @@ def reminder_text(name, at):
 
 BASE = """<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <meta name=robots content="noindex,nofollow"><title>Randevu Paneli</title>
+<link rel=manifest href=/panel/manifest.json><meta name=theme-color content="#2b4a3f"><link rel=apple-touch-icon href=/panel/ikon/180.png>
+<meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content=Randevu>
 <style>body{font:16px system-ui;margin:0;background:#f5f6f4;color:#222}header{background:#2b4a3f;color:#fff;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 header a{color:#fff;text-decoration:none}header .r{margin-left:auto}main{max-width:900px;margin:auto;padding:14px}
 .c{background:#fff;border-radius:10px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px #0002}
@@ -98,6 +100,17 @@ button,.b{font:inherit;background:#2b4a3f;color:#fff;border:0;border-radius:6px;
 def page(tpl, **k):
     from flask import render_template_string as r
     return r(BASE, body=r(tpl, **k))
+
+@app.route('/panel/manifest.json')
+def manifest():
+    import json
+    return Response(json.dumps({'name': 'Randevu Paneli', 'short_name': 'Randevu', 'start_url': '/panel/', 'scope': '/panel/', 'display': 'standalone',
+        'background_color': '#f5f6f4', 'theme_color': '#2b4a3f',
+        'icons': [{'src': '/panel/ikon/%d.png' % n, 'sizes': '%dx%d' % (n, n), 'type': 'image/png', 'purpose': 'any'} for n in (192, 512)]}), mimetype='application/manifest+json')
+@app.route('/panel/ikon/<int:n>.png')
+def ikon(n):
+    if n not in (180, 192, 512): abort(404)
+    return Response(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'ikon-%d.png' % n), 'rb').read(), mimetype='image/png')
 
 @app.route('/panel/giris', methods=['GET', 'POST'])
 def login():
