@@ -1,6 +1,27 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='esenyurt-avcilar-buyukcekmece-podolog', img='podolog', date='2026-12-09',
+  title='Esenyurt, Avcılar ve Büyükçekmece’den Beylikdüzü’nde Podolog Randevusu',
+  short='Çevre İlçelerden Podolog Randevusu',
+  desc='Esenyurt, Avcılar, Büyükçekmece ve çevre ilçelerden Beylikdüzü’ndeki podolog muayenehanesine nasıl ulaşılır, randevu nasıl alınır, ilk görüşmede neler konuşulur?',
+  lead='Beylikdüzü ve çevre ilçelerden gelenler için adres, ulaşım, randevu ve ilk görüşme hakkında kısa bilgiler.',
+  body='''<p>Muayenehanemiz Beylikdüzü’nde, Büyükşehir Mahallesi’ndeki Ekinoks Rezidans E1 Blok’ta bulunuyor. Esenyurt, Avcılar, Büyükçekmece ve çevre ilçelerde yaşayan pek çok kişi ayak ve tırnak sorunları için buraya geliyor. Bu yazıda ziyaret öncesinde bilmeniz gerekenleri topladık.</p>
+<h2>Adres ve çalışma saatleri</h2>
+<ul><li><strong>Adres:</strong> Büyükşehir Mah., Cumhuriyet Cad. No:1, Ekinoks Rezidans E1 Blok, Kat 3, Daire 107, Beylikdüzü / İstanbul</li>
+<li><strong>Saatler:</strong> Pazartesi–Cumartesi 10:00–18:00, Pazar kapalı</li>
+<li><strong>Telefon ve WhatsApp:</strong> 0538 742 85 95 (WhatsApp), 0212 871 52 62</li></ul>
+<h2>Nasıl ulaşılır?</h2>
+<p>İletişim sayfamızdaki harita ve yol tarifi bağlantısından bulunduğunuz yerden güncel yol tarifi alabilirsiniz. Araçla gelecekseniz randevu sırasında park konusunda bilgi isteyin. Toplu taşıma ile geliyorsanız seyahat süresini gün ve saate göre kontrol etmenizi öneririz; bina Beylikdüzü’nün merkezi bir bölgesinde yer alıyor.</p>
+<h2>Randevu nasıl alınır?</h2>
+<p>Sitedeki randevu formunu doldurabilir, WhatsApp’tan yazabilir veya telefonla arayabilirsiniz. Randevu sırasında şikâyetinizi kısaca belirtmeniz (örneğin tırnak batması, nasır, kalın tırnak) ve varsa diyabet gibi kronik bir hastalığınızı söylemeniz bakımın planlanmasına yardımcı olur.</p>
+<h2>İlk görüşmede neler olur?</h2>
+<ul><li>Ayaklarınız ve tırnaklarınız gözden geçirilir; şikâyetiniz ve sağlık öykünüz sorulur.</li>
+<li>Yapılabilecek podolojik bakım ve gerekiyorsa kontrol sıklığı anlatılır.</li>
+<li>Bakım steril aletlerle yapılır; bakım sonrası evde dikkat edilecekler paylaşılır.</li>
+<li>Hekim değerlendirmesi gerektiren bir durum varsa sizi ilgili hekime yönlendiririz.</li></ul>
+<h2>Hangi sorunlar için başvurulur?</h2>
+<p>Tırnak batması, tırnak mantarı belirtileri, nasır ve kalınlaşmış deri, topuk çatlağı, kalın ya da şekli bozulmuş tırnaklar ve diyabetli kişilerde düzenli ayak bakımı için başvurabilirsiniz. Hizmetlerimizin ayrıntıları için hizmetler sayfasına göz atabilirsiniz.</p>'''),
  dict(slug='hamilelikte-ayak-bakimi', img='gebe', date='2026-12-08',
   title='Hamilelikte Ayak Bakımı: Şişlik, Tırnak ve Nasırda Dikkat Edilecekler',
   short='Hamilelikte Ayak Bakımı',
