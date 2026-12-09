@@ -161,7 +161,7 @@ nav.tab .menu{display:none;position:absolute;right:0;bottom:100%;background:#fff
 nav.tab .menu a{display:block;padding:13px 18px;color:#222;text-decoration:none;font-size:16px}
 @media(max-width:600px){.row .b,.row button{flex:1 1 auto}main{padding-left:8px;padding-right:8px}.c{padding:12px}}
 @media(min-width:700px){nav.tab{max-width:520px;left:50%;right:auto;transform:translateX(-50%);border-radius:14px 14px 0 0;width:100%}}</style>
-<header><b>Randevu Paneli</b>{% if session.u %}<span class=r>{{session.u}}</span>{% endif %}</header><main>{{body|safe}}</main><script src=/panel/app.js defer></script>
+<header><b>Randevu Paneli</b>{% if session.u %}<span class=r>{{session.u}}</span>{% endif %}</header><main>{{body|safe}}</main><script src=/panel/betik defer></script>
 {% if session.u %}<nav class=tab><a href=/panel/><b>&#9776;</b>Bugün</a><a href=/panel/takvim><b>&#128197;</b>Takvim</a><a href=/panel/yeni><b>&#10133;</b>Yeni</a><a href=/panel/hastalar><b>&#128100;</b>Hastalar</a>
 <details><summary><b>&#8943;</b>Daha fazla</summary><div class=menu><a href=/panel/sirayla>Hatırlatmalar (sırayla)</a><a href=/panel/gelmeyenler>Gelmeyenler</a><a href=/panel/ara>Aranacaklar</a><a href=/panel/kayit>Kim ne yaptı</a><a href=/panel/sifre>Şifre değiştir</a><a href=/panel/cikis>Çıkış</a></div></details></nav>{% endif %}</html>"""
 def page(tpl, **k):
@@ -199,8 +199,10 @@ for(var d=1;d<=days;d++){var k=mY+'-'+pad(mM+1)+'-'+pad(d),on=(k==cs);
 h+='<td style="padding:2px"><button type=button data-date="'+k+'" style="width:100%;min-height:46px;padding:2px;background:'+(on?'#25a244':(k==ds()?'#e8f3ed':'#fff'))+';color:'+(on?'#fff':'#222')+';border:1px solid #ddd;line-height:1.1;display:block">'+d+'<br><small style="color:'+(on?'#fff':'#25a244')+'">'+(cnt[k]?cnt[k]:'&nbsp;')+'</small></button></td>';
 if((start+d)%7==0&&d<days)h+='</tr><tr>'}
 mini.innerHTML=h+'</tr></table><small>Gün altındaki sayı = o günkü randevu sayısı.</small>'}
-document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-date],[data-t],[data-mv]'):null;if(!b)return;
-if(b.hasAttribute('data-date'))setDate(b.getAttribute('data-date'));
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-date],[data-t],[data-mv],[data-hasta],[data-degistir]'):null;if(!b)return;
+if(b.hasAttribute('data-hasta'))secHasta(b.getAttribute('data-hasta'));
+else if(b.hasAttribute('data-degistir'))secHasta('');
+else if(b.hasAttribute('data-date'))setDate(b.getAttribute('data-date'));
 else if(b.hasAttribute('data-t'))setTime(b.getAttribute('data-t'));
 else{mM+= +b.getAttribute('data-mv');if(mM<0){mM=11;mY--}if(mM>11){mM=0;mY++}drawMini()}});
 at.addEventListener('input',function(){mY=undefined;paint()});
@@ -210,13 +212,19 @@ var gap=+tk.value,n=+ad.value,p=v.slice(0,10).split('-'),out=[];for(var k=0;k<n;
 o.innerHTML='<small>Saat '+v.slice(11,16)+' için şu günlere randevu oluşturulur:</small><br>'+out.join(', ')}
 if(tk){tk.addEventListener('change',function(){document.getElementById('adetbox').style.display=tk.value=='0'?'none':'';ozet()});ad.addEventListener('change',ozet);at.addEventListener('input',ozet);at.addEventListener('change',ozet)}
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-date],[data-t]'))setTimeout(ozet,0)});ozet();
-hq.addEventListener('input',function(){var q=hq.value.toLowerCase(),keep=sel.value,h='<option value="">— yeni hasta —</option>',n=0,last='';
-ALL.forEach(function(p){if(!q||p[1].toLowerCase().indexOf(q)>-1){h+='<option value="'+p[0]+'">'+esc(p[1])+'</option>';n++;last=p[0]}});
-sel.innerHTML=h;if(q&&n==1)sel.value=last;else if(keep)sel.value=keep});
+function hastaBul(id){return ALL.filter(function(p){return p[0]==id})[0]}
+function secHasta(id){sel.value=id||'';var p=id?hastaBul(id):null,sc=document.getElementById('secili'),yb=document.getElementById('yenibox');
+if(p){sc.innerHTML='<div class=c style="background:#e8f3ed;box-shadow:none"><b>Seçilen:</b> '+esc(p[1])+' <button type=button class=x data-degistir="1" style="margin-left:8px">Değiştir</button></div>';yb.style.display='none';document.getElementById('sonuc').innerHTML='';hq.value='';hq.style.display='none'}
+else{sc.innerHTML='';yb.style.display='';hq.style.display=''}}
+function say(t){return t.replace(/\D/g,'')}
+hq.addEventListener('input',function(){var q=hq.value.toLowerCase().trim(),r=document.getElementById('sonuc');if(!q){r.innerHTML='';return}
+var qd=say(q),m=ALL.filter(function(p){return p[1].toLowerCase().indexOf(q)>-1||(qd.length>=3&&say(p[1]).indexOf(qd)>-1)}).slice(0,8);
+r.innerHTML=m.length?m.map(function(p){return '<button type=button class=x data-hasta="'+p[0]+'" style="display:flex;width:100%;justify-content:flex-start;margin:4px 0;padding:12px;background:#2b4a3f">'+esc(p[1])+'</button>'}).join(''):'<small>Kayıtlı hasta bulunamadı. Aşağıya yeni hasta adı ve telefonu yazın.</small>'});
+sel.style.display='none';if(sel.value)secHasta(sel.value);
 paint();
 })();"""
 
-@app.route('/panel/app.js')
+@app.route('/panel/betik')
 def appjs():
     return Response(APPJS, content_type='application/javascript; charset=utf-8', headers={'Cache-Control': 'no-cache'})
 
@@ -422,9 +430,9 @@ def yeni_form(v=None, err=''):
     sec = str(v.get('pid') or request.args.get('pid') or '')
     return page("""{% if err %}<div class=c style="background:#fdecea;color:#b3261e"><b>{{err}}</b><br><small>Girdiğiniz bilgiler aşağıda duruyor, düzeltip tekrar kaydedin.</small></div>{% endif %}
 <form method=post action=/panel/yeni class=c><input type=hidden name=t value={{csrf()}}>
-<b>Kayıtlı hasta</b><input id=hq placeholder="Ada veya telefona göre ara" autocomplete=off><select name=pid id=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}{% if sec==p.id|string %} selected{% endif %}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
-<div class=row><span>Yeni hasta adı<input name=name value="{{v.get('name','')}}"></span><span>Telefon<input name=phone placeholder="05xx xxx xx xx" inputmode=tel value="{{v.get('phone','')}}"></span></div>
-<label><input type=checkbox name=consent{% if v.get('consent') %} checked{% endif %}> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label>
+<b>Hasta</b> <small>(kayıtlıysa adını veya telefonunu yazın, çıkan listeden dokunun)</small><input id=hq placeholder="Ada veya telefona göre ara" autocomplete=off><div id=sonuc></div><div id=secili></div><select name=pid id=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}{% if sec==p.id|string %} selected{% endif %}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
+<div id=yenibox><small>Kayıtlı değilse yeni hasta bilgisini yazın:</small><div class=row><span>Yeni hasta adı<input name=name value="{{v.get('name','')}}"></span><span>Telefon<input name=phone placeholder="05xx xxx xx xx" inputmode=tel value="{{v.get('phone','')}}"></span></div>
+<label><input type=checkbox name=consent{% if v.get('consent') %} checked{% endif %}> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label></div>
 <p><b>1) Takvimden günü seçin</b><div class=row style=gap:6px><button type=button class=x data-date="{{gunler[0][0]}}" style="flex:0 0 auto">Bugün</button><button type=button class=x data-date="{{gunler[1][0]}}" style="flex:0 0 auto">Yarın</button></div><div id=mini><small>Takvim yükleniyor... Görünmezse sayfayı yenileyin (bilgisayarda Ctrl+F5). Yine görünmezse panelin son sürümü sunucuya yüklenmemiş olabilir.</small></div>
 <div id=gun class=c style="background:#f5f6f4;box-shadow:none;display:none"></div>
 <p><b>2) Saati seçin</b> <small>(kırmızı = o saate yakın başka randevu var)</small><div class=row style=gap:6px>{% for t in saatler %}<button type=button data-t={{t}} class=x style="flex:0 0 auto;padding:8px 10px">{{t}}</button>{% endfor %}</div>
