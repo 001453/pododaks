@@ -163,6 +163,10 @@ STEP_HTML = """{% macro adim(a) %}{% set st = a.step %}{% if st %}{% if st[0]=='
 {% elif st[0]=='kontrol' %}<a class="b g" href=/panel/sonraki/{{a.id}} style="display:block;text-align:center;padding:14px;font-size:18px;margin:8px 0 4px">Kontrol / takip planla</a>
 {% elif st[0]=='durum' %}<form method=post action=/panel/durum/{{a.id}} class=row style="margin:8px 0 4px"><input type=hidden name=t value={{csrf()}}><button name=s value=geldi class=g style="padding:14px;font-size:18px;flex:1">Geldi</button><button name=s value=gelmedi class=d style="padding:14px;font-size:18px;flex:1">Gelmedi</button></form>{% endif %}{% endif %}{% endmacro %}"""
 
+MINI_HTML = """{% macro mini(a) %}{% set st = a.step %}{% if st %}{% if st[0]=='wa' %}<form method=post action=/panel/adim/{{a.id}}/{{st[1]}} target=_blank data-sonra="" style="display:inline"><input type=hidden name=t value={{csrf()}}><button class=g style="padding:4px 10px;min-height:34px;font-size:14px">{{st[2].split(' (')[0]}}</button></form>
+{% elif st[0]=='kontrol' %}<a class="b g" style="padding:4px 10px;min-height:34px;font-size:14px" href=/panel/sonraki/{{a.id}}>Kontrol planla</a>
+{% elif st[0]=='durum' %}<form method=post action=/panel/durum/{{a.id}} style="display:inline"><input type=hidden name=t value={{csrf()}}><button name=s value=geldi class=g style="padding:4px 10px;min-height:34px;font-size:14px">Geldi</button> <button name=s value=gelmedi class=d style="padding:4px 10px;min-height:34px;font-size:14px">Gelmedi</button></form>{% endif %}{% endif %}{% endmacro %}"""
+
 BASE = """<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <meta name=robots content="noindex,nofollow"><title>Randevu Paneli</title>
 <link rel=manifest href=/panel/manifest.json><meta name=theme-color content="#2b4a3f"><link rel=apple-touch-icon href=/panel/ikon/180.png>
@@ -277,9 +281,9 @@ def login():
 @app.route('/panel/cikis')
 def logout(): session.clear(); return redirect('/panel/giris')
 
-@app.route('/panel/')
+@app.route('/panel/liste')
 @login_required
-def home():
+def liste():
     today = dt.date.today().isoformat()
     sek = request.args.get('g', 'yaklasan')
     if sek not in ('yaklasan', 'gecmis', 'hepsi'): sek = 'yaklasan'
@@ -301,7 +305,7 @@ def home():
 <a class="b {{'g' if sayi.hat else 'x'}}" href=/panel/sirayla>Hatırlatılacak: {{sayi.hat}}</a>
 <a class="b {{'g' if sayi.gel else 'x'}}" href=/panel/gelmeyenler>Gelmeyene yazılacak: {{sayi.gel}}</a>
 <a class="b {{'g' if sayi.ara else 'x'}}" href=/panel/ara>Aranacak / kontrol: {{sayi.ara}}</a></div></div>
-{{ legend() }}<div class=c><div class=row><a class="b {{'g' if sek=='yaklasan' else 'x'}}" href="/panel/?g=yaklasan">Yaklaşan</a><a class="b {{'g' if sek=='gecmis' else 'x'}}" href="/panel/?g=gecmis">Geçmiş</a><a class="b {{'g' if sek=='hepsi' else 'x'}}" href="/panel/?g=hepsi">Hepsi</a></div>
+{{ legend() }}<div class=c><div class=row><a class="b {{'g' if sek=='yaklasan' else 'x'}}" href="/panel/liste?g=yaklasan">Yaklaşan</a><a class="b {{'g' if sek=='gecmis' else 'x'}}" href="/panel/liste?g=gecmis">Geçmiş</a><a class="b {{'g' if sek=='hepsi' else 'x'}}" href="/panel/liste?g=hepsi">Hepsi</a></div>
 <form class=row style=margin-top:8px><input type=hidden name=g value={{sek}}><input name=q value="{{aq}}" placeholder="Hasta adı / telefon ara"><button>Ara</button></form></div>{% for a in rows %}<div class=c style="border-left:8px solid {{rk(a)}}"><div class=row><span><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone}}</small>
 <br><small>{% if a.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{a.status}}{% if a.note %} · {{a.note}}{% endif %}{% if a.viewers %} · <b style="color:{{rk(a)}}">hasta: {{a.viewers}}</b>{% endif %}</small>
 </span></div>{{ adim(a) }}
@@ -326,47 +330,77 @@ def _active_conflicts(rows):
 
 SLOT0, SLOT1 = 9, 19  # takvim gun gorunumu saat araligi
 
+GUNAD = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']
+AYAD = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+
+def _gun_html(d0, taban, aylik_link=False):
+    from flask import render_template_string as r
+    from markupsafe import Markup
+    rows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE substr(a.at,1,10)=? ORDER BY a.at", (d0.isoformat(),)).fetchall()
+    rows = [dict(x, step=step(x)) for x in rows]
+    bad = _active_conflicts(rows); slots = []
+    for h in range(SLOT0, SLOT1):
+        for m in (0, 30):
+            lab = '%02d:%02d' % (h, m); nxt = '%02d:%02d' % ((h, m + 30) if m == 0 else (h + 1, 0))
+            slots.append((lab, [x for x in rows if lab <= x['at'].replace(' ', 'T')[11:16] < nxt]))
+    inside = {x['id'] for _, it in slots for x in it}
+    diger = [x for x in rows if x['id'] not in inside]
+    return Markup(r(MINI_HTML + """<div class=c><div class=row><a class="b x" href="{{taban}}?gun={{(d0-td(1)).isoformat()}}">&larr;</a><b style=text-align:center>{{d0.strftime('%d.%m.%Y')}} · {{gunad[d0.weekday()]}}{% if d0==today %} (bugün){% endif %}</b><a class="b x" href="{{taban}}?gun={{(d0+td(1)).isoformat()}}">&rarr;</a></div>
+<div class=row style=margin-top:8px>{% if aylik_link %}<a class="b x" href="/panel/takvim?ay={{d0.strftime('%Y-%m')}}">Aylık görünüm</a>{% endif %}<a class="b g" href="/panel/yeni?at={{d0.isoformat()}}T10:00">+ Randevu ekle</a></div></div>
+{% if bad %}<div class=c style="background:#fff3e0;color:#8a5200"><b>Bilgi:</b> aynı saatte (30 dakikadan yakın) birden fazla randevu var. Sorun değil, sadece hatırlatma.</div>{% endif %}
+<div class=c><table>{% for lab, it in slots %}<tr><td style=width:56px><b>{{lab}}</b></td><td>{% for r in it %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(r)}};background:{% if r.status=='iptal' %}#eee{% else %}{{rka(r)}}{% endif %}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{% if r.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{r.at.replace('T',' ')[11:16]}}{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · <b style="color:{{rk(r)}}">{{r.viewers}}</b>{% endif %}{% if r.id in bad %} · <b style="color:#666">aynı saatte başka randevu var</b>{% endif %}</small>
+<div style="margin-top:4px">{{ mini(r) }} <a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href="tel:{{r.phone}}">Ara</a> <a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href="/panel/mesaj/{{r.patient_id}}">Mesaj</a></div></div>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="color:#25a244;text-decoration:none">+ boş</a>{% endfor %}</td></tr>{% endfor %}</table></div>
+{% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(r)}};background:{{rka(r)}}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}} · {{r.viewers}}</small></div>{% endfor %}</div>{% endif %}""",
+        d0=d0, slots=slots, diger=diger, bad=bad, td=lambda n: dt.timedelta(days=n), gunad=GUNAD, taban=taban, today=dt.date.today(), aylik_link=aylik_link))
+
+def _ay_html(y, m, secili, taban):
+    import calendar
+    from flask import render_template_string as r
+    from markupsafe import Markup
+    first = dt.date(y, m, 1); last = dt.date(y + (m == 12), m % 12 + 1, 1)
+    rows = db().execute("SELECT a.id,a.at,a.status FROM appts a WHERE substr(a.at,1,10)>=? AND substr(a.at,1,10)<? ORDER BY a.at", (first.isoformat(), last.isoformat())).fetchall()
+    bygun = {}
+    for x in rows: bygun.setdefault(x['at'][:10], []).append(x)
+    info = {k: (sum(1 for x in v if x['status'] not in ('iptal', 'gelmedi')), bool(_active_conflicts(v))) for k, v in bygun.items()}
+    prev = (first - dt.timedelta(days=1)).strftime('%Y-%m'); nxt = last.strftime('%Y-%m')
+    return Markup(r("""<div class=c><div class=row><a class="b x" href="{{taban}}?ay={{prev}}{% if secili %}&gun={{secili.isoformat()}}{% endif %}">&larr;</a><b style=text-align:center>{{ayad}} {{y}}</b><a class="b x" href="{{taban}}?ay={{nxt}}{% if secili %}&gun={{secili.isoformat()}}{% endif %}">&rarr;</a></div>
+<table style="table-layout:fixed;margin-top:6px"><tr>{% for n in ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'] %}<th style=text-align:center>{{n}}</th>{% endfor %}</tr>
+{% for w in weeks %}<tr>{% for d in w %}{% set c = info.get(d.isoformat()) %}<td style="text-align:center;padding:1px;{% if d.month!=m %}opacity:.35;{% endif %}"><a href="{{taban}}?gun={{d.isoformat()}}&ay={{d.strftime('%Y-%m') if d.month==m else ym}}" style="display:block;padding:7px 0;border-radius:8px;text-decoration:none;{% if secili==d %}background:#25a244;color:#fff{% elif d==today %}background:#e8f3ed;color:#222{% else %}color:#222{% endif %}">{{d.day}}<br>{% if c %}<small style="{% if secili==d %}color:#fff{% elif c[1] %}color:#b36b00;font-weight:bold{% endif %}">{{c[0]}}{% if c[1] %}*{% endif %}</small>{% else %}<small>&nbsp;</small>{% endif %}</a></td>{% endfor %}</tr>{% endfor %}</table>
+<small>Sayı = o günkü randevu sayısı. Bir güne dokunursanız saatleri aşağıda açılır.</small></div>""",
+        weeks=calendar.Calendar(0).monthdatescalendar(y, m), info=info, today=dt.date.today(), m=m, y=y, ayad=AYAD[m - 1], prev=prev, nxt=nxt, taban=taban, secili=secili, ym='%04d-%02d' % (y, m)))
+
 @app.route('/panel/takvim')
 @login_required
 def takvim():
-    import calendar
     today = dt.date.today()
     gun = request.args.get('gun')
     if gun:
         try: d0 = dt.date.fromisoformat(gun)
         except ValueError: abort(400)
-        rows = db().execute("SELECT a.id,a.at,a.status,a.note,a.viewers,a.kontrol,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE substr(a.at,1,10)=? ORDER BY a.at", (d0.isoformat(),)).fetchall()
-        bad = _active_conflicts(rows); slots = []
-        for h in range(SLOT0, SLOT1):
-            for m in (0, 30):
-                lab = '%02d:%02d' % (h, m); nxt = '%02d:%02d' % ((h, m + 30) if m == 0 else (h + 1, 0))
-                items = [r for r in rows if lab <= r['at'].replace(' ', 'T')[11:16] < nxt]
-                slots.append((lab, items))
-        inside = {r['id'] for _, it in slots for r in it}
-        diger = [r for r in rows if r['id'] not in inside]
-        return page("""<div class=c><div class=row><a class="b x" href="/panel/takvim?gun={{(d0-td(1)).isoformat()}}">&larr; Önceki</a><b style=text-align:center>{{d0.strftime('%d.%m.%Y')}} · {{gunad[d0.weekday()]}}</b><a class="b x" href="/panel/takvim?gun={{(d0+td(1)).isoformat()}}">Sonraki &rarr;</a></div>
-<div class=row style=margin-top:8px><a class="b x" href="/panel/takvim?ay={{d0.strftime('%Y-%m')}}">Aylık görünüm</a><a class="b g" href="/panel/yeni?at={{d0.isoformat()}}T10:00">+ Randevu ekle</a></div></div>
-{{ legend() }}{% if bad %}<div class=c style="background:#fff3e0;color:#8a5200"><b>Bilgi:</b> aynı saatte (30 dakikadan yakın) birden fazla randevu var. Sorun değil, sadece hatırlatma.</div>{% endif %}
-<div class=c><table>{% for lab, it in slots %}<tr><td style=width:56px><b>{{lab}}</b></td><td>{% for r in it %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(r)}};background:{% if r.status=='iptal' %}#eee{% else %}{{rka(r)}}{% endif %}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{% if r.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{r.at.replace('T',' ')[11:16]}}{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · <b style="color:{{rk(r)}}">{{r.viewers}}</b>{% endif %}{% if r.id in bad %} · <b style="color:#666">aynı saatte başka randevu var</b>{% endif %}</small></div>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="color:#25a244;text-decoration:none">+ boş</a>{% endfor %}</td></tr>{% endfor %}</table></div>
-{% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(r)}};background:{{rka(r)}}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}} · {{r.viewers}}</small></div>{% endfor %}</div>{% endif %}""",
-            d0=d0, slots=slots, diger=diger, bad=bad, td=lambda n: dt.timedelta(days=n), gunad=['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'])
+        return page("""{{ legend() }}{{ g }}""", g=_gun_html(d0, '/panel/takvim', True))
     ay = request.args.get('ay') or today.strftime('%Y-%m')
-    try: y, m = map(int, ay.split('-')); first = dt.date(y, m, 1)
+    try: y, m = map(int, ay.split('-')); dt.date(y, m, 1)
     except ValueError: abort(400)
-    last = dt.date(y + (m == 12), m % 12 + 1, 1)
-    rows = db().execute("SELECT a.id,a.at,a.status FROM appts a WHERE substr(a.at,1,10)>=? AND substr(a.at,1,10)<? ORDER BY a.at", (first.isoformat(), last.isoformat())).fetchall()
-    bygun = {}
-    for r in rows: bygun.setdefault(r['at'][:10], []).append(r)
-    info = {k: (sum(1 for r in v if r['status'] not in ('iptal', 'gelmedi')), bool(_active_conflicts(v))) for k, v in bygun.items()}
-    weeks = calendar.Calendar(0).monthdatescalendar(y, m)
-    prev = (first - dt.timedelta(days=1)).strftime('%Y-%m'); nxt = last.strftime('%Y-%m')
-    ayad = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'][m - 1]
-    return page("""<div class=c><div class=row><a class="b x" href="/panel/takvim?ay={{prev}}">&larr;</a><b style=text-align:center>{{ayad}} {{y}}</b><a class="b x" href="/panel/takvim?ay={{nxt}}">&rarr;</a></div></div>
-<div class=c><table style=table-layout:fixed><tr>{% for n in ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'] %}<th style=text-align:center>{{n}}</th>{% endfor %}</tr>
-{% for w in weeks %}<tr>{% for d in w %}{% set c = info.get(d.isoformat()) %}<td style="text-align:center;padding:0;{% if d==today %}background:#e8f3ed;{% endif %}{% if d.month!=m %}opacity:.35;{% endif %}"><a href="/panel/takvim?gun={{d.isoformat()}}" style="display:block;padding:10px 0;color:#222;text-decoration:none">{{d.day}}<br>{% if c %}<small style="{% if c[1] %}color:#b36b00;font-weight:bold{% endif %}">{{c[0]}}{% if c[1] %}*{% endif %}</small>{% else %}<small>&nbsp;</small>{% endif %}</a></td>{% endfor %}</tr>{% endfor %}</table>
-<small>Sayı = o günkü randevu. Turuncu yıldız = o gün aynı saatte birden fazla randevu var.</small></div>
-{{ legend() }}<div class=c><a class="b g" href="/panel/takvim?gun={{today.isoformat()}}">Bugünün saatleri</a></div>""",
-        weeks=weeks, info=info, today=today, m=m, y=y, ayad=ayad, prev=prev, nxt=nxt)
+    return page("""{{ a }}{{ legend() }}<div class=c><a class="b g" href="/panel/takvim?gun={{today.isoformat()}}">Bugünün saatleri</a></div>""", a=_ay_html(y, m, None, '/panel/takvim'), today=today)
+
+@app.route('/panel/')
+@login_required
+def home():
+    today = dt.date.today()
+    try: d0 = dt.date.fromisoformat(request.args.get('gun') or today.isoformat())
+    except ValueError: d0 = today
+    try: y, m = map(int, (request.args.get('ay') or d0.strftime('%Y-%m')).split('-')); dt.date(y, m, 1)
+    except ValueError: y, m = d0.year, d0.month
+    n = dt.datetime.now().strftime('%Y-%m-%dT%H:%M'); lim = (dt.datetime.now() + dt.timedelta(days=2)).strftime('%Y-%m-%dT%H:%M')
+    q = lambda s, a=(): db().execute(s, a).fetchone()[0]
+    sayi = dict(
+        hat=q("SELECT COUNT(*) FROM appts WHERE status='planlandi' AND reminded IS NULL AND at>? AND at<=?", (n, lim)),
+        gel=q("SELECT COUNT(*) FROM appts WHERE status='gelmedi' AND missed IS NULL"),
+        ara=q("SELECT COUNT(*) FROM appts WHERE followup IS NOT NULL AND followup<=? AND status!='iptal'", (today.isoformat(),)))
+    return page("""{% if gb %}<div class=c style=background:#fff8e1><form method=post action=/panel/geri/{{gb.id}} class=row><input type=hidden name=t value={{csrf()}}><input type=hidden name=sonra value=/panel/><span><b>{{gb.name}}</b>: {{gb.status}} olarak işaretlendi.</span><button class=x>Geri al</button></form></div>{% endif %}
+<div class=c style="padding:8px"><div class=row style="gap:6px">{% for h, l, c in [('/panel/sirayla','Hatırlatma',sayi.hat),('/panel/gelmeyenler','Gelmeyen',sayi.gel),('/panel/ara','Aranacak',sayi.ara)] %}<a class="b {{'g' if c else 'x'}}" href="{{h}}" style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">{{l}} {{c}}</a>{% endfor %}
+<a class="b x" href=/panel/liste style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Tüm liste</a><a class="b x" href=/panel/kayit style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Son işlemler</a></div></div>
+{{ ay }}{{ legend() }}{{ gun }}""", gb=geri_banner(), sayi=sayi, ay=_ay_html(y, m, d0, '/panel/'), gun=_gun_html(d0, '/panel/'))
 
 @app.route('/panel/durum/<int:i>', methods=['POST'])
 @login_required
