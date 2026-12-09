@@ -60,8 +60,8 @@ def card(p):
             f'    <span class="svc-body"><h3>{esc(p["short"])}</h3><p>{esc(p["lead"])}</p><span class="more">Devamını oku {ARROW}</span></span></a>\n')
 
 RELATED = {'tirnak-batmasi':['tirnak-batmasi-neden-olur','cocuklarda-tirnak-batmasi','vho-tel-uygulamasi-nedir','tirnak-teli-mi-tirnak-cekme-mi','ayak-tirnagi-nasil-kesilir'],'tirnak-mantari':['tirnak-mantari-belirtileri'],
- 'topuk-catlagi':['topuk-catlagi-neden-olur'],'nasir-bakimi':['nasir-ve-sigil-farki','nasir-olusumunu-azaltma'],
- 'diyabetik-ayak-bakimi':['diyabetik-ayakta-gunluk-bakim'],'koruyucu-ayak-bakimi':['medikal-ayak-bakimi-nedir','podolog-nedir','ayak-terlemesi-ve-koku','dogru-ayakkabi-secimi'],
+ 'topuk-catlagi':['kisin-ayak-bakimi','topuk-catlagi-neden-olur'],'nasir-bakimi':['nasir-ve-sigil-farki','nasir-olusumunu-azaltma'],
+ 'diyabetik-ayak-bakimi':['diyabetik-ayakta-gunluk-bakim'],'koruyucu-ayak-bakimi':['kisin-ayak-bakimi','medikal-ayak-bakimi-nedir','podolog-nedir','ayak-terlemesi-ve-koku','dogru-ayakkabi-secimi'],
  'sporcu-ayak-bakimi':['ayak-terlemesi-ve-koku','dogru-ayakkabi-secimi','tirnak-batmasi-neden-olur'],'deforme-tirnak':['yasla-kalinlasan-tirnaklar','ayak-tirnagi-nasil-kesilir','tirnak-mantari-belirtileri'],
  'gebe-ayak-bakimi':['hamilelikte-ayak-bakimi','topuk-catlagi-neden-olur']}
 def related():

@@ -1,6 +1,32 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='kisin-ayak-bakimi', img='ayakkabi', date='2026-12-09',
+  title='Kışın Ayak Bakımı: Bot, Kalın Çorap ve Kuru Havada Nelere Dikkat Edilmeli?',
+  short='Kışın Ayak Bakımı',
+  desc='Kışın kapalı ayakkabı, kalın çorap ve kuru hava ayaklarda neleri etkileyebilir? Topuk çatlağı, terleme, nasır ve tırnak için evde dikkat edilecekler ve hekime başvuru zamanı.',
+  lead='Kışın bot ve kalın çorapla geçen aylarda ayaklarda görülen değişiklikler, evde dikkat edilecekler ve ne zaman başvurulması gerektiği.',
+  body='''<p>Soğuk aylarda ayaklar günlerce kapalı ayakkabı ve kalın çorapların içinde kalır. Gözden uzak olunca küçük sorunlar fark edilmez; bahar geldiğinde ise çatlak topuklar, nasırlar ya da batan tırnaklar bir anda ortaya çıkar. Bu yazıda kış boyunca ayaklarınızı korumak için basit alışkanlıkları topladık.</p>
+<h2>Kışın ayaklarda neler değişebilir?</h2>
+<ul><li><strong>Kuruluk ve topuk çatlağı:</strong> Soğuk hava ve kalorifer sıcağı cildin nemini azaltır; topuklar kurur, çatlamaya yatkın hâle gelir.</li>
+<li><strong>Terleme ve nemli ortam:</strong> Kalın çorap ve kapalı bot ayağın terlemesini artırabilir. Nemli ortam hoş olmayan kokuya ve parmak aralarında cilt sorunlarına zemin hazırlar.</li>
+<li><strong>Baskı ve nasır:</strong> Kalın çorapla dar gelen botlar parmak uçlarına ve yanlara baskı yapar; nasır ve tırnak batması kolaylaşabilir.</li>
+<li><strong>Bakımın aksaması:</strong> Ayaklar görünmediği için tırnak ve cilt kontrolü ertelenir.</li></ul>
+<h2>Evde nelere dikkat edilebilir?</h2>
+<ul><li>Ayaklarınızı ılık suyla yıkayın; çok sıcak su cildi daha da kurutur. Yıkadıktan sonra özellikle parmak aralarını iyice kurulayın.</li>
+<li>Topuk ve tabana nemlendirici sürün; parmak aralarına sürmeyin, çünkü orada nem birikmesine yol açabilir.</li>
+<li>Pamuk ya da yün karışımlı, nemi dışarı atan çoraplar seçin. Çorabınız terleyip ıslanırsa değiştirin.</li>
+<li>Aynı botu her gün giymeyin; ayakkabıların içinin tamamen kuruması için bir gün dinlendirin.</li>
+<li>Ayaklarınızı soba, kalorifer ya da sıcak su torbasına çok yaklaştırmayın. Ayakta his azalmışsa yanık fark edilmeyebilir.</li>
+<li>Tırnakları düz kesin, köşelerini derin oymayın. Nasırı kendiniz kesmeye, kazımaya çalışmayın.</li></ul>
+<h2>Bot alırken nelere bakılır?</h2>
+<p>Botu mümkünse akşam, kış çorabınızla birlikte deneyin. Parmak ucunda yaklaşık bir parmak boşluk kalmalı, parmaklar rahatça hareket edebilmeli, topuk ise sıkıca ama rahat oturmalı. Dar bir botun içine kalın çorap sığdırmaya çalışmak baskıyı artırır. Taban kaymaya karşı dayanıklı olmalı; ıslak ve buzlu zeminde bu önemlidir.</p>
+<h2>Kimler daha dikkatli olmalı?</h2>
+<p>Şeker hastalığı olanlar, ayakta his kaybı ya da dolaşım sorunu yaşayanlar ve ileri yaştaki kişiler kış aylarında ayaklarına her gün bakmalıdır. Ayak tabanı, parmak araları ve tırnak çevresinde kızarıklık, çatlak, kabarcık ya da yara var mı diye kontrol edin; zor görüyorsanız bir yakınınızdan yardım isteyin. Böyle bir değişiklik fark ederseniz beklemeden hekiminize başvurun.</p>
+<h2>Podolojik bakım ne zaman düşünülebilir?</h2>
+<p>Kalınlaşmış deri ve nasır, derinleşmeye başlayan topuk çatlakları, kalınlaşan tırnaklar ya da tırnak köşesinde batma hissi olduğunda podolojik bakım düşünülebilir. Bakım, steril aletlerle yapılır ve sonrasında evde dikkat edilecekler anlatılır. Podolojik bakım, hekim muayenesinin ya da tedavisinin yerine geçmez.</p>
+<h2>Ne zaman hekime başvurmalısınız?</h2>
+<p>Kanayan ya da akıntılı çatlak, kızarıklık, şişlik, sıcaklık artışı, ateş, giderek artan ağrı, iyileşmeyen yara ve ayakta ani renk değişikliği hekim değerlendirmesi gerektirir. Bu belirtilerde vakit kaybetmeden doktorunuza başvurun.</p>'''),
  dict(slug='esenyurt-avcilar-buyukcekmece-podolog', img='podolog', date='2026-12-09',
   title='Esenyurt, Avcılar ve Büyükçekmece’den Beylikdüzü’nde Podolog Randevusu',
   short='Çevre İlçelerden Podolog Randevusu',

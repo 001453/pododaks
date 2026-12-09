@@ -43,6 +43,7 @@ PATHS = {
  '/yazilar/esenyurt-avcilar-buyukcekmece-podolog/': '/articles/podologist-near-beylikduzu/',
  '/yazilar/hamilelikte-ayak-bakimi/': '/articles/foot-care-in-pregnancy/',
  '/yazilar/cocuklarda-tirnak-batmasi/': '/articles/ingrown-toenails-in-children/',
+ '/yazilar/kisin-ayak-bakimi/': '/articles/winter-foot-care/',
 }
 INLINE = {'strong', 'em', 'b', 'i', 'br', 'small'}
 ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'label')
