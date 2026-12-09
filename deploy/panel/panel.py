@@ -14,7 +14,7 @@ CLINIC = 'Podolog E. Didem Aksoy'
 app = Flask(__name__)
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax',
                   SESSION_COOKIE_SECURE=os.environ.get('PANEL_INSECURE') != '1',
-                  PERMANENT_SESSION_LIFETIME=dt.timedelta(hours=8))
+                  PERMANENT_SESSION_LIFETIME=dt.timedelta(days=7))
 
 def secret():
     os.makedirs(os.path.dirname(KEY), exist_ok=True)
@@ -96,7 +96,7 @@ button,.b{font:inherit;background:#2b4a3f;color:#fff;border:0;border-radius:6px;
 .g{background:#25a244}.x{background:#999}.d{background:#b3261e}small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1 1 140px}.row .b,.row button{flex:0 0 auto}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}</style>
 <header><b>Randevu Paneli</b>{% if session.u %}<a href=/panel/>Bugün</a><a href=/panel/yeni>Yeni randevu</a><a href=/panel/hastalar>Hastalar</a><a href=/panel/hatirlat>Hatırlatma</a><a href=/panel/ara>Aranacaklar</a>
-<a href=/panel/kayit>Kim ne yaptı</a><span class=r>{{session.u}} · <a href=/panel/cikis>Çıkış</a></span>{% endif %}</header><main>{{body|safe}}</main></html>"""
+<a href=/panel/kayit>Kim ne yaptı</a><span class=r>{{session.u}} · <a href=/panel/sifre>Şifre</a> · <a href=/panel/cikis>Çıkış</a></span>{% endif %}</header><main>{{body|safe}}</main></html>"""
 def page(tpl, **k):
     from flask import render_template_string as r
     return r(BASE, body=r(tpl, **k))
@@ -116,7 +116,10 @@ def ikon(n):
 def login():
     err = ''
     if request.method == 'POST':
-        u = db().execute('SELECT * FROM users WHERE name=?', (request.form.get('u', ''),)).fetchone()
+        since = (dt.datetime.now() - dt.timedelta(minutes=10)).strftime('%Y-%m-%d %H:%M')
+        if db().execute("SELECT COUNT(*) FROM log WHERE what LIKE 'basarisiz giris%' AND at>=?", (since,)).fetchone()[0] >= 10:
+            return page("<div class=c style=color:#b3261e>Çok fazla hatalı deneme yapıldı. 10 dakika sonra tekrar deneyin.</div>")
+        u = db().execute('SELECT * FROM users WHERE name=? COLLATE NOCASE', (request.form.get('u', '').strip(),)).fetchone()
         if u and check_password_hash(u['pw'], request.form.get('p', '')):
             session.clear(); session.permanent = True; session.update(u=u['name'], role=u['role']); log('giris'); return redirect('/panel/')
         err = 'Kullanıcı adı veya şifre hatalı'; log('basarisiz giris: ' + request.form.get('u', '')[:30])
@@ -150,10 +153,12 @@ def home():
 <a class="b {{'g' if sayi.ara else 'x'}}" href=/panel/ara>Aranacak / kontrol: {{sayi.ara}}</a></div></div>
 <div class=c><div class=row><a class="b {{'g' if sek=='yaklasan' else 'x'}}" href="/panel/?g=yaklasan">Yaklaşan</a><a class="b {{'g' if sek=='gecmis' else 'x'}}" href="/panel/?g=gecmis">Geçmiş</a><a class="b {{'g' if sek=='hepsi' else 'x'}}" href="/panel/?g=hepsi">Hepsi</a></div>
 <form class=row style=margin-top:8px><input type=hidden name=g value={{sek}}><input name=q value="{{aq}}" placeholder="Hasta adı / telefon ara"><button>Ara</button></form></div>{% for a in rows %}<div class=c><div class=row><span><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone}}</small>
-<br><small>{{a.status}}{% if a.note %} · {{a.note}}{% endif %}</small>
-<br><a class="b g" target=_blank rel=noopener href="{{a.wa}}">WhatsApp</a> <a class="b x" href="tel:{{a.phone}}">Ara</a></span>
+<br><small>{{a.status}}{% if a.note %} · {{a.note}}{% endif %}{% if a.viewers %} · ekleyen: {{a.viewers}}{% endif %}</small>
+<br><a class="b g" target=_blank rel=noopener href="{{a.wa}}">WhatsApp</a> <a class="b x" href="tel:{{a.phone}}">Ara</a> <a class="b x" href="/panel/duzenle/{{a.id}}">Düzenle</a></span>
 <form method=post action=/panel/durum/{{a.id}} class=row style=flex:0><input type=hidden name=t value={{csrf()}}>
-<button name=s value=geldi class=g>Geldi</button><button name=s value=gelmedi class=d>Gelmedi</button><button name=s value=iptal class=x>İptal</button></form></div></div>{% else %}<div class=c>Bu görünümde randevu yok.</div>{% endfor %}""", rows=rows, sayi=sayi, sek=sek, aq=ara_q)
+<button name=s value=geldi class=g>Geldi</button><button name=s value=gelmedi class=d>Gelmedi</button><button name=s value=iptal class=x>İptal</button></form></div></div>{% else %}<div class=c>Bu görünümde randevu yok.</div>{% endfor %}
+<div class=c><b>Son işlemler</b> <small><a href=/panel/kayit>(tümü)</a></small><table>{% for r in son %}<tr><td><small>{{r.at}}</small></td><td>{{r.who}}</td><td>{{r.what}}</td></tr>{% endfor %}</table></div>""", rows=rows, sayi=sayi, sek=sek, aq=ara_q,
+        son=db().execute('SELECT * FROM log WHERE what NOT LIKE ? ORDER BY id DESC LIMIT 6', ('giris%',)).fetchall())
 
 @app.route('/panel/durum/<int:i>', methods=['POST'])
 @login_required
@@ -188,14 +193,38 @@ def takip(i):
     db().execute('UPDATE appts SET followup=? WHERE id=?', (f, i)); db().commit()
     log('takip tarihi: %s' % (f or 'yok'), i); return redirect('/panel/')
 
+def hata(msg):
+    return page("<div class=c style=color:#b3261e>{{m}}<br><br><a class='b x' href=javascript:history.back()>Geri dön</a></div>", m=msg)
+
+def conflicts(at, exclude=0):
+    try: t = dt.datetime.strptime(at.replace(' ', 'T')[:16], '%Y-%m-%dT%H:%M')
+    except ValueError: return []
+    lo = (t - dt.timedelta(minutes=29)).strftime('%Y-%m-%dT%H:%M'); hi = (t + dt.timedelta(minutes=29)).strftime('%Y-%m-%dT%H:%M')
+    return db().execute("SELECT a.id,a.at,p.name FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status NOT IN ('iptal','gelmedi') AND a.at>=? AND a.at<=? AND a.id!=?", (lo, hi, exclude)).fetchall()
+
+def confirm(action, form, rows):
+    return page("""<div class=c><b>Dikkat: bu saate yakın başka randevu var</b><ul>{% for r in rows %}<li>{{r.at.replace('T',' ')}} · {{r.name}}</li>{% endfor %}</ul>
+<form method=post action="{{action}}"><input type=hidden name=t value={{csrf()}}>{% for k,v in form.items() if k!='t' and k!='force' %}<input type=hidden name="{{k}}" value="{{v}}">{% endfor %}<input type=hidden name=force value=1>
+<div class=row><button class=d>Yine de kaydet</button><a class="b x" href=javascript:history.back()>Vazgeç</a></div></form></div>""", rows=rows, action=action, form=form)
+
+def phone_ok(ph): return len(''.join(c for c in ph if c.isdigit())) >= 10
+
 @app.route('/panel/yeni', methods=['GET', 'POST'])
 @login_required
 def yeni():
     d = db()
     if request.method == 'POST':
         f = request.form; pid = f.get('pid')
+        try: dt.datetime.strptime(f.get('at', ''), '%Y-%m-%dT%H:%M')
+        except ValueError: return hata('Tarih ve saat geçersiz.')
         if not pid:
-            if not f.get('name') or not f.get('phone'): abort(400)
+            if not f.get('name', '').strip() or not phone_ok(f.get('phone', '')): return hata('Hasta adı ve geçerli bir telefon numarası (en az 10 rakam) yazın.')
+            mevcut = [r for r in d.execute('SELECT id,phone FROM patients').fetchall() if phone_wa(r['phone']) == phone_wa(f['phone'])]
+            if mevcut: pid = mevcut[0]['id']  # ayni telefon: ikinci kayit acilmaz
+        if not f.get('force'):
+            c = conflicts(f['at'])
+            if c: return confirm('/panel/yeni', f, c)
+        if not pid:
             pid = d.execute('INSERT INTO patients(name,phone,consent,created) VALUES(?,?,?,?)',
                             (f['name'].strip(), f['phone'].strip(), 1 if f.get('consent') else 0, now())).lastrowid
         v = [session['u']]  # ekleyen kisi
@@ -211,6 +240,69 @@ def yeni():
 Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200>
 
 <button>Kaydet</button></form>""", ps=ps)
+
+@app.route('/panel/duzenle/<int:i>', methods=['GET', 'POST'])
+@login_required
+def duzenle(i):
+    d = db()
+    a = d.execute('SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.id=?', (i,)).fetchone() or abort(404)
+    if request.method == 'POST':
+        f = request.form; at = f.get('at', ''); st = f.get('status', '')
+        if st not in ('planlandi', 'geldi', 'gelmedi', 'iptal'): abort(400)
+        try: dt.datetime.strptime(at, '%Y-%m-%dT%H:%M')
+        except ValueError: return hata('Tarih ve saat geçersiz.')
+        fu = f.get('followup') or None
+        if fu:
+            try: dt.date.fromisoformat(fu)
+            except ValueError: return hata('Takip tarihi geçersiz.')
+        if st == 'planlandi' and not f.get('force'):
+            c = conflicts(at, i)
+            if c: return confirm('/panel/duzenle/%d' % i, f, c)
+        eski = a['at'].replace(' ', 'T')[:16]
+        reminded = a['reminded'] if at == eski else None   # tarih degisince hatirlatma yeniden yapilabilir
+        missed = a['missed'] if (st == 'gelmedi' and a['status'] == 'gelmedi') else None
+        d.execute('UPDATE appts SET at=?,status=?,note=?,followup=?,reminded=?,missed=? WHERE id=?', (at, st, f.get('note', '')[:200], fu, reminded, missed, i)); d.commit()
+        ne = []
+        if at != eski: ne.append('tarih %s -> %s' % (eski.replace('T', ' '), at.replace('T', ' ')))
+        if st != a['status']: ne.append('durum %s -> %s' % (a['status'], st))
+        log('randevu duzenlendi: %s' % (', '.join(ne) or 'not/takip'), i)
+        return redirect('/panel/hasta/%d' % a['patient_id'])
+    return page("""<div class=c><b>{{a.name}}</b> <small>{{a.phone}}</small></div>
+<form method=post class=c><input type=hidden name=t value={{csrf()}}>
+<div class=row><span>Tarih ve saat<input type=datetime-local name=at required value="{{a.at.replace(' ','T')[:16]}}"></span>
+<span>Durum<select name=status>{% for s,l in [('planlandi','Planlandı'),('geldi','Geldi'),('gelmedi','Gelmedi'),('iptal','İptal')] %}<option value={{s}}{% if a.status==s %} selected{% endif %}>{{l}}</option>{% endfor %}</select></span></div>
+<div class=row><span>Takip (kontrol) tarihi<input type=date name=followup value="{{a.followup or ''}}"></span></div>
+Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200 value="{{a.note or ''}}">
+<small>Tarihi değiştirirseniz hasta için hatırlatma yeniden listeye girer.</small><br><br><button>Kaydet</button></form>""", a=a)
+
+@app.route('/panel/hastaduzenle/<int:i>', methods=['GET', 'POST'])
+@login_required
+def hastaduzenle(i):
+    d = db(); p = d.execute('SELECT * FROM patients WHERE id=?', (i,)).fetchone() or abort(404)
+    if request.method == 'POST':
+        n = request.form.get('name', '').strip(); ph = request.form.get('phone', '').strip()
+        if not n or not phone_ok(ph): return hata('Ad ve geçerli bir telefon numarası (en az 10 rakam) yazın.')
+        if any(r['id'] != i and phone_wa(r['phone']) == phone_wa(ph) for r in d.execute('SELECT id,phone FROM patients').fetchall()):
+            return hata('Bu telefon numarası başka bir hastada kayıtlı.')
+        d.execute('UPDATE patients SET name=?,phone=? WHERE id=?', (n, ph, i)); d.commit()
+        log('hasta bilgisi duzenlendi: %s' % n); return redirect('/panel/hasta/%d' % i)
+    return page("""<form method=post class=c><input type=hidden name=t value={{csrf()}}><b>Hasta bilgisi</b>
+<div class=row><span>Ad Soyad<input name=name required value="{{p.name}}"></span><span>Telefon<input name=phone required value="{{p.phone}}"></span></div><button>Kaydet</button></form>""", p=p)
+
+@app.route('/panel/sifre', methods=['GET', 'POST'])
+@login_required
+def sifre():
+    msg = ''
+    if request.method == 'POST':
+        f = request.form; u = db().execute('SELECT * FROM users WHERE name=?', (session['u'],)).fetchone()
+        if not check_password_hash(u['pw'], f.get('eski', '')): msg = 'Eski şifre hatalı.'
+        elif len(f.get('yeni', '')) < 10 or f['yeni'] != f.get('yeni2'): msg = 'Yeni şifre en az 10 karakter olmalı ve iki kez aynı yazılmalı.'
+        else:
+            db().execute('UPDATE users SET pw=? WHERE name=?', (generate_password_hash(f['yeni']), session['u'])); db().commit()
+            log('sifre degisti'); msg = 'Şifreniz değiştirildi.'
+    return page("""<form method=post class=c><input type=hidden name=t value={{csrf()}}><b>Şifre değiştir</b>
+Eski şifre<input type=password name=eski required autocomplete=current-password>Yeni şifre (en az 10 karakter)<input type=password name=yeni required autocomplete=new-password>Yeni şifre (tekrar)<input type=password name=yeni2 required autocomplete=new-password>
+<button>Değiştir</button><p>{{msg}}</p></form>""", msg=msg)
 
 @app.route('/panel/hastalar')
 @login_required
@@ -230,9 +322,9 @@ def hasta(i):
     p = db().execute('SELECT * FROM patients WHERE id=?', (i,)).fetchone() or abort(404)
     rows = db().execute('SELECT * FROM appts WHERE patient_id=? ORDER BY at DESC', (i,)).fetchall()
     return page("""<div class=c><b>{{p.name}}</b> <small>{{p.phone}}</small><br><small>Hatırlatma onayı: {{'var' if p.consent else 'işaretli değil'}}</small>
-<div class=row style=margin-top:8px><a class="b g" href="tel:{{p.phone}}">Ara</a><a class="b g" target=_blank rel=noopener href="{{wa}}">WhatsApp</a><a class="b x" href="/panel/yeni?pid={{p.id}}">Yeni randevu</a></div>
+<div class=row style=margin-top:8px><a class="b g" href="tel:{{p.phone}}">Ara</a><a class="b g" target=_blank rel=noopener href="{{wa}}">WhatsApp</a><a class="b x" href="/panel/yeni?pid={{p.id}}">Yeni randevu</a><a class="b x" href="/panel/hastaduzenle/{{p.id}}">Bilgiyi düzenle</a></div>
 <form method=post action=/panel/onay/{{p.id}} style=margin-top:8px><input type=hidden name=t value={{csrf()}}><button class=x>Onay durumunu değiştir</button></form></div>
-<div class=c><table><tr><th>Tarih<th>Durum<th>Not</tr>{% for a in rows %}<tr><td>{{a.at.replace('T',' ')}}</td><td>{{a.status}}</td><td>{{a.note or ''}}{% if a.followup %} <small>(kontrol: {{a.followup}})</small>{% endif %}</td></tr>{% endfor %}</table></div>""", p=p, rows=rows, wa=wa_link(p['phone'], 'Merhaba %s, %s' % (p['name'], CLINIC)))
+<div class=c><table><tr><th>Tarih<th>Durum<th>Not<th></tr>{% for a in rows %}<tr><td>{{a.at.replace('T',' ')}}</td><td>{{a.status}}</td><td>{{a.note or ''}}{% if a.followup %} <small>(kontrol: {{a.followup}})</small>{% endif %}</td><td><a href=/panel/duzenle/{{a.id}}>düzenle</a></td></tr>{% endfor %}</table></div>""", p=p, rows=rows, wa=wa_link(p['phone'], 'Merhaba %s, %s' % (p['name'], CLINIC)))
 
 @app.route('/panel/onay/<int:i>', methods=['POST'])
 @login_required
@@ -352,6 +444,19 @@ def cli():
         os.chmod(dst, 0o600)
         for f in sorted(os.listdir(d))[:-30]: os.remove(os.path.join(d, f))
         return print('yedek:', dst)
+    if len(sys.argv) >= 4 and sys.argv[1] == 'renameuser':
+        old, new = sys.argv[2], sys.argv[3]
+        if not new.isalnum(): sys.exit('yeni ad harf/rakam olmali')
+        with app.app_context():
+            d = db()
+            if not d.execute('SELECT 1 FROM users WHERE name=?', (old,)).fetchone(): sys.exit('kullanici yok: ' + old)
+            if d.execute('SELECT 1 FROM users WHERE name=? COLLATE NOCASE', (new,)).fetchone(): sys.exit('bu ad zaten var')
+            d.execute('UPDATE users SET name=? WHERE name=?', (new, old)); d.execute('UPDATE log SET who=? WHERE who=?', (new, old))
+            d.execute('UPDATE appts SET viewers=? WHERE viewers=?', (new, old)); d.commit()
+        return print('tamam: %s -> %s (sifre ayni kaldi)' % (old, new))
+    if len(sys.argv) >= 3 and sys.argv[1] == 'deluser':
+        with app.app_context(): db().execute('DELETE FROM users WHERE name=?', (sys.argv[2],)); db().commit()
+        return print('silindi:', sys.argv[2])
     if len(sys.argv) >= 4 and sys.argv[1] == 'adduser':
         if sys.argv[3] not in ('yonetici', 'personel') or not sys.argv[2].isalnum(): sys.exit('rol: yonetici | personel; kullanici adi harf/rakam')
         pw = getpass.getpass('Sifre (en az 10 karakter): ')
