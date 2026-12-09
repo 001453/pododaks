@@ -136,7 +136,7 @@ def geri_banner():
     if r and r['prev'] and r['prev_at'] >= (dt.datetime.now() - dt.timedelta(minutes=10)).strftime('%Y-%m-%d %H:%M'): return r
     return None
 
-STEP_HTML = """{% macro adim(a) %}{% set st = a.step %}{% if st %}{% if st[0]=='wa' %}<form method=post action=/panel/adim/{{a.id}}/{{st[1]}} target=_blank onsubmit="setTimeout(function(){location.reload()},1500)" style="margin:8px 0 4px"><input type=hidden name=t value={{csrf()}}><button class=g style="width:100%;padding:14px;font-size:18px">{{st[2]}}</button></form>
+STEP_HTML = """{% macro adim(a) %}{% set st = a.step %}{% if st %}{% if st[0]=='wa' %}<form method=post action=/panel/adim/{{a.id}}/{{st[1]}} target=_blank data-sonra="" style="margin:8px 0 4px"><input type=hidden name=t value={{csrf()}}><button class=g style="width:100%;padding:14px;font-size:18px">{{st[2]}}</button></form>
 {% elif st[0]=='kontrol' %}<a class="b g" href=/panel/sonraki/{{a.id}} style="display:block;text-align:center;padding:14px;font-size:18px;margin:8px 0 4px">Kontrol / takip planla</a>
 {% elif st[0]=='durum' %}<form method=post action=/panel/durum/{{a.id}} class=row style="margin:8px 0 4px"><input type=hidden name=t value={{csrf()}}><button name=s value=geldi class=g style="padding:14px;font-size:18px;flex:1">Geldi</button><button name=s value=gelmedi class=d style="padding:14px;font-size:18px;flex:1">Gelmedi</button></form>{% endif %}{% endif %}{% endmacro %}"""
 
@@ -161,12 +161,58 @@ nav.tab .menu{display:none;position:absolute;right:0;bottom:100%;background:#fff
 nav.tab .menu a{display:block;padding:13px 18px;color:#222;text-decoration:none;font-size:16px}
 @media(max-width:600px){.row .b,.row button{flex:1 1 auto}main{padding-left:8px;padding-right:8px}.c{padding:12px}}
 @media(min-width:700px){nav.tab{max-width:520px;left:50%;right:auto;transform:translateX(-50%);border-radius:14px 14px 0 0;width:100%}}</style>
-<header><b>Randevu Paneli</b>{% if session.u %}<span class=r>{{session.u}}</span>{% endif %}</header><main>{{body|safe}}</main>
+<header><b>Randevu Paneli</b>{% if session.u %}<span class=r>{{session.u}}</span>{% endif %}</header><main>{{body|safe}}</main><script src=/panel/app.js defer></script>
 {% if session.u %}<nav class=tab><a href=/panel/><b>&#9776;</b>Bugün</a><a href=/panel/takvim><b>&#128197;</b>Takvim</a><a href=/panel/yeni><b>&#10133;</b>Yeni</a><a href=/panel/hastalar><b>&#128100;</b>Hastalar</a>
 <details><summary><b>&#8943;</b>Daha fazla</summary><div class=menu><a href=/panel/sirayla>Hatırlatmalar (sırayla)</a><a href=/panel/gelmeyenler>Gelmeyenler</a><a href=/panel/ara>Aranacaklar</a><a href=/panel/kayit>Kim ne yaptı</a><a href=/panel/sifre>Şifre değiştir</a><a href=/panel/cikis>Çıkış</a></div></details></nav>{% endif %}</html>"""
 def page(tpl, **k):
     from flask import render_template_string as r
     return r(BASE, body=r(tpl, **k))
+
+
+APPJS = r"""(function(){
+function pad(n){return(n<10?'0':'')+n}
+document.addEventListener('submit',function(e){var g=e.target.getAttribute('data-sonra');if(g!==null){setTimeout(function(){if(g)location.href=g;else location.reload()},1500)}});
+var vd=document.getElementById('veri');if(!vd)return;
+var D=JSON.parse(vd.textContent),BUSY=D.busy,ALL=D.ps;
+var at=document.getElementById('at'),sel=document.getElementById('pid'),hq=document.getElementById('hq'),mini=document.getElementById('mini');
+var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],mY,mM;
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function ds(){return iso(new Date())}
+function mins(t){return +t.slice(0,2)*60+ +t.slice(3,5)}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function setDate(d){at.value=d+'T'+((at.value||'').slice(11,16)||'10:00');mY=undefined;paint();var t=document.querySelector('[data-t]');if(t&&t.scrollIntoView)t.scrollIntoView({block:'center',behavior:'smooth'})}
+function setTime(t){at.value=((at.value||'').slice(0,10)||ds())+'T'+t;paint()}
+function paint(){var d=(at.value||'').slice(0,10),cur=(at.value||'').slice(11,16),list=BUSY.filter(function(x){return x[0].slice(0,10)==d}),near=[];
+document.querySelectorAll('[data-t]').forEach(function(b){var t=b.getAttribute('data-t'),bad=list.some(function(x){return Math.abs(mins(x[0].slice(11))-mins(t))<30});b.style.background=bad?'#b3261e':(cur==t?'#25a244':'#8a8a8a')});
+var g=document.getElementById('gun');
+if(d){g.style.display='block';g.innerHTML='<b>'+d.split('-').reverse().join('.')+' günü randevuları</b><br>'+(list.length?list.map(function(x){return x[0].slice(11)+' · '+esc(x[1])}).join('<br>'):'<small>Bu gün henüz randevu yok.</small>')}else g.style.display='none';
+if(cur)near=list.filter(function(x){return Math.abs(mins(x[0].slice(11))-mins(cur))<30});
+document.getElementById('uyari').innerHTML=near.length?'Dikkat: bu saate yakın randevu var: '+near.map(function(x){return x[0].slice(11)+' '+esc(x[1])}).join(', '):'';
+drawMini()}
+function drawMini(){if(mY===undefined){var b=(at.value||ds()).slice(0,10).split('-');mY=+b[0];mM=+b[1]-1}
+var first=new Date(mY,mM,1),start=(first.getDay()+6)%7,days=new Date(mY,mM+1,0).getDate(),cs=(at.value||'').slice(0,10),cnt={};
+BUSY.forEach(function(x){var k=x[0].slice(0,10);cnt[k]=(cnt[k]||0)+1});
+var h='<div class=row style=margin-bottom:6px><button type=button class=x data-mv="-1" style="flex:0 0 52px">&larr;</button><b style=text-align:center>'+AYLAR[mM]+' '+mY+'</b><button type=button class=x data-mv="1" style="flex:0 0 52px">&rarr;</button></div><table style=table-layout:fixed><tr>';
+['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].forEach(function(n){h+='<th style=text-align:center;padding:2px>'+n+'</th>'});h+='</tr><tr>';
+for(var i=0;i<start;i++)h+='<td></td>';
+for(var d=1;d<=days;d++){var k=mY+'-'+pad(mM+1)+'-'+pad(d),on=(k==cs);
+h+='<td style="padding:2px"><button type=button data-date="'+k+'" style="width:100%;min-height:46px;padding:2px;background:'+(on?'#25a244':(k==ds()?'#e8f3ed':'#fff'))+';color:'+(on?'#fff':'#222')+';border:1px solid #ddd;line-height:1.1;display:block">'+d+'<br><small style="color:'+(on?'#fff':'#25a244')+'">'+(cnt[k]?cnt[k]:'&nbsp;')+'</small></button></td>';
+if((start+d)%7==0&&d<days)h+='</tr><tr>'}
+mini.innerHTML=h+'</tr></table><small>Gün altındaki sayı = o günkü randevu sayısı.</small>'}
+document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-date],[data-t],[data-mv]'):null;if(!b)return;
+if(b.hasAttribute('data-date'))setDate(b.getAttribute('data-date'));
+else if(b.hasAttribute('data-t'))setTime(b.getAttribute('data-t'));
+else{mM+= +b.getAttribute('data-mv');if(mM<0){mM=11;mY--}if(mM>11){mM=0;mY++}drawMini()}});
+at.addEventListener('input',function(){mY=undefined;paint()});
+hq.addEventListener('input',function(){var q=hq.value.toLowerCase(),keep=sel.value,h='<option value="">— yeni hasta —</option>',n=0,last='';
+ALL.forEach(function(p){if(!q||p[1].toLowerCase().indexOf(q)>-1){h+='<option value="'+p[0]+'">'+esc(p[1])+'</option>';n++;last=p[0]}});
+sel.innerHTML=h;if(q&&n==1)sel.value=last;else if(keep)sel.value=keep});
+paint();
+})();"""
+
+@app.route('/panel/app.js')
+def appjs():
+    return Response(APPJS, content_type='application/javascript; charset=utf-8', headers={'Cache-Control': 'no-cache'})
 
 @app.route('/panel/manifest.json')
 def manifest():
@@ -373,40 +419,15 @@ def yeni_form(v=None, err=''):
 <b>Kayıtlı hasta</b><input id=hq placeholder="Ada veya telefona göre ara" autocomplete=off><select name=pid id=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}{% if sec==p.id|string %} selected{% endif %}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
 <div class=row><span>Yeni hasta adı<input name=name value="{{v.get('name','')}}"></span><span>Telefon<input name=phone placeholder="05xx xxx xx xx" inputmode=tel value="{{v.get('phone','')}}"></span></div>
 <label><input type=checkbox name=consent{% if v.get('consent') %} checked{% endif %}> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label>
-<p><b>Takvimden gün seçin</b><div id=mini></div>
-<p><b>Gün</b><div class=row style=gap:6px>{% for d, l in gunler %}<button type=button class=x style="flex:0 0 auto;padding:8px 10px" onclick="setDate('{{d}}')">{{l}}</button>{% endfor %}</div>
+<p><b>1) Takvimden günü seçin</b><div class=row style=gap:6px><button type=button class=x data-date="{{gunler[0][0]}}" style="flex:0 0 auto">Bugün</button><button type=button class=x data-date="{{gunler[1][0]}}" style="flex:0 0 auto">Yarın</button></div><div id=mini></div>
 <div id=gun class=c style="background:#f5f6f4;box-shadow:none;display:none"></div>
-<p><b>Saat</b> <small>(kırmızı = o saate yakın başka randevu var)</small><div class=row style=gap:6px>{% for t in saatler %}<button type=button data-t={{t}} class=x style="flex:0 0 auto;padding:8px 10px" onclick="setTime('{{t}}')">{{t}}</button>{% endfor %}</div>
+<p><b>2) Saati seçin</b> <small>(kırmızı = o saate yakın başka randevu var)</small><div class=row style=gap:6px>{% for t in saatler %}<button type=button data-t={{t}} class=x style="flex:0 0 auto;padding:8px 10px">{{t}}</button>{% endfor %}</div>
 <div id=uyari style="color:#b3261e;font-weight:bold;margin:6px 0"></div>
 <div class=row><span>Tarih ve saat<input type=datetime-local name=at id=at required value="{{v.get('at') or request.args.at or ''}}"></span><span>Kontrol / arama tarihi (isteğe bağlı)<input type=date name=followup value="{{v.get('followup','')}}"></span></div>
 <div class=row><span>Tekrar<select name=tekrar>{% for k, l in [('0','Tekrarlama'),('7','Her hafta'),('14','İki haftada bir'),('28','Dört haftada bir')] %}<option value={{k}}{% if v.get('tekrar')==k %} selected{% endif %}>{{l}}</option>{% endfor %}</select></span><span>Toplam kaç randevu<select name=adet>{% for n in range(2,13) %}<option value={{n}}{% if (v.get('adet') or '4')==n|string %} selected{% endif %}>{{n}}</option>{% endfor %}</select></span></div>
 Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200 value="{{v.get('note','')}}">
 <button style="width:100%;padding:14px;font-size:18px">Kaydet</button></form>
-<script>var BUSY={{busy|tojson}},ALL={{ps_js|tojson}};var at=document.getElementById('at'),sel=document.getElementById('pid'),hq=document.getElementById('hq'),mini=document.getElementById('mini');
-var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],mY,mM;
-function pad(n){return(n<10?'0':'')+n}function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}function ds(){return iso(new Date())}
-function mins(t){return +t.slice(0,2)*60+ +t.slice(3,5)}
-function setDate(d){at.value=d+'T'+((at.value||'').slice(11,16)||'10:00');paint()}
-function setTime(t){at.value=((at.value||'').slice(0,10)||ds())+'T'+t;paint()}
-function paint(){var d=(at.value||'').slice(0,10),cur=(at.value||'').slice(11,16),list=BUSY.filter(function(x){return x[0].slice(0,10)==d}),near=[];
-document.querySelectorAll('[data-t]').forEach(function(b){var t=b.dataset.t,bad=list.some(function(x){return Math.abs(mins(x[0].slice(11))-mins(t))<30});b.style.background=bad?'#b3261e':(cur==t?'#25a244':'#999')});
-var g=document.getElementById('gun');if(d){g.style.display='block';g.innerHTML='<b>'+d.split('-').reverse().join('.')+' günü randevuları</b><br>'+(list.length?list.map(function(x){return x[0].slice(11)+' · '+x[1].replace(/</g,'&lt;')}).join('<br>'):'<small>Bu gün henüz randevu yok.</small>')}else g.style.display='none';
-if(cur)near=list.filter(function(x){return Math.abs(mins(x[0].slice(11))-mins(cur))<30});
-document.getElementById('uyari').innerHTML=near.length?'Dikkat: bu saate yakın randevu var: '+near.map(function(x){return x[0].slice(11)+' '+x[1].replace(/</g,'&lt;')}).join(', '):'';
-drawMini()}
-function drawMini(){if(mY===undefined){var b=(at.value||ds()).slice(0,10).split('-');mY=+b[0];mM=+b[1]-1}
-var first=new Date(mY,mM,1),start=(first.getDay()+6)%7,days=new Date(mY,mM+1,0).getDate(),sel=(at.value||'').slice(0,10),cnt={};BUSY.forEach(function(x){var k=x[0].slice(0,10);cnt[k]=(cnt[k]||0)+1});
-var h='<div class=row style=margin-bottom:6px><button type=button class=x onclick="mv(-1)" style="flex:0 0 52px">&larr;</button><b style=text-align:center>'+AYLAR[mM]+' '+mY+'</b><button type=button class=x onclick="mv(1)" style="flex:0 0 52px">&rarr;</button></div><table style=table-layout:fixed><tr>';
-['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].forEach(function(n){h+='<th style=text-align:center;padding:2px>'+n+'</th>'});h+='</tr><tr>';
-for(var i=0;i<start;i++)h+='<td></td>';
-for(var d=1;d<=days;d++){var k=mY+'-'+pad(mM+1)+'-'+pad(d),bg=k==sel?'#25a244;color:#fff':(k==ds()?'#e8f3ed':'#fff');
-h+='<td style="padding:2px"><button type=button onclick="setDate(\\''+k+'\\')" style="width:100%;min-height:46px;padding:2px;background:'+bg+';color:'+(k==sel?'#fff':'#222')+';border:1px solid #ddd;line-height:1.1;display:block">'+d+'<br><small style="color:'+(k==sel?'#fff':'#25a244')+'">'+(cnt[k]?cnt[k]:'&nbsp;')+'</small></button></td>';
-if((start+d)%7==0&&d<days)h+='</tr><tr>'}
-mini.innerHTML=h+'</tr></table><small>Gün altındaki sayı = o günkü randevu sayısı.</small>'}
-function mv(n){mM+=n;if(mM<0){mM=11;mY--}if(mM>11){mM=0;mY++}drawMini()}
-at.addEventListener('input',function(){mY=undefined;paint()});paint();
-hq.addEventListener('input',function(){var q=hq.value.toLowerCase(),keep=sel.value,h='<option value="">— yeni hasta —</option>',n=0,last='';ALL.forEach(function(p){if(!q||p[1].toLowerCase().indexOf(q)>-1){h+='<option value="'+p[0]+'">'+p[1].replace(/</g,'&lt;')+'</option>';n++;last=p[0]}});sel.innerHTML=h;if(q&&n==1)sel.value=last;else if(keep)sel.value=keep})
-</script>""", ps=ps, gunler=gunler, saatler=saatler, busy=busy, ps_js=[[p['id'], '%s · %s' % (p['name'], p['phone'])] for p in ps], v=v, err=err, sec=sec)
+<script type="application/json" id=veri>{{ {"busy": busy, "ps": ps_js}|tojson }}</script>""", ps=ps, gunler=gunler, saatler=saatler, busy=busy, ps_js=[[p['id'], '%s · %s' % (p['name'], p['phone'])] for p in ps], v=v, err=err, sec=sec)
 
 @app.route('/panel/yeni', methods=['GET', 'POST'])
 @login_required
@@ -573,7 +594,7 @@ def sirayla():
     if k >= len(rows): k = 0
     return page("""<div class=c><b>Hatırlatmalar, sırayla</b><br><small>WhatsApp açılır, mesajı gönderirsiniz, bu sayfa otomatik sıradakine geçer.</small></div>
 {% if rows %}{% set a = rows[k] %}<div class=c style="font-size:18px"><small>{{k+1}} / {{rows|length}}</small><br><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone}}</small>
-<form method=post action=/panel/adim/{{a.id}}/hatirlat target=_blank onsubmit="setTimeout(function(){location.href='/panel/sirayla'},1500)" style=margin-top:12px><input type=hidden name=t value={{csrf()}}>
+<form method=post action=/panel/adim/{{a.id}}/hatirlat target=_blank data-sonra="/panel/sirayla" style=margin-top:12px><input type=hidden name=t value={{csrf()}}>
 <button class=g style="width:100%;padding:16px;font-size:20px">WhatsApp'ta gönder, sıradakine geç</button></form>
 {% if rows|length > 1 %}<a class="b x" href="/panel/sirayla?k={{k+1}}" style="display:block;text-align:center;margin-top:10px">Bunu atla</a>{% endif %}</div>
 {% else %}<div class=c>Bekleyen hatırlatma yok.</div>{% endif %}""", rows=rows, k=k)
