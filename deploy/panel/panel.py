@@ -204,6 +204,7 @@ if(b.hasAttribute('data-date'))setDate(b.getAttribute('data-date'));
 else if(b.hasAttribute('data-t'))setTime(b.getAttribute('data-t'));
 else{mM+= +b.getAttribute('data-mv');if(mM<0){mM=11;mY--}if(mM>11){mM=0;mY++}drawMini()}});
 at.addEventListener('input',function(){mY=undefined;paint()});
+var tk=document.querySelector('select[name=tekrar]');if(tk)tk.addEventListener('change',function(){document.getElementById('adetbox').style.display=tk.value=='0'?'none':''});
 hq.addEventListener('input',function(){var q=hq.value.toLowerCase(),keep=sel.value,h='<option value="">— yeni hasta —</option>',n=0,last='';
 ALL.forEach(function(p){if(!q||p[1].toLowerCase().indexOf(q)>-1){h+='<option value="'+p[0]+'">'+esc(p[1])+'</option>';n++;last=p[0]}});
 sel.innerHTML=h;if(q&&n==1)sel.value=last;else if(keep)sel.value=keep});
@@ -424,7 +425,7 @@ def yeni_form(v=None, err=''):
 <p><b>2) Saati seçin</b> <small>(kırmızı = o saate yakın başka randevu var)</small><div class=row style=gap:6px>{% for t in saatler %}<button type=button data-t={{t}} class=x style="flex:0 0 auto;padding:8px 10px">{{t}}</button>{% endfor %}</div>
 <div id=uyari style="color:#b3261e;font-weight:bold;margin:6px 0"></div>
 <div class=row><span>Tarih ve saat<input type=datetime-local name=at id=at required value="{{v.get('at') or request.args.at or ''}}"></span><span>Kontrol / arama tarihi (isteğe bağlı)<input type=date name=followup value="{{v.get('followup','')}}"></span></div>
-<div class=row><span>Tekrar<select name=tekrar>{% for k, l in [('0','Tekrarlama'),('7','Her hafta'),('14','İki haftada bir'),('28','Dört haftada bir')] %}<option value={{k}}{% if v.get('tekrar')==k %} selected{% endif %}>{{l}}</option>{% endfor %}</select></span><span>Toplam kaç randevu<select name=adet>{% for n in range(2,13) %}<option value={{n}}{% if (v.get('adet') or '4')==n|string %} selected{% endif %}>{{n}}</option>{% endfor %}</select></span></div>
+<div class=row><span>Tekrar<select name=tekrar>{% for k, l in [('0','Tekrar yok'),('7','Her hafta'),('14','İki haftada bir'),('28','Dört haftada bir')] %}<option value={{k}}{% if v.get('tekrar')==k %} selected{% endif %}>{{l}}</option>{% endfor %}</select></span><span id=adetbox{% if (v.get('tekrar') or '0')=='0' %} style=display:none{% endif %}>Toplam kaç randevu (bu dahil)<select name=adet>{% for n in range(2,13) %}<option value={{n}}{% if (v.get('adet') or '4')==n|string %} selected{% endif %}>{{n}}</option>{% endfor %}</select></span></div>
 Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200 value="{{v.get('note','')}}">
 <button style="width:100%;padding:14px;font-size:18px">Kaydet</button></form>
 <script type="application/json" id=veri>{{ {"busy": busy, "ps": ps_js}|tojson }}</script>""", ps=ps, gunler=gunler, saatler=saatler, busy=busy, ps_js=[[p['id'], '%s · %s' % (p['name'], p['phone'])] for p in ps], v=v, err=err, sec=sec)
