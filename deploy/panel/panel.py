@@ -114,6 +114,16 @@ HAZIR = [('Adres ve harita', lambda n: 'Merhaba %s, adresimiz: %s\nHarita: %s\n%
          ('Yeni randevu planlayalım', lambda n: 'Merhaba %s, yeni bir randevu planlamak isterseniz uygun gün ve saati yazabilirsiniz.\n%s' % (n, imza())),
          ('Merhaba', lambda n: 'Merhaba %s,\n%s' % (n, imza()))]
 
+RENK = {'fussmedikal': '#1e6fd9', 'didem': '#8e44ad', 'gizem': '#d81b60'}
+KISA = [('fussmedikal', 'FussMedikal'), ('didem', 'Didem'), ('gizem', 'Gizem')]
+def renk(n): return RENK.get((n or '').split(',')[0].strip().lower(), '#777777')
+def acik(n): return renk(n) + '1f'
+def legend():
+    from markupsafe import Markup
+    return Markup('<div class=c style="padding:8px 12px"><small>Randevuyu ekleyen:</small> ' + ' '.join(
+        '<span style="display:inline-block;margin:2px 4px;padding:3px 12px;border-radius:12px;background:%s;color:#fff;font-size:14px">%s</span>' % (RENK[k], l) for k, l in KISA) + '</div>')
+app.jinja_env.globals.update(renk=renk, acik=acik, legend=legend)
+
 def step(a):
     """Randevunun siradaki adimi: None | ('durum',) | ('kontrol',) | ('wa', tur, etiket)"""
     try: at = _dt(a['at'])
@@ -185,9 +195,9 @@ function setTime(t){at.value=((at.value||'').slice(0,10)||ds())+'T'+t;paint()}
 function paint(){var d=(at.value||'').slice(0,10),cur=(at.value||'').slice(11,16),list=BUSY.filter(function(x){return x[0].slice(0,10)==d}),near=[];
 document.querySelectorAll('[data-t]').forEach(function(b){var t=b.getAttribute('data-t'),bad=list.some(function(x){return Math.abs(mins(x[0].slice(11))-mins(t))<30});b.style.background=bad?'#d98a00':(cur==t?'#25a244':'#8a8a8a')});
 var g=document.getElementById('gun');
-if(d){g.style.display='block';g.innerHTML='<b>'+d.split('-').reverse().join('.')+' günü randevuları</b><br>'+(list.length?list.map(function(x){return x[0].slice(11)+' · '+esc(x[1])}).join('<br>'):'<small>Bu gün henüz randevu yok.</small>')}else g.style.display='none';
+if(d){g.style.display='block';g.innerHTML='<b>'+d.split('-').reverse().join('.')+' günü randevuları</b><br>'+(list.length?list.map(function(x){return '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+x[2]+';margin-right:6px"></span>'+x[0].slice(11)+' · '+esc(x[1])+' <small style="color:'+x[2]+'">('+esc(x[3])+')</small>'}).join('<br>'):'<small>Bu gün henüz randevu yok.</small>')}else g.style.display='none';
 if(cur)near=list.filter(function(x){return Math.abs(mins(x[0].slice(11))-mins(cur))<30});
-document.getElementById('uyari').innerHTML=near.length?'Bu saatte başka randevu da var (yine de kaydedebilirsiniz): '+near.map(function(x){return x[0].slice(11)+' '+esc(x[1])}).join(', '):'';
+document.getElementById('uyari').innerHTML=near.length?'Bu saatte başka randevu da var (yine de kaydedebilirsiniz): '+near.map(function(x){return x[0].slice(11)+' '+esc(x[1])+' ('+esc(x[3])+')'}).join(', '):'';
 drawMini()}
 function drawMini(){if(mY===undefined){var b=(at.value||ds()).slice(0,10).split('-');mY=+b[0];mM=+b[1]-1}
 var first=new Date(mY,mM,1),start=(first.getDay()+6)%7,days=new Date(mY,mM+1,0).getDate(),cs=(at.value||'').slice(0,10),cnt={};
@@ -278,9 +288,9 @@ def home():
 <a class="b {{'g' if sayi.hat else 'x'}}" href=/panel/sirayla>Hatırlatılacak: {{sayi.hat}}</a>
 <a class="b {{'g' if sayi.gel else 'x'}}" href=/panel/gelmeyenler>Gelmeyene yazılacak: {{sayi.gel}}</a>
 <a class="b {{'g' if sayi.ara else 'x'}}" href=/panel/ara>Aranacak / kontrol: {{sayi.ara}}</a></div></div>
-<div class=c><div class=row><a class="b {{'g' if sek=='yaklasan' else 'x'}}" href="/panel/?g=yaklasan">Yaklaşan</a><a class="b {{'g' if sek=='gecmis' else 'x'}}" href="/panel/?g=gecmis">Geçmiş</a><a class="b {{'g' if sek=='hepsi' else 'x'}}" href="/panel/?g=hepsi">Hepsi</a></div>
-<form class=row style=margin-top:8px><input type=hidden name=g value={{sek}}><input name=q value="{{aq}}" placeholder="Hasta adı / telefon ara"><button>Ara</button></form></div>{% for a in rows %}<div class=c><div class=row><span><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone}}</small>
-<br><small>{{a.status}}{% if a.note %} · {{a.note}}{% endif %}{% if a.viewers %} · ekleyen: {{a.viewers}}{% endif %}</small>
+{{ legend() }}<div class=c><div class=row><a class="b {{'g' if sek=='yaklasan' else 'x'}}" href="/panel/?g=yaklasan">Yaklaşan</a><a class="b {{'g' if sek=='gecmis' else 'x'}}" href="/panel/?g=gecmis">Geçmiş</a><a class="b {{'g' if sek=='hepsi' else 'x'}}" href="/panel/?g=hepsi">Hepsi</a></div>
+<form class=row style=margin-top:8px><input type=hidden name=g value={{sek}}><input name=q value="{{aq}}" placeholder="Hasta adı / telefon ara"><button>Ara</button></form></div>{% for a in rows %}<div class=c style="border-left:8px solid {{renk(a.viewers)}}"><div class=row><span><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone}}</small>
+<br><small>{{a.status}}{% if a.note %} · {{a.note}}{% endif %}{% if a.viewers %} · <b style="color:{{renk(a.viewers)}}">ekleyen: {{a.viewers}}</b>{% endif %}</small>
 </span></div>{{ adim(a) }}
 <div class=row style="margin-top:6px"><a class="b x" href="tel:{{a.phone}}">Ara</a><a class="b x" href="/panel/mesaj/{{a.patient_id}}">Mesaj</a><a class="b x" href="/panel/duzenle/{{a.id}}">Düzenle</a>
 {% if a.status=='planlandi' %}<form method=post action=/panel/durum/{{a.id}} style=flex:0><input type=hidden name=t value={{csrf()}}><button name=s value=iptal class=x>İptal</button></form>{% endif %}</div></div>{% else %}<div class=c>Bu görünümde randevu yok.</div>{% endfor %}
@@ -323,9 +333,9 @@ def takvim():
         diger = [r for r in rows if r['id'] not in inside]
         return page("""<div class=c><div class=row><a class="b x" href="/panel/takvim?gun={{(d0-td(1)).isoformat()}}">&larr; Önceki</a><b style=text-align:center>{{d0.strftime('%d.%m.%Y')}} · {{gunad[d0.weekday()]}}</b><a class="b x" href="/panel/takvim?gun={{(d0+td(1)).isoformat()}}">Sonraki &rarr;</a></div>
 <div class=row style=margin-top:8px><a class="b x" href="/panel/takvim?ay={{d0.strftime('%Y-%m')}}">Aylık görünüm</a><a class="b g" href="/panel/yeni?at={{d0.isoformat()}}T10:00">+ Randevu ekle</a></div></div>
-{% if bad %}<div class=c style="background:#fff3e0;color:#8a5200"><b>Bilgi:</b> turuncu işaretli randevular aynı saatte (30 dakikadan yakın) birden fazla. Sorun değil, sadece hatırlatma.</div>{% endif %}
-<div class=c><table>{% for lab, it in slots %}<tr><td style=width:56px><b>{{lab}}</b></td><td>{% for r in it %}<div style="padding:4px 6px;margin:2px 0;border-radius:6px;background:{% if r.id in bad %}#fff3e0{% elif r.status in ('iptal','gelmedi') %}#eee{% else %}#e8f3ed{% endif %}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}}{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · ekleyen: {{r.viewers}}{% endif %}</small></div>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="color:#25a244;text-decoration:none">+ boş</a>{% endfor %}</td></tr>{% endfor %}</table></div>
-{% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:4px 6px;margin:2px 0;border-radius:6px;background:{% if r.id in bad %}#fff3e0{% else %}#e8f3ed{% endif %}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}}</small></div>{% endfor %}</div>{% endif %}""",
+{{ legend() }}{% if bad %}<div class=c style="background:#fff3e0;color:#8a5200"><b>Bilgi:</b> aynı saatte (30 dakikadan yakın) birden fazla randevu var. Sorun değil, sadece hatırlatma.</div>{% endif %}
+<div class=c><table>{% for lab, it in slots %}<tr><td style=width:56px><b>{{lab}}</b></td><td>{% for r in it %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{renk(r.viewers)}};background:{% if r.status in ('iptal','gelmedi') %}#eee{% else %}{{acik(r.viewers)}}{% endif %}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}}{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · <b style="color:{{renk(r.viewers)}}">{{r.viewers}}</b>{% endif %}{% if r.id in bad %} · <b style="color:#b36b00">aynı saatte başka randevu var</b>{% endif %}</small></div>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="color:#25a244;text-decoration:none">+ boş</a>{% endfor %}</td></tr>{% endfor %}</table></div>
+{% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{renk(r.viewers)}};background:{{acik(r.viewers)}}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}} · {{r.viewers}}</small></div>{% endfor %}</div>{% endif %}""",
             d0=d0, slots=slots, diger=diger, bad=bad, td=lambda n: dt.timedelta(days=n), gunad=['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'])
     ay = request.args.get('ay') or today.strftime('%Y-%m')
     try: y, m = map(int, ay.split('-')); first = dt.date(y, m, 1)
@@ -342,7 +352,7 @@ def takvim():
 <div class=c><table style=table-layout:fixed><tr>{% for n in ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'] %}<th style=text-align:center>{{n}}</th>{% endfor %}</tr>
 {% for w in weeks %}<tr>{% for d in w %}{% set c = info.get(d.isoformat()) %}<td style="text-align:center;padding:0;{% if d==today %}background:#e8f3ed;{% endif %}{% if d.month!=m %}opacity:.35;{% endif %}"><a href="/panel/takvim?gun={{d.isoformat()}}" style="display:block;padding:10px 0;color:#222;text-decoration:none">{{d.day}}<br>{% if c %}<small style="{% if c[1] %}color:#b36b00;font-weight:bold{% endif %}">{{c[0]}}{% if c[1] %}*{% endif %}</small>{% else %}<small>&nbsp;</small>{% endif %}</a></td>{% endfor %}</tr>{% endfor %}</table>
 <small>Sayı = o günkü randevu. Turuncu yıldız = o gün aynı saatte birden fazla randevu var.</small></div>
-<div class=c><a class="b g" href="/panel/takvim?gun={{today.isoformat()}}">Bugünün saatleri</a></div>""",
+{{ legend() }}<div class=c><a class="b g" href="/panel/takvim?gun={{today.isoformat()}}">Bugünün saatleri</a></div>""",
         weeks=weeks, info=info, today=today, m=m, y=y, ayad=ayad, prev=prev, nxt=nxt)
 
 @app.route('/panel/durum/<int:i>', methods=['POST'])
@@ -426,14 +436,14 @@ def yeni_form(v=None, err=''):
     today = dt.date.today(); gn = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz']
     gunler = [((today + dt.timedelta(days=k)).isoformat(), 'Bugün' if k == 0 else 'Yarın' if k == 1 else '%s %d' % (gn[(today + dt.timedelta(days=k)).weekday()], (today + dt.timedelta(days=k)).day)) for k in range(8)]
     saatler = ['%02d:%02d' % (h, m) for h in range(SLOT0, SLOT1) for m in (0, 30)]
-    busy = [[r['at'].replace(' ', 'T')[:16], r['name']] for r in d.execute("SELECT a.at,p.name FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status NOT IN ('iptal','gelmedi') AND substr(a.at,1,10)>=? ORDER BY a.at", (today.isoformat(),)).fetchall()]
+    busy = [[r['at'].replace(' ', 'T')[:16], r['name'], renk(r['viewers']), (r['viewers'] or '').split(',')[0]] for r in d.execute("SELECT a.at,p.name,a.viewers FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status NOT IN ('iptal','gelmedi') AND substr(a.at,1,10)>=? ORDER BY a.at", (today.isoformat(),)).fetchall()]
     sec = str(v.get('pid') or request.args.get('pid') or '')
     return page("""{% if err %}<div class=c style="background:#fdecea;color:#b3261e"><b>{{err}}</b><br><small>Girdiğiniz bilgiler aşağıda duruyor, düzeltip tekrar kaydedin.</small></div>{% endif %}
 <form method=post action=/panel/yeni class=c><input type=hidden name=t value={{csrf()}}>
 <b>Hasta</b> <small>(kayıtlıysa adını veya telefonunu yazın, çıkan listeden dokunun)</small><input id=hq placeholder="Ada veya telefona göre ara" autocomplete=off><div id=sonuc></div><div id=secili></div><select name=pid id=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}{% if sec==p.id|string %} selected{% endif %}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
 <div id=yenibox><small>Kayıtlı değilse yeni hasta bilgisini yazın:</small><div class=row><span>Yeni hasta adı<input name=name value="{{v.get('name','')}}"></span><span>Telefon<input name=phone placeholder="05xx xxx xx xx" inputmode=tel value="{{v.get('phone','')}}"></span></div>
 <label><input type=checkbox name=consent{% if v.get('consent') %} checked{% endif %}> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label></div>
-<p><b>1) Takvimden günü seçin</b><div class=row style=gap:6px><button type=button class=x data-date="{{gunler[0][0]}}" style="flex:0 0 auto">Bugün</button><button type=button class=x data-date="{{gunler[1][0]}}" style="flex:0 0 auto">Yarın</button></div><div id=mini><small>Takvim yükleniyor... Görünmezse sayfayı yenileyin (bilgisayarda Ctrl+F5). Yine görünmezse panelin son sürümü sunucuya yüklenmemiş olabilir.</small></div>
+{{ legend() }}<p><b>1) Takvimden günü seçin</b><div class=row style=gap:6px><button type=button class=x data-date="{{gunler[0][0]}}" style="flex:0 0 auto">Bugün</button><button type=button class=x data-date="{{gunler[1][0]}}" style="flex:0 0 auto">Yarın</button></div><div id=mini><small>Takvim yükleniyor... Görünmezse sayfayı yenileyin (bilgisayarda Ctrl+F5). Yine görünmezse panelin son sürümü sunucuya yüklenmemiş olabilir.</small></div>
 <div id=gun class=c style="background:#f5f6f4;box-shadow:none;display:none"></div>
 <p><b>2) Saati seçin</b> <small>(turuncu = bu saatte başka randevu var, yine de verebilirsiniz)</small><div class=row style=gap:6px>{% for t in saatler %}<button type=button data-t={{t}} class=x style="flex:0 0 auto;padding:8px 10px">{{t}}</button>{% endfor %}</div>
 <div id=uyari style="color:#b36b00;font-weight:bold;margin:6px 0"></div>
@@ -572,7 +582,7 @@ def hasta(i):
     return page("""<div class=c><b>{{p.name}}</b> <small>{{p.phone}}</small><br><small>Geldi: {{oz.geldi}} · Gelmedi: {{oz.gelmedi}} · Son ziyaret: {{oz.son or '-'}} · Sıradaki randevu: {{oz.siradaki or '-'}}</small><br><small>Hatırlatma onayı: {{'var' if p.consent else 'işaretli değil'}}</small>
 <div class=row style=margin-top:8px><a class="b g" href="tel:{{p.phone}}">Ara</a><a class="b g" href="/panel/mesaj/{{p.id}}">Mesaj gönder</a><a class="b x" href="/panel/yeni?pid={{p.id}}">Yeni randevu</a><a class="b x" href="/panel/hastaduzenle/{{p.id}}">Bilgiyi düzenle</a></div>
 <form method=post action=/panel/onay/{{p.id}} style=margin-top:8px><input type=hidden name=t value={{csrf()}}><button class=x>Onay durumunu değiştir</button></form></div>
-<div class=c><table><tr><th>Tarih<th>Durum<th>Not<th></tr>{% for a in rows %}<tr><td>{{a.at.replace('T',' ')}}</td><td>{{a.status}}</td><td>{{a.note or ''}}{% if a.followup %} <small>(kontrol: {{a.followup}})</small>{% endif %}</td><td><a href=/panel/duzenle/{{a.id}}>düzenle</a></td></tr>{% endfor %}</table></div>""", p=p, rows=rows, oz=ozet)
+<div class=c><table><tr><th>Tarih<th>Durum<th>Not<th></tr>{% for a in rows %}<tr style="border-left:6px solid {{renk(a.viewers)}}"><td>{{a.at.replace('T',' ')}}<br><small style="color:{{renk(a.viewers)}}">{{a.viewers}}</small></td><td>{{a.status}}</td><td>{{a.note or ''}}{% if a.followup %} <small>(kontrol: {{a.followup}})</small>{% endif %}</td><td><a href=/panel/duzenle/{{a.id}}>düzenle</a></td></tr>{% endfor %}</table></div>""", p=p, rows=rows, oz=ozet)
 
 @app.route('/panel/onay/<int:i>', methods=['POST'])
 @login_required
@@ -618,7 +628,7 @@ def gelmeyenler():
     rows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status='gelmedi' ORDER BY (a.missed IS NOT NULL), a.at DESC LIMIT 60").fetchall()
     rows = [dict(r, step=step(r) if not r['missed'] else None) for r in rows]
     return page(STEP_HTML + """<div class=c><b>Gelmeyenler</b><br><small>Yeni randevu mesajı gönderilmemiş olanlar üstte.</small></div>
-{% for a in rows %}<div class=c><b>{{a.name}}</b> <small>{{a.phone}} · {{a.at.replace('T',' ')}}</small>
+{% for a in rows %}<div class=c style="border-left:8px solid {{renk(a.viewers)}}"><b>{{a.name}}</b> <small>{{a.phone}} · {{a.at.replace('T',' ')}}{% if a.viewers %} · <b style="color:{{renk(a.viewers)}}">{{a.viewers}}</b>{% endif %}</small>
 {% if a.missed %}<br><small>Mesaj yazıldı: {{a.missed}}</small>{% endif %}{{ adim(a) }}
 <div class=row style=margin-top:6px><a class="b x" href="tel:{{a.phone}}">Ara</a><a class="b x" href="/panel/yeni?pid={{a.patient_id}}">Randevu ver</a></div></div>{% else %}<div class=c>Gelmeyen yok.</div>{% endfor %}""", rows=rows)
 
