@@ -11,6 +11,8 @@ from werkzeug.security import generate_password_hash, check_password_hash
 DB = os.environ.get('PANEL_DB', '/var/lib/podolog-panel/panel.db')
 KEY = os.environ.get('PANEL_SECRET_FILE', '/var/lib/podolog-panel/secret')
 CLINIC = 'Podolog E. Didem Aksoy'
+# WhatsApp/SMS mesajlarinin altina giren imza: mesaji hazirlayan kullanici
+IMZA = {'fussmedikal': 'FussMedikal', 'didem': 'Podolog E. Didem Aksoy', 'gizem': 'Podolog Gizem Kurnaz'}
 app = Flask(__name__)
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax',
                   SESSION_COOKIE_SECURE=os.environ.get('PANEL_INSECURE') != '1',
@@ -79,10 +81,14 @@ def phone_wa(p):
     if len(d) == 10: d = '90' + d
     return d
 def wa_link(p, text): return 'https://wa.me/%s?text=%s' % (phone_wa(p), urllib.parse.quote(text))
+def imza():
+    from flask import has_request_context
+    u = (session.get('u') or '').lower() if has_request_context() else ''
+    return IMZA.get(u, CLINIC)
 def reminder_text(name, at):
     d = dt.datetime.strptime(at.replace(' ', 'T')[:16], '%Y-%m-%dT%H:%M')
-    return 'Merhaba %s, %s tarihinde saat %s için %s randevunuzu hatırlatmak isteriz. Gelemeyecekseniz lütfen haber veriniz.' % (
-        name, d.strftime('%d.%m.%Y'), d.strftime('%H:%M'), CLINIC)
+    return 'Merhaba %s, %s tarihinde saat %s için randevunuzu hatırlatmak isteriz. Gelemeyecekseniz lütfen haber veriniz.\n%s' % (
+        name, d.strftime('%d.%m.%Y'), d.strftime('%H:%M'), imza())
 
 BASE = """<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <meta name=robots content="noindex,nofollow"><title>Randevu Paneli</title>
@@ -170,7 +176,7 @@ def durum(i):
     return redirect('/panel/sonraki/%d' % i if s == 'geldi' else '/panel/')
 
 def followup_text(name):
-    return 'Merhaba %s, ziyaretinizden sonra nasıl olduğunuzu sormak istedik. Kontrol için yeni bir randevu planlamak isterseniz bize yazabilirsiniz. %s' % (name, CLINIC)
+    return 'Merhaba %s, ziyaretinizden sonra nasıl olduğunuzu sormak istedik. Kontrol için yeni bir randevu planlamak isterseniz bize yazabilirsiniz.\n%s' % (name, imza())
 
 @app.route('/panel/sonraki/<int:i>')
 @login_required
@@ -324,7 +330,7 @@ def hasta(i):
     return page("""<div class=c><b>{{p.name}}</b> <small>{{p.phone}}</small><br><small>Hatırlatma onayı: {{'var' if p.consent else 'işaretli değil'}}</small>
 <div class=row style=margin-top:8px><a class="b g" href="tel:{{p.phone}}">Ara</a><a class="b g" target=_blank rel=noopener href="{{wa}}">WhatsApp</a><a class="b x" href="/panel/yeni?pid={{p.id}}">Yeni randevu</a><a class="b x" href="/panel/hastaduzenle/{{p.id}}">Bilgiyi düzenle</a></div>
 <form method=post action=/panel/onay/{{p.id}} style=margin-top:8px><input type=hidden name=t value={{csrf()}}><button class=x>Onay durumunu değiştir</button></form></div>
-<div class=c><table><tr><th>Tarih<th>Durum<th>Not<th></tr>{% for a in rows %}<tr><td>{{a.at.replace('T',' ')}}</td><td>{{a.status}}</td><td>{{a.note or ''}}{% if a.followup %} <small>(kontrol: {{a.followup}})</small>{% endif %}</td><td><a href=/panel/duzenle/{{a.id}}>düzenle</a></td></tr>{% endfor %}</table></div>""", p=p, rows=rows, wa=wa_link(p['phone'], 'Merhaba %s, %s' % (p['name'], CLINIC)))
+<div class=c><table><tr><th>Tarih<th>Durum<th>Not<th></tr>{% for a in rows %}<tr><td>{{a.at.replace('T',' ')}}</td><td>{{a.status}}</td><td>{{a.note or ''}}{% if a.followup %} <small>(kontrol: {{a.followup}})</small>{% endif %}</td><td><a href=/panel/duzenle/{{a.id}}>düzenle</a></td></tr>{% endfor %}</table></div>""", p=p, rows=rows, wa=wa_link(p['phone'], 'Merhaba %s,\n%s' % (p['name'], imza())))
 
 @app.route('/panel/onay/<int:i>', methods=['POST'])
 @login_required
@@ -339,7 +345,7 @@ def hatirlat():
                         + vis() + " ORDER BY a.at", (dt.datetime.now().strftime('%Y-%m-%dT%H:%M'), lim)).fetchall()
     items = [dict(r, link=wa_link(r['phone'], reminder_text(r['name'], r['at']))) for r in rows]
     mrows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status='gelmedi' AND a.missed IS NULL ORDER BY a.at DESC LIMIT 30").fetchall()
-    missed = [dict(r, link=wa_link(r['phone'], 'Merhaba %s, %s tarihli randevunuza gelemediniz. Yeni bir randevu planlamak isterseniz bize yazabilirsiniz. %s' % (r['name'], r['at'][:10], CLINIC))) for r in mrows]
+    missed = [dict(r, link=wa_link(r['phone'], 'Merhaba %s, %s tarihli randevunuza gelemediniz. Yeni bir randevu planlamak isterseniz bize yazabilirsiniz.\n%s' % (r['name'], r['at'][:10], imza()))) for r in mrows]
     return page("""<div class=c><b>Önümüzdeki 2 gün: hatırlatma gönderilecekler</b><br><small>WhatsApp'a basınca mesaj hazır açılır, siz gönder'e basarsınız. Sonra "Gönderildi" deyin.</small></div>
 {% for a in items %}<div class=c><div class=row><span><b>{{a.at.replace('T',' ')}}</b> {{a.name}}{% if not a.consent %}<br><small style=color:#b3261e>Onay işaretli değil</small>{% endif %}</span>
 <a class="b g" target=_blank rel=noopener href="{{a.link}}">WhatsApp</a>
