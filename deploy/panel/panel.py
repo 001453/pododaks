@@ -178,6 +178,19 @@ def durum(i):
 def followup_text(name):
     return 'Merhaba %s, ziyaretinizden sonra nasıl olduğunuzu sormak istedik. Kontrol için yeni bir randevu planlamak isterseniz bize yazabilirsiniz.\n%s' % (name, imza())
 
+REVIEW_URL = os.environ.get('REVIEW_URL', '').strip()
+
+def review_text(name):
+    return 'Merhaba %s, bizi tercih ettiğiniz için teşekkür ederiz. Dilerseniz deneyiminizi şu bağlantıdan paylaşabilirsiniz: %s\n%s' % (name, REVIEW_URL, imza())
+
+@app.route('/panel/yorum/<int:i>', methods=['POST'])
+@login_required
+def yorum(i):
+    if not REVIEW_URL: abort(404)
+    a = db().execute('SELECT a.id,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.id=?', (i,)).fetchone() or abort(404)
+    log('yorum istegi gonderildi', i)
+    return redirect(wa_link(a['phone'], review_text(a['name'])))
+
 @app.route('/panel/sonraki/<int:i>')
 @login_required
 def sonraki(i):
@@ -186,7 +199,8 @@ def sonraki(i):
 <form method=post action=/panel/takip/{{a.id}} class=c><input type=hidden name=t value={{csrf()}}>
 <div class=row><button name=gun value=3>3 gün sonra</button><button name=gun value=7>1 hafta sonra</button><button name=gun value=14>2 hafta sonra</button><button name=gun value=30>1 ay sonra</button></div>
 <div class=row style=margin-top:8px><span>Başka tarih<input type=date name=tarih></span><button name=gun value=ozel>Kaydet</button></div>
-<div class=row style=margin-top:8px><button name=gun value=yok class=x>Takip gerekmiyor</button><a class="b g" href="/panel/yeni?pid={{a.patient_id}}">Yeni randevu ver</a></div></form>""", a=a)
+<div class=row style=margin-top:8px><button name=gun value=yok class=x>Takip gerekmiyor</button><a class="b g" href="/panel/yeni?pid={{a.patient_id}}">Yeni randevu ver</a></div></form>
+{% if rv %}<form method=post action=/panel/yorum/{{a.id}} target=_blank class=c><input type=hidden name=t value={{csrf()}}><button class=g>Google yorum isteği gönder (WhatsApp)</button><br><small>Teşekkür mesajı; indirim veya hediye vaadi içermez.</small></form>{% endif %}""", a=a, rv=bool(REVIEW_URL))
 
 @app.route('/panel/takip/<int:i>', methods=['POST'])
 @login_required
