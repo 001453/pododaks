@@ -343,7 +343,9 @@ def takip(i):
     log('takip tarihi: %s' % (f or 'yok'), i); return redirect('/panel/')
 
 def hata(msg):
-    return page("<div class=c style=color:#b3261e>{{m}}<br><br><a class='b x' href=javascript:history.back()>Geri dön</a></div>", m=msg)
+    ref = request.referrer or ''
+    ref = ref if ref.startswith(request.host_url) else '/panel/'
+    return page("<div class=c style=color:#b3261e>{{m}}<br><br><a class='b x' href=\"{{ref}}\">Geri dön</a></div>", m=msg, ref=ref)
 
 def conflicts(at, exclude=0):
     try: t = dt.datetime.strptime(at.replace(' ', 'T')[:16], '%Y-%m-%dT%H:%M')
@@ -354,9 +356,57 @@ def conflicts(at, exclude=0):
 def confirm(action, form, rows):
     return page("""<div class=c><b>Dikkat: bu saate yakın başka randevu var</b><ul>{% for r in rows %}<li>{{r.at.replace('T',' ')}} · {{r.name}}</li>{% endfor %}</ul>
 <form method=post action="{{action}}"><input type=hidden name=t value={{csrf()}}>{% for k,v in form.items() if k!='t' and k!='force' %}<input type=hidden name="{{k}}" value="{{v}}">{% endfor %}<input type=hidden name=force value=1>
-<div class=row><button class=d>Yine de kaydet</button><a class="b x" href=javascript:history.back()>Vazgeç</a></div></form></div>""", rows=rows, action=action, form=form)
+<div class=row><button class=d>Yine de kaydet</button>{% if action=='/panel/yeni' %}<button class=x name=duzelt value=1 formaction=/panel/yeni>Vazgeç, düzelt</button>{% else %}<a class="b x" href="{{action}}">Vazgeç</a>{% endif %}</div></form></div>""", rows=rows, action=action, form=form)
 
 def phone_ok(ph): return len(''.join(c for c in ph if c.isdigit())) >= 10
+
+def yeni_form(v=None, err=''):
+    d = db(); v = v or {}
+    ps = d.execute('SELECT id,name,phone FROM patients ORDER BY name').fetchall()
+    today = dt.date.today(); gn = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz']
+    gunler = [((today + dt.timedelta(days=k)).isoformat(), 'Bugün' if k == 0 else 'Yarın' if k == 1 else '%s %d' % (gn[(today + dt.timedelta(days=k)).weekday()], (today + dt.timedelta(days=k)).day)) for k in range(8)]
+    saatler = ['%02d:%02d' % (h, m) for h in range(SLOT0, SLOT1) for m in (0, 30)]
+    busy = [[r['at'].replace(' ', 'T')[:16], r['name']] for r in d.execute("SELECT a.at,p.name FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status NOT IN ('iptal','gelmedi') AND substr(a.at,1,10)>=? ORDER BY a.at", (today.isoformat(),)).fetchall()]
+    sec = str(v.get('pid') or request.args.get('pid') or '')
+    return page("""{% if err %}<div class=c style="background:#fdecea;color:#b3261e"><b>{{err}}</b><br><small>Girdiğiniz bilgiler aşağıda duruyor, düzeltip tekrar kaydedin.</small></div>{% endif %}
+<form method=post action=/panel/yeni class=c><input type=hidden name=t value={{csrf()}}>
+<b>Kayıtlı hasta</b><input id=hq placeholder="Ada veya telefona göre ara" autocomplete=off><select name=pid id=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}{% if sec==p.id|string %} selected{% endif %}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
+<div class=row><span>Yeni hasta adı<input name=name value="{{v.get('name','')}}"></span><span>Telefon<input name=phone placeholder="05xx xxx xx xx" inputmode=tel value="{{v.get('phone','')}}"></span></div>
+<label><input type=checkbox name=consent{% if v.get('consent') %} checked{% endif %}> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label>
+<p><b>Takvimden gün seçin</b><div id=mini></div>
+<p><b>Gün</b><div class=row style=gap:6px>{% for d, l in gunler %}<button type=button class=x style="flex:0 0 auto;padding:8px 10px" onclick="setDate('{{d}}')">{{l}}</button>{% endfor %}</div>
+<div id=gun class=c style="background:#f5f6f4;box-shadow:none;display:none"></div>
+<p><b>Saat</b> <small>(kırmızı = o saate yakın başka randevu var)</small><div class=row style=gap:6px>{% for t in saatler %}<button type=button data-t={{t}} class=x style="flex:0 0 auto;padding:8px 10px" onclick="setTime('{{t}}')">{{t}}</button>{% endfor %}</div>
+<div id=uyari style="color:#b3261e;font-weight:bold;margin:6px 0"></div>
+<div class=row><span>Tarih ve saat<input type=datetime-local name=at id=at required value="{{v.get('at') or request.args.at or ''}}"></span><span>Kontrol / arama tarihi (isteğe bağlı)<input type=date name=followup value="{{v.get('followup','')}}"></span></div>
+<div class=row><span>Tekrar<select name=tekrar>{% for k, l in [('0','Tekrarlama'),('7','Her hafta'),('14','İki haftada bir'),('28','Dört haftada bir')] %}<option value={{k}}{% if v.get('tekrar')==k %} selected{% endif %}>{{l}}</option>{% endfor %}</select></span><span>Toplam kaç randevu<select name=adet>{% for n in range(2,13) %}<option value={{n}}{% if (v.get('adet') or '4')==n|string %} selected{% endif %}>{{n}}</option>{% endfor %}</select></span></div>
+Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200 value="{{v.get('note','')}}">
+<button style="width:100%;padding:14px;font-size:18px">Kaydet</button></form>
+<script>var BUSY={{busy|tojson}},ALL={{ps_js|tojson}};var at=document.getElementById('at'),sel=document.getElementById('pid'),hq=document.getElementById('hq'),mini=document.getElementById('mini');
+var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],mY,mM;
+function pad(n){return(n<10?'0':'')+n}function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}function ds(){return iso(new Date())}
+function mins(t){return +t.slice(0,2)*60+ +t.slice(3,5)}
+function setDate(d){at.value=d+'T'+((at.value||'').slice(11,16)||'10:00');paint()}
+function setTime(t){at.value=((at.value||'').slice(0,10)||ds())+'T'+t;paint()}
+function paint(){var d=(at.value||'').slice(0,10),cur=(at.value||'').slice(11,16),list=BUSY.filter(function(x){return x[0].slice(0,10)==d}),near=[];
+document.querySelectorAll('[data-t]').forEach(function(b){var t=b.dataset.t,bad=list.some(function(x){return Math.abs(mins(x[0].slice(11))-mins(t))<30});b.style.background=bad?'#b3261e':(cur==t?'#25a244':'#999')});
+var g=document.getElementById('gun');if(d){g.style.display='block';g.innerHTML='<b>'+d.split('-').reverse().join('.')+' günü randevuları</b><br>'+(list.length?list.map(function(x){return x[0].slice(11)+' · '+x[1].replace(/</g,'&lt;')}).join('<br>'):'<small>Bu gün henüz randevu yok.</small>')}else g.style.display='none';
+if(cur)near=list.filter(function(x){return Math.abs(mins(x[0].slice(11))-mins(cur))<30});
+document.getElementById('uyari').innerHTML=near.length?'Dikkat: bu saate yakın randevu var: '+near.map(function(x){return x[0].slice(11)+' '+x[1].replace(/</g,'&lt;')}).join(', '):'';
+drawMini()}
+function drawMini(){if(mY===undefined){var b=(at.value||ds()).slice(0,10).split('-');mY=+b[0];mM=+b[1]-1}
+var first=new Date(mY,mM,1),start=(first.getDay()+6)%7,days=new Date(mY,mM+1,0).getDate(),sel=(at.value||'').slice(0,10),cnt={};BUSY.forEach(function(x){var k=x[0].slice(0,10);cnt[k]=(cnt[k]||0)+1});
+var h='<div class=row style=margin-bottom:6px><button type=button class=x onclick="mv(-1)" style="flex:0 0 52px">&larr;</button><b style=text-align:center>'+AYLAR[mM]+' '+mY+'</b><button type=button class=x onclick="mv(1)" style="flex:0 0 52px">&rarr;</button></div><table style=table-layout:fixed><tr>';
+['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].forEach(function(n){h+='<th style=text-align:center;padding:2px>'+n+'</th>'});h+='</tr><tr>';
+for(var i=0;i<start;i++)h+='<td></td>';
+for(var d=1;d<=days;d++){var k=mY+'-'+pad(mM+1)+'-'+pad(d),bg=k==sel?'#25a244;color:#fff':(k==ds()?'#e8f3ed':'#fff');
+h+='<td style="padding:2px"><button type=button onclick="setDate(\\''+k+'\\')" style="width:100%;min-height:46px;padding:2px;background:'+bg+';color:'+(k==sel?'#fff':'#222')+';border:1px solid #ddd;line-height:1.1;display:block">'+d+'<br><small style="color:'+(k==sel?'#fff':'#25a244')+'">'+(cnt[k]?cnt[k]:'&nbsp;')+'</small></button></td>';
+if((start+d)%7==0&&d<days)h+='</tr><tr>'}
+mini.innerHTML=h+'</tr></table><small>Gün altındaki sayı = o günkü randevu sayısı.</small>'}
+function mv(n){mM+=n;if(mM<0){mM=11;mY--}if(mM>11){mM=0;mY++}drawMini()}
+at.addEventListener('input',function(){mY=undefined;paint()});paint();
+hq.addEventListener('input',function(){var q=hq.value.toLowerCase(),keep=sel.value,h='<option value="">— yeni hasta —</option>',n=0,last='';ALL.forEach(function(p){if(!q||p[1].toLowerCase().indexOf(q)>-1){h+='<option value="'+p[0]+'">'+p[1].replace(/</g,'&lt;')+'</option>';n++;last=p[0]}});sel.innerHTML=h;if(q&&n==1)sel.value=last;else if(keep)sel.value=keep})
+</script>""", ps=ps, gunler=gunler, saatler=saatler, busy=busy, ps_js=[[p['id'], '%s · %s' % (p['name'], p['phone'])] for p in ps], v=v, err=err, sec=sec)
 
 @app.route('/panel/yeni', methods=['GET', 'POST'])
 @login_required
@@ -364,14 +414,16 @@ def yeni():
     d = db()
     if request.method == 'POST':
         f = request.form; pid = f.get('pid')
+        if f.get('duzelt'): return yeni_form(f)
         try: base = dt.datetime.strptime(f.get('at', ''), '%Y-%m-%dT%H:%M')
-        except ValueError: return hata('Tarih ve saat geçersiz.')
+        except ValueError: return yeni_form(f, 'Tarih ve saat seçilmemiş veya geçersiz.')
         try: gap = int(f.get('tekrar') or 0); adet = int(f.get('adet') or 1)
-        except ValueError: return hata('Tekrar bilgisi geçersiz.')
-        if gap not in (0, 7, 14, 28) or not 1 <= adet <= 12: return hata('Tekrar bilgisi geçersiz.')
+        except ValueError: return yeni_form(f, 'Tekrar bilgisi geçersiz.')
+        if gap not in (0, 7, 14, 28) or not 1 <= adet <= 12: return yeni_form(f, 'Tekrar bilgisi geçersiz.')
         ats = [(base + dt.timedelta(days=gap * k)).strftime('%Y-%m-%dT%H:%M') for k in range(adet if gap else 1)]
         if not pid:
-            if not f.get('name', '').strip() or not phone_ok(f.get('phone', '')): return hata('Hasta adı ve geçerli bir telefon numarası (en az 10 rakam) yazın.')
+            if not f.get('name', '').strip(): return yeni_form(f, 'Hasta adı yazılmamış.')
+            if not phone_ok(f.get('phone', '')): return yeni_form(f, 'Telefon numarası geçersiz. En az 10 rakam yazın, örnek: 0532 123 45 67.')
             mevcut = [r for r in d.execute('SELECT id,phone FROM patients').fetchall() if phone_wa(r['phone']) == phone_wa(f['phone'])]
             if mevcut: pid = mevcut[0]['id']  # ayni telefon: ikinci kayit acilmaz
         if not f.get('force'):
@@ -389,29 +441,7 @@ def yeni():
         ad = d.execute('SELECT name FROM patients WHERE id=?', (pid,)).fetchone()['name']
         log('randevu eklendi: %s %s%s' % (ad, ats[0].replace('T', ' '), (' (+%d tekrar, %d günde bir)' % (len(ats) - 1, gap)) if len(ats) > 1 else ''))
         return redirect('/panel/kaydedildi/%d' % ids[0])
-    ps = d.execute('SELECT id,name,phone FROM patients ORDER BY name').fetchall()
-    today = dt.date.today(); gn = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz']
-    gunler = [((today + dt.timedelta(days=k)).isoformat(), 'Bugün' if k == 0 else 'Yarın' if k == 1 else '%s %d' % (gn[(today + dt.timedelta(days=k)).weekday()], (today + dt.timedelta(days=k)).day)) for k in range(8)]
-    saatler = ['%02d:%02d' % (h, m) for h in range(SLOT0, SLOT1) for m in (0, 30)]
-    busy = [r[0].replace(' ', 'T')[:16] for r in d.execute("SELECT at FROM appts WHERE status NOT IN ('iptal','gelmedi') AND substr(at,1,10)>=?", (today.isoformat(),)).fetchall()]
-    return page("""<form method=post class=c><input type=hidden name=t value={{csrf()}}>
-<b>Kayıtlı hasta</b><input id=hq placeholder="Ada veya telefona göre ara" autocomplete=off><select name=pid id=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}{% if request.args.pid==p.id|string %} selected{% endif %}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
-<div class=row><span>Yeni hasta adı<input name=name></span><span>Telefon<input name=phone placeholder="05xx xxx xx xx" inputmode=tel></span></div>
-<label><input type=checkbox name=consent style=width:auto> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label>
-<p><b>Gün</b><div class=row style=gap:6px>{% for v, l in gunler %}<button type=button class=x style="flex:0 0 auto;padding:8px 10px" onclick="setDate('{{v}}')">{{l}}</button>{% endfor %}</div>
-<p><b>Saat</b> <small>(kırmızı = o saate yakın başka randevu var)</small><div class=row style=gap:6px>{% for t in saatler %}<button type=button data-t={{t}} class=x style="flex:0 0 auto;padding:8px 10px" onclick="setTime('{{t}}')">{{t}}</button>{% endfor %}</div>
-<div class=row><span>Tarih ve saat<input type=datetime-local name=at id=at required value="{{request.args.at or ''}}"></span><span>Kontrol / arama tarihi (isteğe bağlı)<input type=date name=followup></span></div>
-<div class=row><span>Tekrar<select name=tekrar><option value=0>Tekrarlama</option><option value=7>Her hafta</option><option value=14>İki haftada bir</option><option value=28>Dört haftada bir</option></select></span><span>Toplam kaç randevu<select name=adet>{% for n in range(2,13) %}<option value={{n}}{% if n==4 %} selected{% endif %}>{{n}}</option>{% endfor %}</select></span></div>
-Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200>
-<button style="width:100%;padding:14px;font-size:18px">Kaydet</button></form>
-<script>var BUSY={{busy|tojson}},ALL={{ps_js|tojson}};var at=document.getElementById('at'),sel=document.getElementById('pid'),hq=document.getElementById('hq');
-function pad(n){return(n<10?'0':'')+n}function ds(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
-function setDate(d){at.value=d+'T'+((at.value||'').slice(11,16)||'10:00');paint()}
-function setTime(t){at.value=((at.value||'').slice(0,10)||ds())+'T'+t;paint()}
-function paint(){var d=(at.value||'').slice(0,10),cur=(at.value||'').slice(11,16);document.querySelectorAll('[data-t]').forEach(function(b){var t=b.dataset.t,m=+t.slice(0,2)*60+ +t.slice(3),bad=false;BUSY.forEach(function(x){if(x.slice(0,10)==d&&Math.abs(+x.slice(11,13)*60+ +x.slice(14,16)-m)<30)bad=true});b.style.background=bad?'#b3261e':(cur==t?'#25a244':'#999')})}
-at.addEventListener('input',paint);paint();
-hq.addEventListener('input',function(){var q=hq.value.toLowerCase(),keep=sel.value,h='<option value="">— yeni hasta —</option>',n=0,last='';ALL.forEach(function(p){if(!q||p[1].toLowerCase().indexOf(q)>-1){h+='<option value="'+p[0]+'">'+p[1].replace(/</g,'&lt;')+'</option>';n++;last=p[0]}});sel.innerHTML=h;if(q&&n==1)sel.value=last;else if(keep)sel.value=keep})
-</script>""", ps=ps, gunler=gunler, saatler=saatler, busy=busy, ps_js=[[p['id'], '%s · %s' % (p['name'], p['phone'])] for p in ps])
+    return yeni_form()
 
 @app.route('/panel/kaydedildi/<int:i>')
 @login_required
