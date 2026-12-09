@@ -183,11 +183,11 @@ function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function setDate(d){at.value=d+'T'+((at.value||'').slice(11,16)||'10:00');mY=undefined;paint();var t=document.querySelector('[data-t]');if(t&&t.scrollIntoView)t.scrollIntoView({block:'center',behavior:'smooth'})}
 function setTime(t){at.value=((at.value||'').slice(0,10)||ds())+'T'+t;paint()}
 function paint(){var d=(at.value||'').slice(0,10),cur=(at.value||'').slice(11,16),list=BUSY.filter(function(x){return x[0].slice(0,10)==d}),near=[];
-document.querySelectorAll('[data-t]').forEach(function(b){var t=b.getAttribute('data-t'),bad=list.some(function(x){return Math.abs(mins(x[0].slice(11))-mins(t))<30});b.style.background=bad?'#b3261e':(cur==t?'#25a244':'#8a8a8a')});
+document.querySelectorAll('[data-t]').forEach(function(b){var t=b.getAttribute('data-t'),bad=list.some(function(x){return Math.abs(mins(x[0].slice(11))-mins(t))<30});b.style.background=bad?'#d98a00':(cur==t?'#25a244':'#8a8a8a')});
 var g=document.getElementById('gun');
 if(d){g.style.display='block';g.innerHTML='<b>'+d.split('-').reverse().join('.')+' günü randevuları</b><br>'+(list.length?list.map(function(x){return x[0].slice(11)+' · '+esc(x[1])}).join('<br>'):'<small>Bu gün henüz randevu yok.</small>')}else g.style.display='none';
 if(cur)near=list.filter(function(x){return Math.abs(mins(x[0].slice(11))-mins(cur))<30});
-document.getElementById('uyari').innerHTML=near.length?'Dikkat: bu saate yakın randevu var: '+near.map(function(x){return x[0].slice(11)+' '+esc(x[1])}).join(', '):'';
+document.getElementById('uyari').innerHTML=near.length?'Bu saatte başka randevu da var (yine de kaydedebilirsiniz): '+near.map(function(x){return x[0].slice(11)+' '+esc(x[1])}).join(', '):'';
 drawMini()}
 function drawMini(){if(mY===undefined){var b=(at.value||ds()).slice(0,10).split('-');mY=+b[0];mM=+b[1]-1}
 var first=new Date(mY,mM,1),start=(first.getDay()+6)%7,days=new Date(mY,mM+1,0).getDate(),cs=(at.value||'').slice(0,10),cnt={};
@@ -323,9 +323,9 @@ def takvim():
         diger = [r for r in rows if r['id'] not in inside]
         return page("""<div class=c><div class=row><a class="b x" href="/panel/takvim?gun={{(d0-td(1)).isoformat()}}">&larr; Önceki</a><b style=text-align:center>{{d0.strftime('%d.%m.%Y')}} · {{gunad[d0.weekday()]}}</b><a class="b x" href="/panel/takvim?gun={{(d0+td(1)).isoformat()}}">Sonraki &rarr;</a></div>
 <div class=row style=margin-top:8px><a class="b x" href="/panel/takvim?ay={{d0.strftime('%Y-%m')}}">Aylık görünüm</a><a class="b g" href="/panel/yeni?at={{d0.isoformat()}}T10:00">+ Randevu ekle</a></div></div>
-{% if bad %}<div class=c style="background:#fdecea;color:#b3261e"><b>Dikkat:</b> kırmızı işaretli randevular birbirine 30 dakikadan yakın.</div>{% endif %}
-<div class=c><table>{% for lab, it in slots %}<tr><td style=width:56px><b>{{lab}}</b></td><td>{% for r in it %}<div style="padding:4px 6px;margin:2px 0;border-radius:6px;background:{% if r.id in bad %}#fdecea{% elif r.status in ('iptal','gelmedi') %}#eee{% else %}#e8f3ed{% endif %}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}}{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · ekleyen: {{r.viewers}}{% endif %}</small></div>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="color:#25a244;text-decoration:none">+ boş</a>{% endfor %}</td></tr>{% endfor %}</table></div>
-{% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:4px 6px;margin:2px 0;border-radius:6px;background:{% if r.id in bad %}#fdecea{% else %}#e8f3ed{% endif %}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}}</small></div>{% endfor %}</div>{% endif %}""",
+{% if bad %}<div class=c style="background:#fff3e0;color:#8a5200"><b>Bilgi:</b> turuncu işaretli randevular aynı saatte (30 dakikadan yakın) birden fazla. Sorun değil, sadece hatırlatma.</div>{% endif %}
+<div class=c><table>{% for lab, it in slots %}<tr><td style=width:56px><b>{{lab}}</b></td><td>{% for r in it %}<div style="padding:4px 6px;margin:2px 0;border-radius:6px;background:{% if r.id in bad %}#fff3e0{% elif r.status in ('iptal','gelmedi') %}#eee{% else %}#e8f3ed{% endif %}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}}{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · ekleyen: {{r.viewers}}{% endif %}</small></div>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="color:#25a244;text-decoration:none">+ boş</a>{% endfor %}</td></tr>{% endfor %}</table></div>
+{% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:4px 6px;margin:2px 0;border-radius:6px;background:{% if r.id in bad %}#fff3e0{% else %}#e8f3ed{% endif %}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}}</small></div>{% endfor %}</div>{% endif %}""",
             d0=d0, slots=slots, diger=diger, bad=bad, td=lambda n: dt.timedelta(days=n), gunad=['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'])
     ay = request.args.get('ay') or today.strftime('%Y-%m')
     try: y, m = map(int, ay.split('-')); first = dt.date(y, m, 1)
@@ -340,8 +340,8 @@ def takvim():
     ayad = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'][m - 1]
     return page("""<div class=c><div class=row><a class="b x" href="/panel/takvim?ay={{prev}}">&larr;</a><b style=text-align:center>{{ayad}} {{y}}</b><a class="b x" href="/panel/takvim?ay={{nxt}}">&rarr;</a></div></div>
 <div class=c><table style=table-layout:fixed><tr>{% for n in ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'] %}<th style=text-align:center>{{n}}</th>{% endfor %}</tr>
-{% for w in weeks %}<tr>{% for d in w %}{% set c = info.get(d.isoformat()) %}<td style="text-align:center;padding:0;{% if d==today %}background:#e8f3ed;{% endif %}{% if d.month!=m %}opacity:.35;{% endif %}"><a href="/panel/takvim?gun={{d.isoformat()}}" style="display:block;padding:10px 0;color:#222;text-decoration:none">{{d.day}}<br>{% if c %}<small style="{% if c[1] %}color:#b3261e;font-weight:bold{% endif %}">{{c[0]}}{% if c[1] %}!{% endif %}</small>{% else %}<small>&nbsp;</small>{% endif %}</a></td>{% endfor %}</tr>{% endfor %}</table>
-<small>Sayı = o günkü randevu. Kırmızı ünlem = aynı saatte çakışan randevu var.</small></div>
+{% for w in weeks %}<tr>{% for d in w %}{% set c = info.get(d.isoformat()) %}<td style="text-align:center;padding:0;{% if d==today %}background:#e8f3ed;{% endif %}{% if d.month!=m %}opacity:.35;{% endif %}"><a href="/panel/takvim?gun={{d.isoformat()}}" style="display:block;padding:10px 0;color:#222;text-decoration:none">{{d.day}}<br>{% if c %}<small style="{% if c[1] %}color:#b36b00;font-weight:bold{% endif %}">{{c[0]}}{% if c[1] %}*{% endif %}</small>{% else %}<small>&nbsp;</small>{% endif %}</a></td>{% endfor %}</tr>{% endfor %}</table>
+<small>Sayı = o günkü randevu. Turuncu yıldız = o gün aynı saatte birden fazla randevu var.</small></div>
 <div class=c><a class="b g" href="/panel/takvim?gun={{today.isoformat()}}">Bugünün saatleri</a></div>""",
         weeks=weeks, info=info, today=today, m=m, y=y, ayad=ayad, prev=prev, nxt=nxt)
 
@@ -435,8 +435,8 @@ def yeni_form(v=None, err=''):
 <label><input type=checkbox name=consent{% if v.get('consent') %} checked{% endif %}> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label></div>
 <p><b>1) Takvimden günü seçin</b><div class=row style=gap:6px><button type=button class=x data-date="{{gunler[0][0]}}" style="flex:0 0 auto">Bugün</button><button type=button class=x data-date="{{gunler[1][0]}}" style="flex:0 0 auto">Yarın</button></div><div id=mini><small>Takvim yükleniyor... Görünmezse sayfayı yenileyin (bilgisayarda Ctrl+F5). Yine görünmezse panelin son sürümü sunucuya yüklenmemiş olabilir.</small></div>
 <div id=gun class=c style="background:#f5f6f4;box-shadow:none;display:none"></div>
-<p><b>2) Saati seçin</b> <small>(kırmızı = o saate yakın başka randevu var)</small><div class=row style=gap:6px>{% for t in saatler %}<button type=button data-t={{t}} class=x style="flex:0 0 auto;padding:8px 10px">{{t}}</button>{% endfor %}</div>
-<div id=uyari style="color:#b3261e;font-weight:bold;margin:6px 0"></div>
+<p><b>2) Saati seçin</b> <small>(turuncu = bu saatte başka randevu var, yine de verebilirsiniz)</small><div class=row style=gap:6px>{% for t in saatler %}<button type=button data-t={{t}} class=x style="flex:0 0 auto;padding:8px 10px">{{t}}</button>{% endfor %}</div>
+<div id=uyari style="color:#b36b00;font-weight:bold;margin:6px 0"></div>
 <div class=c style="background:#f5f6f4;box-shadow:none"><b>3) Randevu zamanı</b><small> (takvim ve saat düğmeleri bunu doldurur, elle de değiştirebilirsiniz)</small>
 <input type=datetime-local name=at id=at required value="{{v.get('at') or request.args.at or ''}}"></div>
 <div class=c style="background:#f5f6f4;box-shadow:none"><b>Bu hasta düzenli geliyor mu?</b><br><small>Her seferinde yeniden randevu girmemek için seçin. Tek seferlikse dokunmayın.</small>
@@ -467,10 +467,6 @@ def yeni():
             if not phone_ok(f.get('phone', '')): return yeni_form(f, 'Telefon numarası geçersiz. En az 10 rakam yazın, örnek: 0532 123 45 67.')
             mevcut = [r for r in d.execute('SELECT id,phone FROM patients').fetchall() if phone_wa(r['phone']) == phone_wa(f['phone'])]
             if mevcut: pid = mevcut[0]['id']  # ayni telefon: ikinci kayit acilmaz
-        if not f.get('force'):
-            c = []
-            for x in ats: c += conflicts(x)
-            if c: return confirm('/panel/yeni', f, c)
         if not pid:
             pid = d.execute('INSERT INTO patients(name,phone,consent,created) VALUES(?,?,?,?)',
                             (f['name'].strip(), f['phone'].strip(), 1 if f.get('consent') else 0, now())).lastrowid
@@ -506,9 +502,6 @@ def duzenle(i):
         if fu:
             try: dt.date.fromisoformat(fu)
             except ValueError: return hata('Takip tarihi geçersiz.')
-        if st == 'planlandi' and not f.get('force'):
-            c = conflicts(at, i)
-            if c: return confirm('/panel/duzenle/%d' % i, f, c)
         eski = a['at'].replace(' ', 'T')[:16]
         reminded = a['reminded'] if at == eski else None   # tarih degisince hatirlatma yeniden yapilabilir
         missed = a['missed'] if (st == 'gelmedi' and a['status'] == 'gelmedi') else None
