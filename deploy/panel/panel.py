@@ -128,10 +128,14 @@ def rk(a):
 def rka(a): return rk(a) + '1f'
 def legend():
     from markupsafe import Markup
-    return Markup('<div class=c style="padding:8px 12px"><small>Randevuyu ekleyen:</small> ' + ' '.join(
+    return Markup('<div class=c style="padding:8px 12px"><small>Kimin hastası:</small> ' + ' '.join(
         '<span style="display:inline-block;margin:2px 4px;padding:3px 12px;border-radius:12px;background:%s;color:#fff;font-size:14px">%s</span>' % (RENK[k], l) for k, l in KISA) +
         '<span style="display:inline-block;margin:2px 4px;padding:3px 12px;border-radius:12px;background:%s;color:#fff;font-size:14px">Gelmeyen</span><span style="display:inline-block;margin:2px 4px;padding:3px 12px;border-radius:12px;background:%s;color:#222;font-size:14px">Kontrol</span></div>' % (GELMEDI, KONTROL))
 app.jinja_env.globals.update(renk=renk, acik=acik, rk=rk, rka=rka, legend=legend)
+
+def _sahip(d, ad, varsayilan):
+    m = {r['name'].lower(): r['name'] for r in d.execute('SELECT name FROM users').fetchall()}
+    return m.get((ad or '').strip().lower(), varsayilan)
 
 def step(a):
     """Randevunun siradaki adimi: None | ('durum',) | ('kontrol',) | ('wa', tur, etiket)"""
@@ -299,7 +303,7 @@ def home():
 <a class="b {{'g' if sayi.ara else 'x'}}" href=/panel/ara>Aranacak / kontrol: {{sayi.ara}}</a></div></div>
 {{ legend() }}<div class=c><div class=row><a class="b {{'g' if sek=='yaklasan' else 'x'}}" href="/panel/?g=yaklasan">Yaklaşan</a><a class="b {{'g' if sek=='gecmis' else 'x'}}" href="/panel/?g=gecmis">Geçmiş</a><a class="b {{'g' if sek=='hepsi' else 'x'}}" href="/panel/?g=hepsi">Hepsi</a></div>
 <form class=row style=margin-top:8px><input type=hidden name=g value={{sek}}><input name=q value="{{aq}}" placeholder="Hasta adı / telefon ara"><button>Ara</button></form></div>{% for a in rows %}<div class=c style="border-left:8px solid {{rk(a)}}"><div class=row><span><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone}}</small>
-<br><small>{% if a.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{a.status}}{% if a.note %} · {{a.note}}{% endif %}{% if a.viewers %} · <b style="color:{{rk(a)}}">ekleyen: {{a.viewers}}</b>{% endif %}</small>
+<br><small>{% if a.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{a.status}}{% if a.note %} · {{a.note}}{% endif %}{% if a.viewers %} · <b style="color:{{rk(a)}}">hasta: {{a.viewers}}</b>{% endif %}</small>
 </span></div>{{ adim(a) }}
 <div class=row style="margin-top:6px"><a class="b x" href="tel:{{a.phone}}">Ara</a><a class="b x" href="/panel/mesaj/{{a.patient_id}}">Mesaj</a><a class="b x" href="/panel/duzenle/{{a.id}}">Düzenle</a>
 {% if a.status=='planlandi' %}<form method=post action=/panel/durum/{{a.id}} style=flex:0><input type=hidden name=t value={{csrf()}}><button name=s value=iptal class=x>İptal</button></form>{% endif %}</div></div>{% else %}<div class=c>Bu görünümde randevu yok.</div>{% endfor %}
@@ -447,11 +451,15 @@ def yeni_form(v=None, err=''):
     saatler = ['%02d:%02d' % (h, m) for h in range(SLOT0, SLOT1) for m in (0, 30)]
     busy = [[r['at'].replace(' ', 'T')[:16], r['name'], renk(r['viewers']), (r['viewers'] or '').split(',')[0]] for r in d.execute("SELECT a.at,p.name,a.viewers FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status NOT IN ('iptal','gelmedi') AND substr(a.at,1,10)>=? ORDER BY a.at", (today.isoformat(),)).fetchall()]
     sec = str(v.get('pid') or request.args.get('pid') or '')
+    kisiler = [r['name'] for r in d.execute('SELECT name FROM users ORDER BY name').fetchall()]
+    sahip = v.get('sahip') or session.get('u')
     return page("""{% if err %}<div class=c style="background:#fdecea;color:#b3261e"><b>{{err}}</b><br><small>Girdiğiniz bilgiler aşağıda duruyor, düzeltip tekrar kaydedin.</small></div>{% endif %}
 <form method=post action=/panel/yeni class=c><input type=hidden name=t value={{csrf()}}>
 <b>Hasta</b> <small>(kayıtlıysa adını veya telefonunu yazın, çıkan listeden dokunun)</small><input id=hq placeholder="Ada veya telefona göre ara" autocomplete=off><div id=sonuc></div><div id=secili></div><select name=pid id=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}{% if sec==p.id|string %} selected{% endif %}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
 <div id=yenibox><small>Kayıtlı değilse yeni hasta bilgisini yazın:</small><div class=row><span>Yeni hasta adı<input name=name value="{{v.get('name','')}}"></span><span>Telefon<input name=phone placeholder="05xx xxx xx xx" inputmode=tel value="{{v.get('phone','')}}"></span></div>
 <label><input type=checkbox name=consent{% if v.get('consent') %} checked{% endif %}> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label></div>
+<div class=c style="background:#f5f6f4;box-shadow:none"><b>Bu hasta kimin?</b> <small>(renk ve "kimin hastası" bilgisi ona göre olur; başkasının hastasını da ekleyebilirsiniz)</small>
+<select name=sahip>{% for k in kisiler %}<option value="{{k}}"{% if k==sahip %} selected{% endif %}>{{k}}{% if k==session.u %} (ben){% endif %}</option>{% endfor %}</select></div>
 {{ legend() }}<p><b>1) Takvimden günü seçin</b><div class=row style=gap:6px><button type=button class=x data-date="{{gunler[0][0]}}" style="flex:0 0 auto">Bugün</button><button type=button class=x data-date="{{gunler[1][0]}}" style="flex:0 0 auto">Yarın</button></div><div id=mini><small>Takvim yükleniyor... Görünmezse sayfayı yenileyin (bilgisayarda Ctrl+F5). Yine görünmezse panelin son sürümü sunucuya yüklenmemiş olabilir.</small></div>
 <div id=gun class=c style="background:#f5f6f4;box-shadow:none;display:none"></div>
 <p><b>2) Saati seçin</b> <small>(turuncu = bu saatte başka randevu var, yine de verebilirsiniz)</small><div class=row style=gap:6px>{% for t in saatler %}<button type=button data-t={{t}} class=x style="flex:0 0 auto;padding:8px 10px">{{t}}</button>{% endfor %}</div>
@@ -467,7 +475,7 @@ def yeni_form(v=None, err=''):
 <input type=date name=followup value="{{v.get('followup','')}}"></div>
 Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200 value="{{v.get('note','')}}">
 <button style="width:100%;padding:14px;font-size:18px">Kaydet</button></form>
-<script type="application/json" id=veri>{{ {"busy": busy, "ps": ps_js}|tojson }}</script>""", ps=ps, gunler=gunler, saatler=saatler, busy=busy, ps_js=[[p['id'], '%s · %s' % (p['name'], p['phone'])] for p in ps], v=v, err=err, sec=sec)
+<script type="application/json" id=veri>{{ {"busy": busy, "ps": ps_js}|tojson }}</script>""", ps=ps, gunler=gunler, saatler=saatler, busy=busy, ps_js=[[p['id'], '%s · %s' % (p['name'], p['phone'])] for p in ps], v=v, err=err, sec=sec, kisiler=kisiler, sahip=sahip)
 
 @app.route('/panel/yeni', methods=['GET', 'POST'])
 @login_required
@@ -490,13 +498,14 @@ def yeni():
         if not pid:
             pid = d.execute('INSERT INTO patients(name,phone,consent,created) VALUES(?,?,?,?)',
                             (f['name'].strip(), f['phone'].strip(), 1 if f.get('consent') else 0, now())).lastrowid
+        sahip = _sahip(d, f.get('sahip'), session['u'])
         ids = []
         for x in ats:
             ids.append(d.execute('INSERT INTO appts(patient_id,at,viewers,note,followup,created,kontrol) VALUES(?,?,?,?,?,?,?)',
-                      (pid, x, session['u'], f.get('note', '')[:200], f.get('followup') or None, now(), '1' if f.get('kontrol') else None)).lastrowid)
+                      (pid, x, sahip, f.get('note', '')[:200], f.get('followup') or None, now(), '1' if f.get('kontrol') else None)).lastrowid)
         d.commit()
         ad = d.execute('SELECT name FROM patients WHERE id=?', (pid,)).fetchone()['name']
-        log('randevu eklendi: %s %s%s' % (ad, ats[0].replace('T', ' '), (' (+%d tekrar, %d günde bir)' % (len(ats) - 1, gap)) if len(ats) > 1 else ''))
+        log('randevu eklendi: %s %s (hasta: %s)%s' % (ad, ats[0].replace('T', ' '), sahip, (' (+%d tekrar, %d günde bir)' % (len(ats) - 1, gap)) if len(ats) > 1 else ''))
         return redirect('/panel/kaydedildi/%d' % ids[0])
     return yeni_form()
 
@@ -523,22 +532,25 @@ def duzenle(i):
             try: dt.date.fromisoformat(fu)
             except ValueError: return hata('Takip tarihi geçersiz.')
         eski = a['at'].replace(' ', 'T')[:16]
+        sahip = _sahip(d, f.get('sahip'), a['viewers'])
         reminded = a['reminded'] if at == eski else None   # tarih degisince hatirlatma yeniden yapilabilir
         missed = a['missed'] if (st == 'gelmedi' and a['status'] == 'gelmedi') else None
-        d.execute('UPDATE appts SET at=?,status=?,note=?,followup=?,reminded=?,missed=?,onay_gon=?,kontrol=? WHERE id=?', (at, st, f.get('note', '')[:200], fu, reminded, missed, a['onay_gon'] if at == eski else None, '1' if f.get('kontrol') else None, i)); d.commit()
+        d.execute('UPDATE appts SET at=?,status=?,note=?,followup=?,reminded=?,missed=?,onay_gon=?,kontrol=?,viewers=? WHERE id=?', (at, st, f.get('note', '')[:200], fu, reminded, missed, a['onay_gon'] if at == eski else None, '1' if f.get('kontrol') else None, sahip, i)); d.commit()
         ne = []
         if at != eski: ne.append('tarih %s -> %s' % (eski.replace('T', ' '), at.replace('T', ' ')))
         if st != a['status']: ne.append('durum %s -> %s' % (a['status'], st))
+        if sahip != a['viewers']: ne.append('hasta sahibi %s -> %s' % (a['viewers'] or '-', sahip))
         log('randevu duzenlendi: %s' % (', '.join(ne) or 'not/takip'), i)
         return redirect('/panel/hasta/%d' % a['patient_id'])
     return page("""<div class=c><b>{{a.name}}</b> <small>{{a.phone}}</small></div>
 <form method=post class=c><input type=hidden name=t value={{csrf()}}>
 <div class=row><span>Tarih ve saat<input type=datetime-local name=at required value="{{a.at.replace(' ','T')[:16]}}"></span>
 <span>Durum<select name=status>{% for s,l in [('planlandi','Planlandı'),('geldi','Geldi'),('gelmedi','Gelmedi'),('iptal','İptal')] %}<option value={{s}}{% if a.status==s %} selected{% endif %}>{{l}}</option>{% endfor %}</select></span></div>
+<div class=row><span>Bu hasta kimin?<select name=sahip>{% for k in kisiler %}<option value="{{k}}"{% if k==a.viewers %} selected{% endif %}>{{k}}</option>{% endfor %}</select></span></div>
 <label style="display:block;padding:10px;border-radius:8px;background:#fff6d6;margin-bottom:8px"><input type=checkbox name=kontrol value=1{% if a.kontrol=='1' %} checked{% endif %}> <b>Bu bir kontrol randevusu</b> <small>(sarı görünür)</small></label>
 <div class=row><span>Takip (kontrol) tarihi<input type=date name=followup value="{{a.followup or ''}}"></span></div>
 Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200 value="{{a.note or ''}}">
-<small>Tarihi değiştirirseniz hasta için hatırlatma yeniden listeye girer.</small><br><br><button>Kaydet</button></form>""", a=a)
+<small>Tarihi değiştirirseniz hasta için hatırlatma yeniden listeye girer.</small><br><br><button>Kaydet</button></form>""", a=a, kisiler=[r['name'] for r in d.execute('SELECT name FROM users ORDER BY name').fetchall()])
 
 @app.route('/panel/hastaduzenle/<int:i>', methods=['GET', 'POST'])
 @login_required
