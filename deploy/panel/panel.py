@@ -101,7 +101,7 @@ input,select,textarea{font:inherit;padding:8px;border:1px solid #bbb;border-radi
 button,.b{font:inherit;background:#2b4a3f;color:#fff;border:0;border-radius:6px;padding:8px 14px;text-decoration:none;display:inline-block;cursor:pointer}
 .g{background:#25a244}.x{background:#999}.d{background:#b3261e}small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1 1 140px}.row .b,.row button{flex:0 0 auto}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}</style>
-<header><b>Randevu Paneli</b>{% if session.u %}<a href=/panel/>Bugün</a><a href=/panel/yeni>Yeni randevu</a><a href=/panel/hastalar>Hastalar</a><a href=/panel/hatirlat>Hatırlatma</a><a href=/panel/ara>Aranacaklar</a>
+<header><b>Randevu Paneli</b>{% if session.u %}<a href=/panel/>Bugün</a><a href=/panel/yeni>Yeni randevu</a><a href=/panel/takvim>Takvim</a><a href=/panel/hastalar>Hastalar</a><a href=/panel/hatirlat>Hatırlatma</a><a href=/panel/ara>Aranacaklar</a>
 <a href=/panel/kayit>Kim ne yaptı</a><span class=r>{{session.u}} · <a href=/panel/sifre>Şifre</a> · <a href=/panel/cikis>Çıkış</a></span>{% endif %}</header><main>{{body|safe}}</main></html>"""
 def page(tpl, **k):
     from flask import render_template_string as r
@@ -165,6 +165,64 @@ def home():
 <button name=s value=geldi class=g>Geldi</button><button name=s value=gelmedi class=d>Gelmedi</button><button name=s value=iptal class=x>İptal</button></form></div></div>{% else %}<div class=c>Bu görünümde randevu yok.</div>{% endfor %}
 <div class=c><b>Son işlemler</b> <small><a href=/panel/kayit>(tümü)</a></small><table>{% for r in son %}<tr><td><small>{{r.at}}</small></td><td>{{r.who}}</td><td>{{r.what}}</td></tr>{% endfor %}</table></div>""", rows=rows, sayi=sayi, sek=sek, aq=ara_q,
         son=db().execute('SELECT * FROM log WHERE what NOT LIKE ? ORDER BY id DESC LIMIT 6', ('giris%',)).fetchall())
+
+
+def _active_conflicts(rows):
+    """Ayni anda (29 dk icinde) iki aktif randevusu olan randevu id'leri."""
+    pts = []
+    for r in rows:
+        if r['status'] in ('iptal', 'gelmedi'): continue
+        try: pts.append((r['id'], dt.datetime.strptime(r['at'].replace(' ', 'T')[:16], '%Y-%m-%dT%H:%M')))
+        except ValueError: pass
+    bad = set()
+    for i, (a, ta) in enumerate(pts):
+        for b, tb in pts[i + 1:]:
+            if abs((ta - tb).total_seconds()) < 30 * 60: bad.update((a, b))
+    return bad
+
+SLOT0, SLOT1 = 9, 19  # takvim gun gorunumu saat araligi
+
+@app.route('/panel/takvim')
+@login_required
+def takvim():
+    import calendar
+    today = dt.date.today()
+    gun = request.args.get('gun')
+    if gun:
+        try: d0 = dt.date.fromisoformat(gun)
+        except ValueError: abort(400)
+        rows = db().execute("SELECT a.id,a.at,a.status,a.note,a.viewers,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE substr(a.at,1,10)=? ORDER BY a.at", (d0.isoformat(),)).fetchall()
+        bad = _active_conflicts(rows); slots = []
+        for h in range(SLOT0, SLOT1):
+            for m in (0, 30):
+                lab = '%02d:%02d' % (h, m); nxt = '%02d:%02d' % ((h, m + 30) if m == 0 else (h + 1, 0))
+                items = [r for r in rows if lab <= r['at'].replace(' ', 'T')[11:16] < nxt]
+                slots.append((lab, items))
+        inside = {r['id'] for _, it in slots for r in it}
+        diger = [r for r in rows if r['id'] not in inside]
+        return page("""<div class=c><div class=row><a class="b x" href="/panel/takvim?gun={{(d0-td(1)).isoformat()}}">&larr; Önceki</a><b style=text-align:center>{{d0.strftime('%d.%m.%Y')}} · {{gunad[d0.weekday()]}}</b><a class="b x" href="/panel/takvim?gun={{(d0+td(1)).isoformat()}}">Sonraki &rarr;</a></div>
+<div class=row style=margin-top:8px><a class="b x" href="/panel/takvim?ay={{d0.strftime('%Y-%m')}}">Aylık görünüm</a><a class="b g" href="/panel/yeni?at={{d0.isoformat()}}T10:00">+ Randevu ekle</a></div></div>
+{% if bad %}<div class=c style="background:#fdecea;color:#b3261e"><b>Dikkat:</b> kırmızı işaretli randevular birbirine 30 dakikadan yakın.</div>{% endif %}
+<div class=c><table>{% for lab, it in slots %}<tr><td style=width:56px><b>{{lab}}</b></td><td>{% for r in it %}<div style="padding:4px 6px;margin:2px 0;border-radius:6px;background:{% if r.id in bad %}#fdecea{% elif r.status in ('iptal','gelmedi') %}#eee{% else %}#e8f3ed{% endif %}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}}{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · ekleyen: {{r.viewers}}{% endif %}</small></div>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="color:#25a244;text-decoration:none">+ boş</a>{% endfor %}</td></tr>{% endfor %}</table></div>
+{% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:4px 6px;margin:2px 0;border-radius:6px;background:{% if r.id in bad %}#fdecea{% else %}#e8f3ed{% endif %}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}}</small></div>{% endfor %}</div>{% endif %}""",
+            d0=d0, slots=slots, diger=diger, bad=bad, td=lambda n: dt.timedelta(days=n), gunad=['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'])
+    ay = request.args.get('ay') or today.strftime('%Y-%m')
+    try: y, m = map(int, ay.split('-')); first = dt.date(y, m, 1)
+    except ValueError: abort(400)
+    last = dt.date(y + (m == 12), m % 12 + 1, 1)
+    rows = db().execute("SELECT a.id,a.at,a.status FROM appts a WHERE substr(a.at,1,10)>=? AND substr(a.at,1,10)<? ORDER BY a.at", (first.isoformat(), last.isoformat())).fetchall()
+    bygun = {}
+    for r in rows: bygun.setdefault(r['at'][:10], []).append(r)
+    info = {k: (sum(1 for r in v if r['status'] not in ('iptal', 'gelmedi')), bool(_active_conflicts(v))) for k, v in bygun.items()}
+    weeks = calendar.Calendar(0).monthdatescalendar(y, m)
+    prev = (first - dt.timedelta(days=1)).strftime('%Y-%m'); nxt = last.strftime('%Y-%m')
+    ayad = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'][m - 1]
+    return page("""<div class=c><div class=row><a class="b x" href="/panel/takvim?ay={{prev}}">&larr;</a><b style=text-align:center>{{ayad}} {{y}}</b><a class="b x" href="/panel/takvim?ay={{nxt}}">&rarr;</a></div></div>
+<div class=c><table style=table-layout:fixed><tr>{% for n in ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'] %}<th style=text-align:center>{{n}}</th>{% endfor %}</tr>
+{% for w in weeks %}<tr>{% for d in w %}{% set c = info.get(d.isoformat()) %}<td style="text-align:center;padding:0;{% if d==today %}background:#e8f3ed;{% endif %}{% if d.month!=m %}opacity:.35;{% endif %}"><a href="/panel/takvim?gun={{d.isoformat()}}" style="display:block;padding:10px 0;color:#222;text-decoration:none">{{d.day}}<br>{% if c %}<small style="{% if c[1] %}color:#b3261e;font-weight:bold{% endif %}">{{c[0]}}{% if c[1] %}!{% endif %}</small>{% else %}<small>&nbsp;</small>{% endif %}</a></td>{% endfor %}</tr>{% endfor %}</table>
+<small>Sayı = o günkü randevu. Kırmızı ünlem = aynı saatte çakışan randevu var.</small></div>
+<div class=c><a class="b g" href="/panel/takvim?gun={{today.isoformat()}}">Bugünün saatleri</a></div>""",
+        weeks=weeks, info=info, today=today, m=m, y=y, ayad=ayad, prev=prev, nxt=nxt)
 
 @app.route('/panel/durum/<int:i>', methods=['POST'])
 @login_required
@@ -256,7 +314,7 @@ def yeni():
 <b>Kayıtlı hasta</b><select name=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}{% if request.args.pid==p.id|string %} selected{% endif %}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
 <div class=row><span>Yeni hasta adı<input name=name></span><span>Telefon<input name=phone placeholder="05xx xxx xx xx"></span></div>
 <label><input type=checkbox name=consent style=width:auto> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label>
-<div class=row><span>Tarih ve saat<input type=datetime-local name=at required></span><span>Kontrol / arama tarihi (isteğe bağlı)<input type=date name=followup></span></div>
+<div class=row><span>Tarih ve saat<input type=datetime-local name=at required value="{{request.args.at or ''}}"></span><span>Kontrol / arama tarihi (isteğe bağlı)<input type=date name=followup></span></div>
 Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200>
 
 <button>Kaydet</button></form>""", ps=ps)
