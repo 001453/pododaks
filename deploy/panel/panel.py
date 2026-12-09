@@ -144,15 +144,26 @@ BASE = """<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport c
 <meta name=robots content="noindex,nofollow"><title>Randevu Paneli</title>
 <link rel=manifest href=/panel/manifest.json><meta name=theme-color content="#2b4a3f"><link rel=apple-touch-icon href=/panel/ikon/180.png>
 <meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-title content=Randevu>
-<style>body{font:16px system-ui;margin:0;background:#f5f6f4;color:#222}header{background:#2b4a3f;color:#fff;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-header a{color:#fff;text-decoration:none}header .r{margin-left:auto}main{max-width:900px;margin:auto;padding:14px}
-.c{background:#fff;border-radius:10px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px #0002}
-input,select,textarea{font:inherit;padding:8px;border:1px solid #bbb;border-radius:6px;width:100%;box-sizing:border-box;margin:3px 0 8px}
-button,.b{font:inherit;background:#2b4a3f;color:#fff;border:0;border-radius:6px;padding:8px 14px;text-decoration:none;display:inline-block;cursor:pointer}
-.g{background:#25a244}.x{background:#999}.d{background:#b3261e}small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1 1 140px}.row .b,.row button{flex:0 0 auto}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}</style>
-<header><b>Randevu Paneli</b>{% if session.u %}<a href=/panel/>Bugün</a><a href=/panel/yeni>Yeni randevu</a><a href=/panel/takvim>Takvim</a><a href=/panel/hastalar>Hastalar</a><a href=/panel/hatirlat>Hatırlatma</a><a href=/panel/ara>Aranacaklar</a>
-<a href=/panel/kayit>Kim ne yaptı</a><span class=r>{{session.u}} · <a href=/panel/sifre>Şifre</a> · <a href=/panel/cikis>Çıkış</a></span>{% endif %}</header><main>{{body|safe}}</main></html>"""
+<style>*{-webkit-tap-highlight-color:transparent}body{font:16px/1.4 system-ui;margin:0;background:#f5f6f4;color:#222;-webkit-text-size-adjust:100%}
+header{background:#2b4a3f;color:#fff;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));display:flex;gap:10px;align-items:center}
+header a{color:#fff;text-decoration:none}header .r{margin-left:auto;font-size:14px;text-align:right}main{max-width:900px;margin:auto;padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
+.c{background:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 3px #0002;overflow-x:auto}
+input,select,textarea{font:inherit;font-size:16px;padding:10px;min-height:44px;border:1px solid #bbb;border-radius:8px;width:100%;box-sizing:border-box;margin:3px 0 8px;background:#fff}
+input[type=checkbox]{width:22px;min-height:22px;vertical-align:middle;margin:0 6px 0 0}
+button,.b{font:inherit;background:#2b4a3f;color:#fff;border:0;border-radius:8px;padding:10px 14px;min-height:44px;box-sizing:border-box;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.g{background:#25a244}.x{background:#8a8a8a}.d{background:#b3261e}small{color:#666}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 140px}.row .b,.row button{flex:0 0 auto}table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid #eee;text-align:left}
+nav.tab{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid #ddd;display:flex;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 6px #0001}
+nav.tab>a,nav.tab summary{flex:1;text-align:center;padding:10px 2px 8px;color:#2b4a3f;text-decoration:none;font-size:12px;list-style:none;cursor:pointer}
+nav.tab>a b,nav.tab summary b{display:block;font-size:22px;line-height:1.1}nav.tab summary::-webkit-details-marker{display:none}
+nav.tab details{flex:1;position:relative}nav.tab details[open] .menu{display:block}
+nav.tab .menu{display:none;position:absolute;right:0;bottom:100%;background:#fff;border-radius:12px;box-shadow:0 2px 12px #0003;min-width:210px;padding:6px 0;margin-bottom:6px}
+nav.tab .menu a{display:block;padding:13px 18px;color:#222;text-decoration:none;font-size:16px}
+@media(max-width:600px){.row .b,.row button{flex:1 1 auto}main{padding-left:8px;padding-right:8px}.c{padding:12px}}
+@media(min-width:700px){nav.tab{max-width:520px;left:50%;right:auto;transform:translateX(-50%);border-radius:14px 14px 0 0;width:100%}}</style>
+<header><b>Randevu Paneli</b>{% if session.u %}<span class=r>{{session.u}}</span>{% endif %}</header><main>{{body|safe}}</main>
+{% if session.u %}<nav class=tab><a href=/panel/><b>&#9776;</b>Bugün</a><a href=/panel/takvim><b>&#128197;</b>Takvim</a><a href=/panel/yeni><b>&#10133;</b>Yeni</a><a href=/panel/hastalar><b>&#128100;</b>Hastalar</a>
+<details><summary><b>&#8943;</b>Daha fazla</summary><div class=menu><a href=/panel/sirayla>Hatırlatmalar (sırayla)</a><a href=/panel/gelmeyenler>Gelmeyenler</a><a href=/panel/ara>Aranacaklar</a><a href=/panel/kayit>Kim ne yaptı</a><a href=/panel/sifre>Şifre değiştir</a><a href=/panel/cikis>Çıkış</a></div></details></nav>{% endif %}</html>"""
 def page(tpl, **k):
     from flask import render_template_string as r
     return r(BASE, body=r(tpl, **k))
