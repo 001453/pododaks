@@ -202,7 +202,7 @@ nav.tab .menu a{display:block;padding:13px 18px;color:#222;text-decoration:none;
 @media(min-width:700px){nav.tab{max-width:520px;left:50%;right:auto;transform:translateX(-50%);border-radius:14px 14px 0 0;width:100%}}</style>
 <header><b>Randevu Paneli</b>{% if session.u %}<span class=r>{{session.u}}</span>{% endif %}</header><main>{{body|safe}}</main><script src=/panel/betik defer></script>
 {% if session.u %}<nav class=tab><a href=/panel/><b>&#9776;</b>Bugün</a><a href=/panel/takvim><b>&#128197;</b>Takvim</a><a href=/panel/yeni><b>&#10133;</b>Yeni</a><a href=/panel/hastalar><b>&#128100;</b>Hastalar</a>
-<details><summary><b>&#8943;</b>Daha fazla</summary><div class=menu><a href=/panel/sirayla>Hatırlatmalar (sırayla)</a><a href=/panel/notlar>Notlar / Ajanda</a><a href=/panel/gelmeyenler>Gelmeyenler</a><a href=/panel/ara>Aranacaklar</a><a href=/panel/kayit>Kim ne yaptı</a><a href=/panel/sifre>Şifre değiştir</a><a href=/panel/cikis>Çıkış</a></div></details></nav>{% endif %}</html>"""
+<details><summary><b>&#8943;</b>Daha fazla</summary><div class=menu><a href=/panel/sirayla>Hatırlatmalar (sırayla)</a><a href=/panel/notlar>Notlar / Ajanda</a><a href=/panel/gelmeyenler>Gelmeyenler</a><a href=/panel/iptaller>İptaller</a><a href=/panel/ara>Aranacaklar</a><a href=/panel/kayit>Kim ne yaptı</a><a href=/panel/sifre>Şifre değiştir</a><a href=/panel/cikis>Çıkış</a></div></details></nav>{% endif %}</html>"""
 def page(tpl, **k):
     from flask import render_template_string as r
     return r(BASE, body=r(tpl, **k))
@@ -359,6 +359,8 @@ def _gun_html(d0, taban, aylik_link=False):
             labs.append('%02d:%02d' % (h, m)); starts.append(dt.datetime.combine(d0, dt.time(h, m)))
     N = len(labs); grid_end = starts[-1] + dt.timedelta(minutes=30)
     blocks = []; diger = []
+    gelmedi_n = sum(1 for x in rows if x['status'] == 'gelmedi'); iptal_n = sum(1 for x in rows if x['status'] == 'iptal')
+    rows = [x for x in rows if x['status'] not in ('iptal', 'gelmedi')] if True else rows
     for x in rows:
         try: s = _dt(x['at'])
         except ValueError: diger.append(x); continue
@@ -384,8 +386,9 @@ def _gun_html(d0, taban, aylik_link=False):
 {% for lab in labs %}{% set ri = loop.index %}<div style="grid-row:{{ri}};grid-column:1/-1;border-bottom:1px solid #eee"></div><div style="grid-row:{{ri}};grid-column:1;align-self:center"><b>{{lab}}</b></div>{% if not covered[loop.index0] %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="grid-row:{{ri}};grid-column:2/-1;align-self:center;color:#25a244;text-decoration:none">+ boş</a>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" title="Bu saate yine de randevu ver" style="grid-row:{{ri}};grid-column:{{L+2}};align-self:center;text-align:center;color:#999;text-decoration:none;font-size:20px">+</a>{% endif %}{% endfor %}
 {% for b in blocks %}{% set r = b.a %}<a href=/panel/tasi/{{r.id}} style="display:block;grid-row:{{b.i+1}} / span {{b.n}};grid-column:{{b.lane+2}};align-self:stretch;margin:3px 0;padding:6px 10px;border-radius:6px;box-sizing:border-box;min-width:0;text-decoration:none;color:#222;border-left:6px solid {{rk(r)}};background:{% if r.status=='iptal' %}#eee{% else %}{{rka(r)}}{% endif %}"><b style="font-size:17px">{{r.name}}</b><br><small>{% if r.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{r.at.replace('T',' ')[11:16]}}{% if sure(r)>30 %}–{{bitis(r)}}{% endif %} · <b>{{sure_yaz(sure(r))}}</b>{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · <b style="color:{{rk(r)}}">{{r.viewers}}</b>{% endif %}</small></a>{% endfor %}
 </div></div>
+{% if gelmedi_n or iptal_n %}<div class=c style="padding:8px 12px"><small>Bu günden kalkanlar: {% if gelmedi_n %}<a href=/panel/gelmeyenler style="color:#8e44ad"><b>{{gelmedi_n}} gelmedi</b></a>{% endif %}{% if gelmedi_n and iptal_n %} · {% endif %}{% if iptal_n %}<a href=/panel/iptaller style="color:#666"><b>{{iptal_n}} iptal</b></a>{% endif %} (listelerinde duruyor)</small></div>{% endif %}
 {% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(r)}};background:{{rka(r)}}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}} · {{r.viewers}}</small></div>{% endfor %}</div>{% endif %}""",
-        d0=d0, notlar_gun=notlar_gun, labs=labs, blocks=blocks, covered=covered, L=L, diger=diger, bad=bad, aktif=sum(1 for x in rows if x['status']=='planlandi'), td=lambda n: dt.timedelta(days=n), gunad=GUNAD, taban=taban, today=dt.date.today(), aylik_link=aylik_link))
+        d0=d0, gelmedi_n=gelmedi_n, iptal_n=iptal_n, notlar_gun=notlar_gun, labs=labs, blocks=blocks, covered=covered, L=L, diger=diger, bad=bad, aktif=sum(1 for x in rows if x['status']=='planlandi'), td=lambda n: dt.timedelta(days=n), gunad=GUNAD, taban=taban, today=dt.date.today(), aylik_link=aylik_link))
 
 def _ay_html(y, m, secili, taban):
     import calendar
@@ -972,7 +975,15 @@ def gelmeyenler():
     return page(STEP_HTML + """<div class=c><b>Gelmeyenler</b><br><small>Yeni randevu mesajı gönderilmemiş olanlar üstte.</small></div>
 {% for a in rows %}<div class=c style="border-left:8px solid {{rk(a)}}"><b>{{a.name}}</b> <small>{{a.phone}} · {{a.at.replace('T',' ')}}{% if a.viewers %} · <b style="color:{{rk(a)}}">{{a.viewers}}</b>{% endif %}</small>
 {% if a.missed %}<br><small>Mesaj yazıldı: {{a.missed}}</small>{% endif %}{{ adim(a) }}
-<div class=row style=margin-top:6px><a class="b x" href="tel:{{a.phone}}">Ara</a><a class="b x" href="/panel/yeni?pid={{a.patient_id}}">Randevu ver</a></div></div>{% else %}<div class=c>Gelmeyen yok.</div>{% endfor %}""", rows=rows)
+<div class=row style=margin-top:6px><a class="b x" href="tel:{{a.phone}}">Ara</a><a class="b x" href="/panel/yeni?pid={{a.patient_id}}">Randevu ver</a></div></div>{% else %}<div class=c>Gelmeyen yok.</div>{% endfor %}<div class=c><a class="b x" href=/panel/iptaller>İptal edilenleri gör</a></div>""", rows=rows)
+
+@app.route('/panel/iptaller')
+@login_required
+def iptaller():
+    rows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status='iptal' ORDER BY a.at DESC LIMIT 60").fetchall()
+    return page("""<div class=c><b>İptal edilenler</b><br><small>Son 60 iptal. Hasta tekrar gelmek isterse "Yeniden planla" ile randevuyu geri alabilirsiniz.</small></div>
+{% for a in rows %}<div class=c style="border-left:8px solid {{rk(a)}}"><b>{{a.name}}</b> <small>{{a.phone}} · {{a.at.replace('T',' ')}}{% if a.viewers %} · <b style="color:{{rk(a)}}">{{a.viewers}}</b>{% endif %}{% if a.son_isl %} · iptal eden/son işlem: {{a.son_isl}}{% endif %}</small>
+<div class=row style=margin-top:6px><a class="b x" href="tel:{{a.phone}}">Ara</a><a class="b g" href="/panel/tasi/{{a.id}}">Yeniden planla</a><a class="b x" href="/panel/yeni?pid={{a.patient_id}}">Yeni randevu</a></div></div>{% else %}<div class=c>İptal edilen randevu yok.</div>{% endfor %}""", rows=rows)
 
 @app.route('/panel/mesaj/<int:i>')
 @login_required
