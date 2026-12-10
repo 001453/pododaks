@@ -60,6 +60,7 @@ function _t(k,d){return I18N[k]||d;}
       if(h.indexOf('tel:')===0) gtag('event','telefon_tiklama',p);
       else if(h.indexOf('wa.me')>-1) gtag('event','whatsapp_tiklama',p);
       else if(h.indexOf('mailto:')===0) gtag('event','eposta_tiklama',p);
+      else if(h.indexOf('/panel/randevu')>-1) gtag('event','randevu_sayfasi_tiklama',p);
       else if(h.indexOf('google.com/maps')>-1) gtag('event','yol_tarifi',p);},true);
   }
   var v=null; try{v=localStorage.getItem(K);}catch(e){}
