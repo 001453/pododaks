@@ -212,7 +212,7 @@ APPJS = r"""(function(){
 function pad(n){return(n<10?'0':'')+n}
 document.addEventListener('submit',function(e){var g=e.target.getAttribute('data-sonra');if(g!==null){setTimeout(function(){if(g)location.href=g;else location.reload()},1500)}});
 var vd=document.getElementById('veri');if(!vd)return;
-var D=JSON.parse(vd.textContent),BUSY=D.busy,ALL=D.ps;
+var D=JSON.parse(vd.textContent),BUSY=D.busy,ALL=D.ps,NOTES=D.notes||{};
 var at=document.getElementById('at'),sel=document.getElementById('pid'),hq=document.getElementById('hq'),mini=document.getElementById('mini');
 var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],mY,mM;
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
@@ -224,7 +224,7 @@ function setTime(t){at.value=((at.value||'').slice(0,10)||ds())+'T'+t;paint()}
 function paint(){var sr=document.getElementById('sure'),cd=sr?+sr.value:30,d=(at.value||'').slice(0,10),cur=(at.value||'').slice(11,16),list=BUSY.filter(function(x){return x[0].slice(0,10)==d}),near=[];
 document.querySelectorAll('[data-t]').forEach(function(b){var t=b.getAttribute('data-t'),bad=list.some(function(x){var s=mins(x[0].slice(11));return s<mins(t)+cd&&mins(t)<s+(x[4]||30)});b.style.background=bad?'#d98a00':(cur==t?'#25a244':'#8a8a8a')});
 var g=document.getElementById('gun');
-if(d){g.style.display='block';g.innerHTML='<b>'+d.split('-').reverse().join('.')+' günü randevuları</b><br>'+(list.length?list.map(function(x){return '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+x[2]+';margin-right:6px"></span>'+x[0].slice(11)+' · '+esc(x[1])+' <small style="color:'+x[2]+'">('+esc(x[3])+')</small>'}).join('<br>'):'<small>Bu gün henüz randevu yok.</small>')}else g.style.display='none';
+if(d){g.style.display='block';g.innerHTML='<b>'+d.split('-').reverse().join('.')+' günü randevuları</b><br>'+(list.length?list.map(function(x){return '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+x[2]+';margin-right:6px"></span>'+x[0].slice(11)+' · '+esc(x[1])+' <small style="color:'+x[2]+'">('+esc(x[3])+')</small>'}).join('<br>'):'<small>Bu gün henüz randevu yok.</small>')+(NOTES[d]?'<br><b>Notlar:</b> '+NOTES[d].map(esc).join(' · '):'')}else g.style.display='none';
 if(cur)near=list.filter(function(x){var s=mins(x[0].slice(11));return s<mins(cur)+cd&&mins(cur)<s+(x[4]||30)});
 document.getElementById('uyari').innerHTML=near.length?'Bu saatte başka randevu da var (yine de kaydedebilirsiniz): '+near.map(function(x){return x[0].slice(11)+' '+esc(x[1])+' ('+esc(x[3])+')'}).join(', '):'';
 drawMini()}
@@ -235,7 +235,7 @@ var h='<div class=row style=margin-bottom:6px><button type=button class=x data-m
 ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].forEach(function(n){h+='<th style=text-align:center;padding:2px>'+n+'</th>'});h+='</tr><tr>';
 for(var i=0;i<start;i++)h+='<td></td>';
 for(var d=1;d<=days;d++){var k=mY+'-'+pad(mM+1)+'-'+pad(d),on=(k==cs);
-h+='<td style="padding:2px"><button type=button data-date="'+k+'" style="width:100%;min-height:46px;padding:2px;background:'+(on?'#25a244':(k==ds()?'#e8f3ed':'#fff'))+';color:'+(on?'#fff':'#222')+';border:1px solid #ddd;line-height:1.1;display:block">'+d+'<br><small style="color:'+(on?'#fff':'#25a244')+'">'+(cnt[k]?cnt[k]:'&nbsp;')+'</small></button></td>';
+h+='<td style="padding:2px"><button type=button data-date="'+k+'" style="width:100%;min-height:46px;padding:2px;background:'+(on?'#25a244':(k==ds()?'#e8f3ed':'#fff'))+';color:'+(on?'#fff':'#222')+';border:1px solid #ddd;line-height:1.1;display:block">'+d+'<br><small style="color:'+(on?'#fff':'#25a244')+'">'+(cnt[k]?cnt[k]:'&nbsp;')+(NOTES[k]?' <span style="color:'+(on?'#fff':'#e0a800')+'">&#9679;</span>':'')+'</small></button></td>';
 if((start+d)%7==0&&d<days)h+='</tr><tr>'}
 mini.innerHTML=h+'</tr></table><small>Gün altındaki sayı = o günkü randevu sayısı.</small>'}
 document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('[data-date],[data-t],[data-mv],[data-hasta],[data-degistir]'):null;if(!b)return;
@@ -352,6 +352,7 @@ def _gun_html(d0, taban, aylik_link=False):
     rows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE substr(a.at,1,10)=? ORDER BY a.at", (d0.isoformat(),)).fetchall()
     rows = [dict(x, step=step(x)) for x in rows]
     bad = _active_conflicts(rows)
+    notlar_gun = db().execute("SELECT * FROM notlar WHERE due=? ORDER BY done IS NOT NULL, saat IS NULL, saat, id", (d0.isoformat(),)).fetchall()
     labs = []; starts = []
     for h in range(SLOT0, SLOT1):
         for m in (0, 30):
@@ -376,6 +377,7 @@ def _gun_html(d0, taban, aylik_link=False):
         for k in range(b['i'], b['i'] + b['n']): covered[k] = True
     return Markup(r(MINI_HTML + """<div class=c><div class=row><a class="b x" href="{{taban}}?gun={{(d0-td(1)).isoformat()}}">&larr;</a><b style=text-align:center>{{d0.strftime('%d.%m.%Y')}} · {{gunad[d0.weekday()]}}{% if d0==today %} (bugün){% endif %}</b><a class="b x" href="{{taban}}?gun={{(d0+td(1)).isoformat()}}">&rarr;</a></div>
 <div class=row style=margin-top:8px>{% if aylik_link %}<a class="b x" href="/panel/takvim?ay={{d0.strftime('%Y-%m')}}">Aylık görünüm</a>{% endif %}<a class="b g" href="/panel/yeni?at={{d0.isoformat()}}T10:00">+ Randevu ekle</a></div></div>
+<div class=c style="background:#fffbe6"><div class=row style="justify-content:space-between"><b>Notlar / ajanda</b><a class="b x" style="padding:4px 12px;min-height:34px;font-size:14px;flex:0 0 auto" href="/panel/notlar?tarih={{d0.isoformat()}}">+ Not ekle</a></div>{% for n in notlar_gun %}<div class=row style="gap:6px;margin-top:6px;align-items:center"><div style="flex:1;min-width:0;word-break:break-word;{% if n.done %}text-decoration:line-through;color:#888{% endif %}">{% if n.saat %}<b>{{n.saat}}</b> {% endif %}{{n.txt}} <small style="color:{{renk(n.who)}}">{{n.who}}</small></div>{% if not n.done %}<form method=post action=/panel/not/{{n.id}}/tamam style="flex:0 0 auto"><input type=hidden name=t value={{csrf()}}><input type=hidden name=geri value="{{taban}}?gun={{d0.isoformat()}}"><button class=g style="padding:4px 12px;min-height:34px;font-size:14px">Tamam</button></form>{% endif %}</div>{% else %}<small style="color:#888">Bu güne not yok.</small>{% endfor %}</div>
 {% if bad %}<div class=c style="background:#fff3e0;color:#8a5200"><b>Bilgi:</b> aynı saate denk gelen randevular yan yana gösterilir. Sorun değil, sadece hatırlatma.</div>{% endif %}
 {% if aktif %}<details class=c><summary><b>Toplu işlem</b> <small>({{aktif}} planlı randevu)</small></summary><div class=row style="margin-top:8px"><form method=post action=/panel/gun/{{d0.isoformat()}}/ertele style=flex:1><input type=hidden name=t value={{csrf()}}><button class=x style="width:100%">Hepsini ertesi güne kaydır</button></form><form method=post action=/panel/gun/{{d0.isoformat()}}/gelmedi style=flex:1><input type=hidden name=t value={{csrf()}}><button class=d style="width:100%">Hepsi gelmedi</button></form></div><small>Ertesi güne kaydırırken saatler aynı kalır, hastalara yeni onay mesajı gönderilebilir. "Hepsi gelmedi": planlı tüm randevular mor "Gelmeyenler" listesine gider. İşlemden önce gelenleri "Geldi" yapın.</small></details>{% endif %}
 <div class=c><div style="display:grid;grid-template-columns:50px repeat({{L}},minmax(0,1fr)) 26px;column-gap:6px;grid-auto-rows:minmax(38px,auto)">
@@ -384,7 +386,7 @@ def _gun_html(d0, taban, aylik_link=False):
 <div style="margin-top:4px">{{ mini(r) }} {% if r.status=='planlandi' %}<a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href=/panel/tasi/{{r.id}}>Saati değiştir</a>{% if not (r.step and r.step[0]=='durum') %} <form method=post action=/panel/durum/{{r.id}} style="display:inline"><input type=hidden name=t value={{csrf()}}><button name=s value=gelmedi class=d style="padding:4px 10px;min-height:34px;font-size:14px">Gelmedi</button></form>{% endif %}{% endif %} <a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href="tel:{{r.phone}}">Ara</a> <a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href="/panel/mesaj/{{r.patient_id}}">Mesaj</a></div></div>{% endfor %}
 </div></div>
 {% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(r)}};background:{{rka(r)}}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}} · {{r.viewers}}</small></div>{% endfor %}</div>{% endif %}""",
-        d0=d0, labs=labs, blocks=blocks, covered=covered, L=L, diger=diger, bad=bad, aktif=sum(1 for x in rows if x['status']=='planlandi'), td=lambda n: dt.timedelta(days=n), gunad=GUNAD, taban=taban, today=dt.date.today(), aylik_link=aylik_link))
+        d0=d0, notlar_gun=notlar_gun, labs=labs, blocks=blocks, covered=covered, L=L, diger=diger, bad=bad, aktif=sum(1 for x in rows if x['status']=='planlandi'), td=lambda n: dt.timedelta(days=n), gunad=GUNAD, taban=taban, today=dt.date.today(), aylik_link=aylik_link))
 
 def _ay_html(y, m, secili, taban):
     import calendar
@@ -395,12 +397,14 @@ def _ay_html(y, m, secili, taban):
     bygun = {}
     for x in rows: bygun.setdefault(x['at'][:10], []).append(x)
     info = {k: (sum(1 for x in v if x['status'] not in ('iptal', 'gelmedi')), bool(_active_conflicts(v))) for k, v in bygun.items()}
+    hf = calendar.Calendar(0).monthdatescalendar(y, m); ntm = {}
+    for x in db().execute("SELECT due FROM notlar WHERE done IS NULL AND due>=? AND due<=?", (hf[0][0].isoformat(), hf[-1][-1].isoformat())): ntm[x['due']] = ntm.get(x['due'], 0) + 1
     prev = (first - dt.timedelta(days=1)).strftime('%Y-%m'); nxt = last.strftime('%Y-%m')
     return Markup(r("""<div class=c><div class=row><a class="b x" href="{{taban}}?ay={{prev}}{% if secili %}&gun={{secili.isoformat()}}{% endif %}">&larr;</a><b style=text-align:center>{{ayad}} {{y}}</b><a class="b x" href="{{taban}}?ay={{nxt}}{% if secili %}&gun={{secili.isoformat()}}{% endif %}">&rarr;</a></div>
 <table style="table-layout:fixed;margin-top:6px"><tr>{% for n in ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'] %}<th style=text-align:center>{{n}}</th>{% endfor %}</tr>
-{% for w in weeks %}<tr>{% for d in w %}{% set c = info.get(d.isoformat()) %}<td style="text-align:center;padding:1px;{% if d.month!=m %}opacity:.35;{% endif %}"><a href="{{taban}}?gun={{d.isoformat()}}&ay={{d.strftime('%Y-%m') if d.month==m else ym}}" style="display:block;padding:7px 0;border-radius:8px;text-decoration:none;{% if secili==d %}background:#25a244;color:#fff{% elif d==today %}background:#e8f3ed;color:#222{% else %}color:#222{% endif %}">{{d.day}}<br>{% if c %}<small style="{% if secili==d %}color:#fff{% elif c[1] %}color:#b36b00;font-weight:bold{% endif %}">{{c[0]}}{% if c[1] %}*{% endif %}</small>{% else %}<small>&nbsp;</small>{% endif %}</a></td>{% endfor %}</tr>{% endfor %}</table>
-<small>Sayı = o günkü randevu sayısı. Bir güne dokunursanız saatleri aşağıda açılır.</small></div>""",
-        weeks=calendar.Calendar(0).monthdatescalendar(y, m), info=info, today=dt.date.today(), m=m, y=y, ayad=AYAD[m - 1], prev=prev, nxt=nxt, taban=taban, secili=secili, ym='%04d-%02d' % (y, m)))
+{% for w in weeks %}<tr>{% for d in w %}{% set c = info.get(d.isoformat()) %}<td style="text-align:center;padding:1px;{% if d.month!=m %}opacity:.35;{% endif %}"><a href="{{taban}}?gun={{d.isoformat()}}&ay={{d.strftime('%Y-%m') if d.month==m else ym}}" style="display:block;padding:7px 0;border-radius:8px;text-decoration:none;{% if secili==d %}background:#25a244;color:#fff{% elif d==today %}background:#e8f3ed;color:#222{% else %}color:#222{% endif %}">{{d.day}}<br>{% if c %}<small style="{% if secili==d %}color:#fff{% elif c[1] %}color:#b36b00;font-weight:bold{% endif %}">{{c[0]}}{% if c[1] %}*{% endif %}</small>{% else %}<small>&nbsp;</small>{% endif %}{% if ntm.get(d.isoformat()) %}<span style="color:{{'#fff' if secili==d else '#e0a800'}};font-size:11px"> ●</span>{% endif %}</a></td>{% endfor %}</tr>{% endfor %}</table>
+<small>Sayı = o günkü randevu sayısı, sarı nokta = o güne not var. Bir güne dokunursanız saatleri aşağıda açılır.</small></div>""",
+        weeks=hf, ntm=ntm, info=info, today=dt.date.today(), m=m, y=y, ayad=AYAD[m - 1], prev=prev, nxt=nxt, taban=taban, secili=secili, ym='%04d-%02d' % (y, m)))
 
 @app.route('/panel/takvim')
 @login_required
@@ -518,6 +522,8 @@ def yeni_form(v=None, err=''):
     today = dt.date.today(); gn = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz']
     gunler = [((today + dt.timedelta(days=k)).isoformat(), 'Bugün' if k == 0 else 'Yarın' if k == 1 else '%s %d' % (gn[(today + dt.timedelta(days=k)).weekday()], (today + dt.timedelta(days=k)).day)) for k in range(8)]
     saatler = ['%02d:%02d' % (h, m) for h in range(SLOT0, SLOT1) for m in (0, 30)]
+    notes = {}
+    for x in d.execute("SELECT due,saat,txt FROM notlar WHERE done IS NULL AND due>=? ORDER BY due,saat", (today.isoformat(),)): notes.setdefault(x['due'], []).append(((x['saat'] + ' ') if x['saat'] else '') + x['txt'][:80])
     busy = [[r['at'].replace(' ', 'T')[:16], r['name'], renk(r['viewers']), (r['viewers'] or '').split(',')[0], sure(r)] for r in d.execute("SELECT a.at,p.name,a.viewers,a.sure FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status NOT IN ('iptal','gelmedi') AND substr(a.at,1,10)>=? ORDER BY a.at", (today.isoformat(),)).fetchall()]
     sec = str(v.get('pid') or request.args.get('pid') or '')
     kisiler = [r['name'] for r in d.execute('SELECT name FROM users ORDER BY name').fetchall()]
@@ -545,7 +551,7 @@ def yeni_form(v=None, err=''):
 <input type=date name=followup value="{{v.get('followup','')}}"></div>
 Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200 value="{{v.get('note','')}}">
 <button style="width:100%;padding:14px;font-size:18px">Kaydet</button></form>
-<script type="application/json" id=veri>{{ {"busy": busy, "ps": ps_js}|tojson }}</script>""", ps=ps, gunler=gunler, saatler=saatler, sureler=SURELER, busy=busy, ps_js=[[p['id'], '%s · %s' % (p['name'], p['phone'])] for p in ps], v=v, err=err, sec=sec, kisiler=kisiler, sahip=sahip)
+<script type="application/json" id=veri>{{ {"busy": busy, "ps": ps_js, "notes": notes}|tojson }}</script>""", ps=ps, gunler=gunler, saatler=saatler, sureler=SURELER, busy=busy, notes=notes, ps_js=[[p['id'], '%s · %s' % (p['name'], p['phone'])] for p in ps], v=v, err=err, sec=sec, kisiler=kisiler, sahip=sahip)
 
 @app.route('/panel/yeni', methods=['GET', 'POST'])
 @login_required
@@ -605,14 +611,14 @@ def notlar():
 <div class=row style="margin-top:6px;gap:6px">{% if tik %}<form method=post action=/panel/not/{{n.id}}/tamam style="flex:0 0 auto"><input type=hidden name=t value={{csrf()}}><button class=g style="padding:6px 14px;min-height:36px;font-size:15px">Tamam</button></form>{% else %}<form method=post action=/panel/not/{{n.id}}/geri style="flex:0 0 auto"><input type=hidden name=t value={{csrf()}}><button class=x style="padding:6px 14px;min-height:36px;font-size:15px">Geri al</button></form>{% endif %}
 <form method=post action=/panel/not/{{n.id}}/sil style="flex:0 0 auto"><input type=hidden name=t value={{csrf()}}><button class=d style="padding:6px 14px;min-height:36px;font-size:15px">Sil</button></form></div></div>{% endmacro %}
 <form method=post action=/panel/not/ekle class=c><input type=hidden name=t value={{csrf()}}><b>Yeni not</b><textarea name=txt rows=3 maxlength=400 required placeholder="Örn: Cuma 15:00 malzeme siparişi ver" style="width:100%;box-sizing:border-box;padding:10px;font-size:17px;border:1px solid #bbb;border-radius:10px;margin:6px 0"></textarea>
-<div class=row><span>Tarih <small>(isteğe bağlı, ajandada görünür)</small><input type=date name=due></span><span>Saat <small>(isteğe bağlı)</small><input type=time name=saat></span></div>
+<div class=row><span>Tarih <small>(isteğe bağlı, ajandada görünür)</small><input type=date name=due value="{{on_tarih}}"></span><span>Saat <small>(isteğe bağlı)</small><input type=time name=saat></span></div>
 <small>Hasta sağlık bilgisi, TC kimlik, ödeme bilgisi yazmayın. Hasta notları için hastanın kendi sayfasını kullanın.</small><br><br><button class=g style="width:100%">Notu ekle</button></form>
 {% if gec %}<div class=c style="background:#fdecea"><b style="color:#b3261e">Gecikmiş ({{gec|length}})</b>{% for n in gec %}{{ nota(n) }}{% endfor %}</div>{% endif %}
 <div class=c><b>Bugün · {{bugun.strftime('%d.%m.%Y')}} {{gunad[bugun.weekday()]}}</b>{% for n in bug %}{{ nota(n) }}{% else %}<br><small>Bugün için not yok.</small>{% endfor %}</div>
 {% for gun, lst in yak.items() %}<div class=c><b>{{gun_ad(gun)}}</b>{% for n in lst %}{{ nota(n) }}{% endfor %}</div>{% endfor %}
 {% if tarihsiz %}<div class=c><b>Tarihsiz notlar ({{tarihsiz|length}})</b>{% for n in tarihsiz %}{{ nota(n) }}{% endfor %}</div>{% endif %}
 {% if bitti %}<details class=c><summary><b>Tamamlananlar</b> <small>(son 10)</small></summary>{% for n in bitti %}{{ nota(n, False) }}{% endfor %}</details>{% endif %}""",
-        gec=gec, bug=bug, yak=yak, tarihsiz=tarihsiz, bitti=bitti, bugun=bugun, bugun_=b, gunad=GUNAD, gun_ad=gun_ad)
+        on_tarih=(request.args.get('tarih') if (request.args.get('tarih') or '')[:2] == '20' and len(request.args.get('tarih')) == 10 else ''), gec=gec, bug=bug, yak=yak, tarihsiz=tarihsiz, bitti=bitti, bugun=bugun, bugun_=b, gunad=GUNAD, gun_ad=gun_ad)
 
 @app.route('/panel/not/ekle', methods=['POST'])
 @login_required
@@ -639,6 +645,8 @@ def not_islem(i, islem):
     elif islem == 'sil': d.execute('DELETE FROM notlar WHERE id=?', (i,))
     else: abort(400)
     d.commit(); log('not %s' % islem)
+    geri = request.form.get('geri') or ''
+    if geri.startswith('/panel/') and '//' not in geri and '\\' not in geri and len(geri) < 120: return redirect(geri)
     return redirect('/panel/notlar')
 
 @app.route('/panel/sahip/<int:i>', methods=['POST'])
