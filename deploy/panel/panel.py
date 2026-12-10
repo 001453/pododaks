@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS patients(id INTEGER PRIMARY KEY, name TEXT, phone TEX
 CREATE TABLE IF NOT EXISTS appts(id INTEGER PRIMARY KEY, patient_id INTEGER, at TEXT, status TEXT DEFAULT 'planlandi',
   shared INTEGER DEFAULT 1, note TEXT, followup TEXT, reminded TEXT, created TEXT);
 CREATE TABLE IF NOT EXISTS log(id INTEGER PRIMARY KEY, at TEXT, who TEXT, what TEXT);
+CREATE TABLE IF NOT EXISTS notlar(id INTEGER PRIMARY KEY, txt TEXT, due TEXT, saat TEXT, who TEXT, created TEXT, done TEXT, done_by TEXT);
 CREATE TABLE IF NOT EXISTS talepler(id INTEGER PRIMARY KEY, name TEXT, phone TEXT, at TEXT, status TEXT DEFAULT 'bekliyor', created TEXT);
 """
 def db():
@@ -201,7 +202,7 @@ nav.tab .menu a{display:block;padding:13px 18px;color:#222;text-decoration:none;
 @media(min-width:700px){nav.tab{max-width:520px;left:50%;right:auto;transform:translateX(-50%);border-radius:14px 14px 0 0;width:100%}}</style>
 <header><b>Randevu Paneli</b>{% if session.u %}<span class=r>{{session.u}}</span>{% endif %}</header><main>{{body|safe}}</main><script src=/panel/betik defer></script>
 {% if session.u %}<nav class=tab><a href=/panel/><b>&#9776;</b>Bugün</a><a href=/panel/takvim><b>&#128197;</b>Takvim</a><a href=/panel/yeni><b>&#10133;</b>Yeni</a><a href=/panel/hastalar><b>&#128100;</b>Hastalar</a>
-<details><summary><b>&#8943;</b>Daha fazla</summary><div class=menu><a href=/panel/sirayla>Hatırlatmalar (sırayla)</a><a href=/panel/gelmeyenler>Gelmeyenler</a><a href=/panel/ara>Aranacaklar</a><a href=/panel/kayit>Kim ne yaptı</a><a href=/panel/sifre>Şifre değiştir</a><a href=/panel/cikis>Çıkış</a></div></details></nav>{% endif %}</html>"""
+<details><summary><b>&#8943;</b>Daha fazla</summary><div class=menu><a href=/panel/sirayla>Hatırlatmalar (sırayla)</a><a href=/panel/notlar>Notlar / Ajanda</a><a href=/panel/gelmeyenler>Gelmeyenler</a><a href=/panel/ara>Aranacaklar</a><a href=/panel/kayit>Kim ne yaptı</a><a href=/panel/sifre>Şifre değiştir</a><a href=/panel/cikis>Çıkış</a></div></details></nav>{% endif %}</html>"""
 def page(tpl, **k):
     from flask import render_template_string as r
     return r(BASE, body=r(tpl, **k))
@@ -429,9 +430,10 @@ def home():
         hat=q("SELECT COUNT(*) FROM appts WHERE status='planlandi' AND reminded IS NULL AND at>? AND at<=?", (n, lim)),
         gel=q("SELECT COUNT(*) FROM appts WHERE status='gelmedi' AND missed IS NULL"),
         tal=q("SELECT COUNT(*) FROM talepler WHERE status='bekliyor'"),
+        nt=q("SELECT COUNT(*) FROM notlar WHERE done IS NULL AND due IS NOT NULL AND due<=?", (today.isoformat(),)),
         ara=q("SELECT COUNT(*) FROM appts WHERE followup IS NOT NULL AND followup<=? AND status!='iptal'", (today.isoformat(),)))
     return page("""{% if gb %}<div class=c style=background:#fff8e1><form method=post action=/panel/geri/{{gb.id}} class=row><input type=hidden name=t value={{csrf()}}><input type=hidden name=sonra value=/panel/><span><b>{{gb.name}}</b>: {{gb.status}} olarak işaretlendi.</span><button class=x>Geri al</button></form></div>{% endif %}
-<div class=c style="padding:8px"><div class=row style="gap:6px">{% for h, l, c in [('/panel/talepler','Talep',sayi.tal),('/panel/sirayla','Hatırlatma',sayi.hat),('/panel/gelmeyenler','Gelmeyen',sayi.gel),('/panel/ara','Aranacak',sayi.ara)] %}<a class="b {{'g' if c else 'x'}}" href="{{h}}" style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">{{l}} {{c}}</a>{% endfor %}
+<div class=c style="padding:8px"><div class=row style="gap:6px">{% for h, l, c in [('/panel/talepler','Talep',sayi.tal),('/panel/notlar','Not',sayi.nt),('/panel/sirayla','Hatırlatma',sayi.hat),('/panel/gelmeyenler','Gelmeyen',sayi.gel),('/panel/ara','Aranacak',sayi.ara)] %}<a class="b {{'g' if c else 'x'}}" href="{{h}}" style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">{{l}} {{c}}</a>{% endfor %}
 <a class="b x" href=/panel/liste style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Tüm liste</a><a class="b x" href=/panel/kayit style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Son işlemler</a></div></div>
 {{ ay }}{{ legend() }}{{ gun }}""", gb=geri_banner(), sayi=sayi, ay=_ay_html(y, m, d0, '/panel/'), gun=_gun_html(d0, '/panel/'))
 
@@ -580,6 +582,64 @@ def yeni():
         log('randevu eklendi: %s %s (hasta: %s)%s' % (ad, ats[0].replace('T', ' '), sahip, (' (+%d tekrar, %d günde bir)' % (len(ats) - 1, gap)) if len(ats) > 1 else ''))
         return redirect('/panel/kaydedildi/%d' % ids[0])
     return yeni_form()
+
+GUN_AD = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']
+
+@app.route('/panel/notlar')
+@login_required
+def notlar():
+    d = db(); bugun = dt.date.today(); b = bugun.isoformat(); y = (bugun + dt.timedelta(days=1)).isoformat()
+    acik = d.execute("SELECT * FROM notlar WHERE done IS NULL ORDER BY due IS NULL, due, saat IS NULL, saat, id").fetchall()
+    gec = [n for n in acik if n['due'] and n['due'] < b]
+    bug = [n for n in acik if n['due'] == b]
+    yak = {}
+    for n in acik:
+        if n['due'] and n['due'] > b: yak.setdefault(n['due'], []).append(n)
+    tarihsiz = [n for n in acik if not n['due']]
+    bitti = d.execute("SELECT * FROM notlar WHERE done IS NOT NULL ORDER BY done DESC LIMIT 10").fetchall()
+    def gun_ad(s):
+        x = dt.date.fromisoformat(s); k = (x - bugun).days
+        return '%s · %s%s' % (x.strftime('%d.%m.%Y'), GUN_AD[x.weekday()], ' (yarın)' if s == y else '')
+    return page("""{% macro nota(n, tik=True) %}<div style="padding:8px 10px;margin:6px 0;border-radius:8px;background:#f5f6f4;border-left:5px solid {{renk(n.who)}}"><div style="white-space:pre-wrap;word-break:break-word">{% if n.saat %}<b>{{n.saat}}</b> {% endif %}{{n.txt}}</div>
+<small style="color:#666">{{n.who}}{% if n.due and n.due<bugun_ %} · <b style="color:#b3261e">gecikmiş ({{n.due[8:]}}.{{n.due[5:7]}})</b>{% endif %}</small>
+<div class=row style="margin-top:6px;gap:6px">{% if tik %}<form method=post action=/panel/not/{{n.id}}/tamam style="flex:0 0 auto"><input type=hidden name=t value={{csrf()}}><button class=g style="padding:6px 14px;min-height:36px;font-size:15px">Tamam</button></form>{% else %}<form method=post action=/panel/not/{{n.id}}/geri style="flex:0 0 auto"><input type=hidden name=t value={{csrf()}}><button class=x style="padding:6px 14px;min-height:36px;font-size:15px">Geri al</button></form>{% endif %}
+<form method=post action=/panel/not/{{n.id}}/sil style="flex:0 0 auto"><input type=hidden name=t value={{csrf()}}><button class=d style="padding:6px 14px;min-height:36px;font-size:15px">Sil</button></form></div></div>{% endmacro %}
+<form method=post action=/panel/not/ekle class=c><input type=hidden name=t value={{csrf()}}><b>Yeni not</b><textarea name=txt rows=3 maxlength=400 required placeholder="Örn: Cuma 15:00 malzeme siparişi ver" style="width:100%;box-sizing:border-box;padding:10px;font-size:17px;border:1px solid #bbb;border-radius:10px;margin:6px 0"></textarea>
+<div class=row><span>Tarih <small>(isteğe bağlı, ajandada görünür)</small><input type=date name=due></span><span>Saat <small>(isteğe bağlı)</small><input type=time name=saat></span></div>
+<small>Hasta sağlık bilgisi, TC kimlik, ödeme bilgisi yazmayın. Hasta notları için hastanın kendi sayfasını kullanın.</small><br><br><button class=g style="width:100%">Notu ekle</button></form>
+{% if gec %}<div class=c style="background:#fdecea"><b style="color:#b3261e">Gecikmiş ({{gec|length}})</b>{% for n in gec %}{{ nota(n) }}{% endfor %}</div>{% endif %}
+<div class=c><b>Bugün · {{bugun.strftime('%d.%m.%Y')}} {{gunad[bugun.weekday()]}}</b>{% for n in bug %}{{ nota(n) }}{% else %}<br><small>Bugün için not yok.</small>{% endfor %}</div>
+{% for gun, lst in yak.items() %}<div class=c><b>{{gun_ad(gun)}}</b>{% for n in lst %}{{ nota(n) }}{% endfor %}</div>{% endfor %}
+{% if tarihsiz %}<div class=c><b>Tarihsiz notlar ({{tarihsiz|length}})</b>{% for n in tarihsiz %}{{ nota(n) }}{% endfor %}</div>{% endif %}
+{% if bitti %}<details class=c><summary><b>Tamamlananlar</b> <small>(son 10)</small></summary>{% for n in bitti %}{{ nota(n, False) }}{% endfor %}</details>{% endif %}""",
+        gec=gec, bug=bug, yak=yak, tarihsiz=tarihsiz, bitti=bitti, bugun=bugun, bugun_=b, gunad=GUNAD, gun_ad=gun_ad)
+
+@app.route('/panel/not/ekle', methods=['POST'])
+@login_required
+def not_ekle():
+    f = request.form; txt = (f.get('txt') or '').strip()[:400]
+    if not txt: return hata('Not boş olamaz.')
+    due = f.get('due') or None; saat = f.get('saat') or None
+    if due:
+        try: dt.date.fromisoformat(due)
+        except ValueError: return hata('Tarih geçersiz.')
+    if saat:
+        try: dt.datetime.strptime(saat, '%H:%M')
+        except ValueError: return hata('Saat geçersiz.')
+    db().execute('INSERT INTO notlar(txt,due,saat,who,created) VALUES(?,?,?,?,?)', (txt, due, saat, session.get('u'), now())); db().commit()
+    log('not eklendi%s' % (' (%s)' % due if due else ''))
+    return redirect('/panel/notlar')
+
+@app.route('/panel/not/<int:i>/<islem>', methods=['POST'])
+@login_required
+def not_islem(i, islem):
+    d = db(); n = d.execute('SELECT * FROM notlar WHERE id=?', (i,)).fetchone() or abort(404)
+    if islem == 'tamam': d.execute('UPDATE notlar SET done=?, done_by=? WHERE id=?', (now(), session.get('u'), i))
+    elif islem == 'geri': d.execute('UPDATE notlar SET done=NULL, done_by=NULL WHERE id=?', (i,))
+    elif islem == 'sil': d.execute('DELETE FROM notlar WHERE id=?', (i,))
+    else: abort(400)
+    d.commit(); log('not %s' % islem)
+    return redirect('/panel/notlar')
 
 @app.route('/panel/sahip/<int:i>', methods=['POST'])
 @login_required
