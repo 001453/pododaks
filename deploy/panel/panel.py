@@ -802,10 +802,12 @@ def hastalar():
     rows = db().execute("""SELECT p.*,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='geldi') g,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='gelmedi') gm,
+      (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='iptal') ip,
+      (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='planlandi') pl,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id) n
       FROM patients p WHERE p.name LIKE ? OR p.phone LIKE ? ORDER BY p.name LIMIT 200""", (q, q)).fetchall()
-    return page("""<form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' or session.u=='didem' %}<a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar</a><a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a>{% endif %}</form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi</tr>
-{% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone}}</td><td>{{r.g}}</td><td>{{r.gm}}</td></tr>{% endfor %}</table></div>""", rows=rows)
+    return page("""<form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' or session.u=='didem' %}<a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar</a><a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a>{% endif %}</form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi<th>İptal<th>Planlı</tr>
+{% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone}}</td><td>{{r.g}}</td><td{% if r.gm %} style="color:#8e44ad;font-weight:bold"{% endif %}>{{r.gm}}</td><td>{{r.ip}}</td><td>{{r.pl}}</td></tr>{% endfor %}</table></div>""", rows=rows)
 
 
 # ---------------- Herkese acik randevu talebi ----------------
@@ -912,7 +914,7 @@ def hasta(i):
     p = db().execute('SELECT * FROM patients WHERE id=?', (i,)).fetchone() or abort(404)
     rows = db().execute('SELECT * FROM appts WHERE patient_id=? ORDER BY at DESC', (i,)).fetchall()
     ng = dt.datetime.now().strftime('%Y-%m-%dT%H:%M')
-    ozet = dict(geldi=sum(1 for r in rows if r['status'] == 'geldi'), gelmedi=sum(1 for r in rows if r['status'] == 'gelmedi'),
+    ozet = dict(geldi=sum(1 for r in rows if r['status'] == 'geldi'), gelmedi=sum(1 for r in rows if r['status'] == 'gelmedi'), iptal=sum(1 for r in rows if r['status'] == 'iptal'),
                 son=next((r['at'].replace('T', ' ')[:16] for r in rows if r['status'] == 'geldi'), None),
                 siradaki=next((r['at'].replace('T', ' ')[:16] for r in reversed(rows) if r['status'] == 'planlandi' and r['at'].replace(' ', 'T') >= ng), None))
     gecmis = db().execute("SELECT at,who,what FROM log WHERE what LIKE ? ORDER BY id DESC LIMIT 25", ('%' + p['name'] + '%',)).fetchall()
@@ -921,7 +923,7 @@ def hasta(i):
     renk = rk(rows[0]) if rows else '#8a948f'
     return page("""<div class=c><div class=row style="justify-content:flex-start;gap:12px"><div style="flex:none;width:54px;height:54px;border-radius:50%;background:{{renk}};color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold">{{ilk}}</div>
 <div><b style="font-size:19px">{{p.name}}</b><br><small>{{p.phone}}{% if sahip %} · hastası: <b style="color:{{renk}}">{{sahip}}</b>{% endif %}</small><br><small>Hasta no: #{{p.id}} · kayıt: {{(p.created or '')[:10]}}</small></div></div>
-<div class=row style="margin-top:10px;gap:6px;justify-content:flex-start"><span style="background:#e6f4ea;border-radius:8px;padding:4px 10px">Geldi <b>{{oz.geldi}}</b></span><span style="background:#f1e6f7;border-radius:8px;padding:4px 10px">Gelmedi <b>{{oz.gelmedi}}</b></span><span style="background:#eef2ef;border-radius:8px;padding:4px 10px">Son ziyaret <b>{{oz.son or '-'}}</b></span><span style="background:#e8f0fc;border-radius:8px;padding:4px 10px">Sıradaki <b>{{oz.siradaki or '-'}}</b></span></div>
+<div class=row style="margin-top:10px;gap:6px;justify-content:flex-start"><span style="background:#e6f4ea;border-radius:8px;padding:4px 10px">Geldi <b>{{oz.geldi}}</b></span><span style="background:#f1e6f7;border-radius:8px;padding:4px 10px">Gelmedi <b>{{oz.gelmedi}}</b></span><span style="background:#eee;border-radius:8px;padding:4px 10px">İptal <b>{{oz.iptal}}</b></span><span style="background:#eef2ef;border-radius:8px;padding:4px 10px">Son ziyaret <b>{{oz.son or '-'}}</b></span><span style="background:#e8f0fc;border-radius:8px;padding:4px 10px">Sıradaki <b>{{oz.siradaki or '-'}}</b></span></div>
 <div class=row style="margin-top:10px"><a class="b g" href="tel:{{p.phone}}">Ara</a><a class="b g" href="/panel/mesaj/{{p.id}}">Mesaj</a><a class="b g" href="/panel/yeni?pid={{p.id}}">Yeni randevu</a><a class="b x" href="/panel/hastaduzenle/{{p.id}}">Düzenle</a></div></div>
 <details class=c open><summary><b>Randevular ({{rows|length}})</b></summary><table style=margin-top:8px>{% for a in rows %}<tr style="border-left:6px solid {{rk(a)}}"><td>{{a.at.replace('T',' ')[:16]}}{% if a.kontrol=='1' %} <b style="background:#e0a800;border-radius:4px;padding:0 5px">KONTROL</b>{% endif %}<br><small style="color:{{rk(a)}}">{{a.viewers}}</small></td><td>{{a.status}}</td><td><small>{{a.note or ''}}{% if a.followup %} (kontrol: {{a.followup}}){% endif %}</small></td><td><a href=/panel/duzenle/{{a.id}}>düzenle</a></td></tr>{% else %}<tr><td>Henüz randevu yok.</td></tr>{% endfor %}</table></details>
 <details class=c><summary><b>İşlem geçmişi ({{gecmis|length}})</b></summary><small>Bu hastayla ilgili son kayıtlar: kim, ne zaman, ne yaptı.</small>{% for g in gecmis %}<div style="padding:4px 0;border-bottom:1px solid #eee"><small>{{g.at}} · <b>{{g.who}}</b><br>{{g.what}}</small></div>{% else %}<div><small>Kayıt yok.</small></div>{% endfor %}</details>
