@@ -45,7 +45,7 @@ def db():
         g.db = sqlite3.connect(DB); g.db.row_factory = sqlite3.Row; g.db.executescript(SCHEMA)
         if 'viewers' not in [r[1] for r in g.db.execute('PRAGMA table_info(appts)')]:
             g.db.execute("ALTER TABLE appts ADD COLUMN viewers TEXT DEFAULT ''"); g.db.execute("UPDATE appts SET viewers=''"); g.db.commit()
-        for col in ('missed', 'onay_gon', 'prev', 'prev_at', 'kontrol_ok', 'yorum', 'kontrol', 'sure'):
+        for col in ('missed', 'onay_gon', 'prev', 'prev_at', 'kontrol_ok', 'yorum', 'kontrol', 'sure', 'son_isl'):
             if col not in [r[1] for r in g.db.execute('PRAGMA table_info(appts)')]:
                 g.db.execute("ALTER TABLE appts ADD COLUMN %s TEXT" % col); g.db.commit()
     return g.db
@@ -54,6 +54,9 @@ def _close(e):
     d = g.pop('db', None)
     if d: d.close()
 def now(): return dt.datetime.now().strftime('%Y-%m-%d %H:%M')
+def dokun(i):
+    db().execute('UPDATE appts SET son_isl=? WHERE id=?', (session.get('u', ''), i))
+
 def log(what, appt=None):
     if appt:
         r = db().execute('SELECT p.name,a.at FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.id=?', (appt,)).fetchone()
@@ -377,7 +380,7 @@ def _gun_html(d0, taban, aylik_link=False):
 <div class=row style=margin-top:8px>{% if aylik_link %}<a class="b x" href="/panel/takvim?ay={{d0.strftime('%Y-%m')}}">Aylık görünüm</a>{% endif %}<a class="b g" href="/panel/yeni?at={{d0.isoformat()}}T10:00">+ Randevu ekle</a></div></div>
 {% if bad %}<div class=c style="background:#fff3e0;color:#8a5200"><b>Bilgi:</b> aynı saatte (30 dakikadan yakın) birden fazla randevu var. Sorun değil, sadece hatırlatma.</div>{% endif %}
 {% if aktif %}<details class=c><summary><b>Toplu işlem</b> <small>({{aktif}} planlı randevu)</small></summary><div class=row style="margin-top:8px"><form method=post action=/panel/gun/{{d0.isoformat()}}/ertele style=flex:1><input type=hidden name=t value={{csrf()}}><button class=x style="width:100%">Hepsini ertesi güne kaydır</button></form><form method=post action=/panel/gun/{{d0.isoformat()}}/gelmedi style=flex:1><input type=hidden name=t value={{csrf()}}><button class=d style="width:100%">Hepsi gelmedi</button></form></div><small>Ertesi güne kaydırırken saatler aynı kalır, hastalara yeni onay mesajı gönderilebilir. "Hepsi gelmedi": planlı tüm randevular mor "Gelmeyenler" listesine gider. İşlemden önce gelenleri "Geldi" yapın.</small></details>{% endif %}
-<div class=c><table>{% for lab, it, cont, span, skip in slots %}<tr><td style=width:56px><b>{{lab}}</b></td>{% if not skip %}<td{% if span>1 %} rowspan={{span}} style="vertical-align:top"{% endif %}>{% if cont or it %}<div style="display:flex;gap:6px;align-items:stretch">{% endif %}{% for c in cont %}<div style="flex:1;min-width:0;padding:3px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(c)}};background:{{rka(c)}};opacity:.8"><a href=/panel/tasi/{{c.id}}><b>{{c.name}}</b></a> <small>{{c.at.replace('T',' ')[11:16]}}–{{bitis(c)}} randevusu sürüyor</small></div>{% endfor %}{% for r in it %}<div style="flex:1;min-width:0;padding:5px 8px;margin:3px 0;border-radius:6px;{% if span>1 %}min-height:{{span*38}}px;box-sizing:border-box;{% endif %}border-left:6px solid {{rk(r)}};background:{% if r.status=='iptal' %}#eee{% else %}{{rka(r)}}{% endif %}"><a href=/panel/tasi/{{r.id}}><b>{{r.name}}</b></a> <small>{% if r.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{r.at.replace('T',' ')[11:16]}}{% if sure(r)>30 %}–{{bitis(r)}} <b>({{sure_yaz(sure(r))}})</b>{% endif %}{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · <b style="color:{{rk(r)}}">{{r.viewers}}</b>{% endif %}{% if r.id in bad %} · <b style="color:#666">aynı saatte başka randevu var</b>{% endif %}</small>
+<div class=c><table>{% for lab, it, cont, span, skip in slots %}<tr><td style=width:56px><b>{{lab}}</b></td>{% if not skip %}<td{% if span>1 %} rowspan={{span}} style="vertical-align:top"{% endif %}>{% if cont or it %}<div style="display:flex;gap:6px;align-items:stretch">{% endif %}{% for c in cont %}<div style="flex:1;min-width:0;padding:3px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(c)}};background:{{rka(c)}};opacity:.8"><a href=/panel/tasi/{{c.id}}><b>{{c.name}}</b></a> <small>{{c.at.replace('T',' ')[11:16]}}–{{bitis(c)}} randevusu sürüyor</small></div>{% endfor %}{% for r in it %}<div style="flex:1;min-width:0;padding:5px 8px;margin:3px 0;border-radius:6px;{% if span>1 %}min-height:{{span*38}}px;box-sizing:border-box;{% endif %}border-left:6px solid {{rk(r)}};background:{% if r.status=='iptal' %}#eee{% else %}{{rka(r)}}{% endif %}"><a href=/panel/tasi/{{r.id}}><b>{{r.name}}</b></a> <small>{% if r.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{r.at.replace('T',' ')[11:16]}}{% if sure(r)>30 %}–{{bitis(r)}} <b>({{sure_yaz(sure(r))}})</b>{% endif %}{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · <b style="color:{{rk(r)}}">{{r.viewers}}</b>{% endif %}{% if r.son_isl and r.son_isl|lower!=(r.viewers or '')|lower %} · <span style="color:#777">işlem: {{r.son_isl}}</span>{% endif %}{% if r.id in bad %} · <b style="color:#666">aynı saatte başka randevu var</b>{% endif %}</small>
 <div style="margin-top:4px">{{ mini(r) }} {% if r.status=='planlandi' %}<a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href=/panel/tasi/{{r.id}}>Saati değiştir</a>{% if not (r.step and r.step[0]=='durum') %} <form method=post action=/panel/durum/{{r.id}} style="display:inline"><input type=hidden name=t value={{csrf()}}><button name=s value=gelmedi class=d style="padding:4px 10px;min-height:34px;font-size:14px">Gelmedi</button></form>{% endif %}{% endif %} <a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href="tel:{{r.phone}}">Ara</a> <a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href="/panel/mesaj/{{r.patient_id}}">Mesaj</a></div></div>{% endfor %}{% if cont or it %}</div>{% endif %}{% if not it %}{% if not cont %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="color:#25a244;text-decoration:none">+ boş</a>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="color:#999;text-decoration:none;font-size:13px">+ yine de randevu ver</a>{% endif %}{% endif %}</td>{% endif %}</tr>{% endfor %}</table></div>
 {% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(r)}};background:{{rka(r)}}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}} · {{r.viewers}}</small></div>{% endfor %}</div>{% endif %}""",
         d0=d0, slots=slots, diger=diger, bad=bad, aktif=sum(1 for x in rows if x['status']=='planlandi'), td=lambda n: dt.timedelta(days=n), gunad=GUNAD, taban=taban, today=dt.date.today(), aylik_link=aylik_link))
@@ -437,7 +440,7 @@ def home():
 def durum(i):
     s = request.form.get('s')
     if s not in ('geldi', 'gelmedi', 'iptal', 'planlandi'): abort(400)
-    db().execute('UPDATE appts SET prev=status, prev_at=?, status=? WHERE id=?' + own(), (now(), s, i)); db().commit()
+    db().execute('UPDATE appts SET prev=status, prev_at=?, status=? WHERE id=?' + own(), (now(), s, i)); dokun(i); db().commit()
     log('durum: %s' % s, i)
     return redirect('/panel/sonraki/%d?geri=%d' % (i, i) if s == 'geldi' else '/panel/?geri=%d' % i)
 
@@ -571,11 +574,22 @@ def yeni():
         for x in ats:
             ids.append(d.execute('INSERT INTO appts(patient_id,at,viewers,note,followup,created,kontrol,sure) VALUES(?,?,?,?,?,?,?,?)',
                       (pid, x, sahip, f.get('note', '')[:200], f.get('followup') or None, now(), '1' if f.get('kontrol') else None, str(sm))).lastrowid)
+        for _i in ids: dokun(_i)
         d.commit()
         ad = d.execute('SELECT name FROM patients WHERE id=?', (pid,)).fetchone()['name']
         log('randevu eklendi: %s %s (hasta: %s)%s' % (ad, ats[0].replace('T', ' '), sahip, (' (+%d tekrar, %d günde bir)' % (len(ats) - 1, gap)) if len(ats) > 1 else ''))
         return redirect('/panel/kaydedildi/%d' % ids[0])
     return yeni_form()
+
+@app.route('/panel/sahip/<int:i>', methods=['POST'])
+@login_required
+def sahip_degis(i):
+    d = db(); a = d.execute('SELECT * FROM appts WHERE id=?', (i,)).fetchone() or abort(404)
+    yeni = _sahip(d, request.form.get('sahip'), a['viewers'])
+    if yeni != a['viewers']:
+        d.execute('UPDATE appts SET viewers=? WHERE id=?', (yeni, i)); dokun(i); d.commit()
+        log('hasta sahibi %s -> %s' % (a['viewers'] or '-', yeni), i)
+    return redirect('/panel/tasi/%d?gun=%s' % (i, a['at'][:10]))
 
 @app.route('/panel/gun/<tarih>/<islem>', methods=['POST'])
 @login_required
@@ -605,9 +619,8 @@ def tasi(i):
         try: dt.datetime.strptime(at, '%Y-%m-%dT%H:%M')
         except ValueError: return hata('Tarih ve saat geçersiz.')
         if at != eski:
-            sahip = _sahip(d, session.get('u'), a['viewers'])
-            d.execute("UPDATE appts SET at=?,status='planlandi',reminded=NULL,onay_gon=NULL,missed=NULL,viewers=? WHERE id=?", (at, sahip, i)); d.commit()
-            log('randevu tasindi: %s -> %s%s' % (eski.replace('T', ' '), at.replace('T', ' '), (' (hasta sahibi %s -> %s)' % (a['viewers'] or '-', sahip)) if sahip != a['viewers'] else ''), i)
+            d.execute("UPDATE appts SET at=?,status='planlandi',reminded=NULL,onay_gon=NULL,missed=NULL WHERE id=?", (at, i)); dokun(i); d.commit()
+            log('randevu tasindi: %s -> %s' % (eski.replace('T', ' '), at.replace('T', ' ')), i)
         return redirect('/panel/kaydedildi/%d' % i)
     try: gun = dt.date.fromisoformat(request.args.get('gun', eski[:10]))
     except ValueError: gun = dt.date.fromisoformat(eski[:10])
@@ -622,14 +635,15 @@ def tasi(i):
             sl = dt.datetime.combine(gun, dt.time(h, m)); ad = [n for r, n in digerleri if _dt(r['at']) < sl + dt.timedelta(minutes=kendi) and sl < _bit(r)]
             slots.append((lab, '%sT%s' % (gun.isoformat(), lab), ad))
     yarin = (_dt(eski) + dt.timedelta(days=1)).strftime('%Y-%m-%dT%H:%M'); hafta = (_dt(eski) + dt.timedelta(days=7)).strftime('%Y-%m-%dT%H:%M')
-    return page("""<div class=c><b>{{a.name}}</b> <small>{{a.phone}}</small><br><small>Şu anki randevu: <b>{{eski.replace('T',' ')}}</b> · süre: {{sure_yaz(sure(a))}}</small></div>
+    return page("""<div class=c><b>{{a.name}}</b> <small>{{a.phone}}</small><br><small>Şu anki randevu: <b>{{eski.replace('T',' ')}}</b> · süre: {{sure_yaz(sure(a))}}{% if a.son_isl %} · son işlem: <b>{{a.son_isl}}</b>{% endif %}</small></div>
+<form method=post action=/panel/sahip/{{a.id}} class=c><input type=hidden name=t value={{csrf()}}><b>Bu hasta kimin?</b> <small>(renk buna göre değişir; örneğin Didem'in hastasını Gizem'e verebilirsiniz)</small><div class=row style="margin-top:8px"><select name=sahip>{% for k in kisiler %}<option value="{{k}}"{% if k==a.viewers %} selected{% endif %}>{{k}}{% if k==session.u %} (ben){% endif %}</option>{% endfor %}</select><button class=g style="flex:0 0 auto">Kaydet</button></div></form>
 <form method=post class=c><input type=hidden name=t value={{csrf()}}><b>Hızlı işlem</b><div class=row style="margin-top:8px"><button name=at value="{{yarin}}" class=x>Yarın aynı saat</button><button name=at value="{{hafta}}" class=x>1 hafta sonra</button></div></form>
 <form method=post action=/panel/durum/{{a.id}} class=c><input type=hidden name=t value={{csrf()}}><div class=row><button name=s value=gelmedi class=d>Gelmedi (mor)</button><button name=s value=iptal class=x>İptal et</button></div></form>
 <div class=c><b>Başka gün seç</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">{% for g in gunler %}<a href="/panel/tasi/{{a.id}}?gun={{g.isoformat()}}" style="padding:7px 10px;border-radius:10px;text-align:center;text-decoration:none;font-size:14px;color:{{'#fff' if g==gun else '#222'}};background:{{'#25a244' if g==gun else '#eef2ef'}}">{{['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'][g.weekday()]}}<br>{{g.strftime('%d.%m')}}</a>{% endfor %}</div></div>
 <form method=post class=c><input type=hidden name=t value={{csrf()}}><b>Yeni saat</b> <small>({{gun.strftime('%d.%m.%Y')}} {{gunad[gun.weekday()]}}) · dokununca taşınır</small>
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">{% for lab, val, ad in slots %}<button name=at value="{{val}}" style="width:auto;padding:10px 14px;font-size:16px;border-radius:10px;border:{{'2px solid #25a244' if val==eski else '0'}};background:{{'#e8d9f0' if ad else '#25a244'}};color:{{'#222' if ad else '#fff'}}">{{lab}}{% if ad %}<br><small>{{ad|join(', ')}}</small>{% endif %}</button>{% endfor %}</div>
 <small>Yeşil: boş saat. Mor-gri: o saatte başka randevu var (yine de seçilebilir).</small></form>
-<div class=row><a class="b x" href="/panel/duzenle/{{a.id}}">Tüm bilgileri düzenle</a><a class="b x" href="/panel/hasta/{{a.patient_id}}">Hasta dosyası</a><a class="b x" href="/panel/?gun={{eski[:10]}}">Geri</a></div>""", a=a, eski=eski, gun=gun, gunler=gunler, slots=slots, gunad=GUNAD, yarin=yarin, hafta=hafta)
+<div class=row><a class="b x" href="/panel/duzenle/{{a.id}}">Tüm bilgileri düzenle</a><a class="b x" href="/panel/hasta/{{a.patient_id}}">Hasta dosyası</a><a class="b x" href="/panel/?gun={{eski[:10]}}">Geri</a></div>""", a=a, eski=eski, gun=gun, gunler=gunler, slots=slots, gunad=GUNAD, yarin=yarin, hafta=hafta, kisiler=[r['name'] for r in d.execute('SELECT name FROM users ORDER BY name').fetchall()])
 
 @app.route('/panel/kaydedildi/<int:i>')
 @login_required
@@ -660,7 +674,7 @@ def duzenle(i):
         sahip = _sahip(d, f.get('sahip'), a['viewers'])
         reminded = a['reminded'] if at == eski else None   # tarih degisince hatirlatma yeniden yapilabilir
         missed = a['missed'] if (st == 'gelmedi' and a['status'] == 'gelmedi') else None
-        d.execute('UPDATE appts SET at=?,status=?,note=?,followup=?,reminded=?,missed=?,onay_gon=?,kontrol=?,viewers=?,sure=? WHERE id=?', (at, st, f.get('note', '')[:200], fu, reminded, missed, a['onay_gon'] if at == eski else None, '1' if f.get('kontrol') else None, sahip, str(sm), i)); d.commit()
+        d.execute('UPDATE appts SET at=?,status=?,note=?,followup=?,reminded=?,missed=?,onay_gon=?,kontrol=?,viewers=?,sure=? WHERE id=?', (at, st, f.get('note', '')[:200], fu, reminded, missed, a['onay_gon'] if at == eski else None, '1' if f.get('kontrol') else None, sahip, str(sm), i)); dokun(i); d.commit()
         ne = []
         if at != eski: ne.append('tarih %s -> %s' % (eski.replace('T', ' '), at.replace('T', ' ')))
         if st != a['status']: ne.append('durum %s -> %s' % (a['status'], st))
@@ -668,7 +682,7 @@ def duzenle(i):
         if sahip != a['viewers']: ne.append('hasta sahibi %s -> %s' % (a['viewers'] or '-', sahip))
         log('randevu duzenlendi: %s' % (', '.join(ne) or 'not/takip'), i)
         return redirect('/panel/hasta/%d' % a['patient_id'])
-    return page("""<div class=c><b>{{a.name}}</b> <small>{{a.phone}}</small></div>
+    return page("""<div class=c><b>{{a.name}}</b> <small>{{a.phone}}{% if a.son_isl %} · son işlem: <b>{{a.son_isl}}</b>{% endif %}</small></div>
 <form method=post class=c><input type=hidden name=t value={{csrf()}}>
 <div class=row><span>Tarih ve saat<input type=datetime-local name=at required value="{{a.at.replace(' ','T')[:16]}}"></span>
 <span>Durum<select name=status>{% for s,l in [('planlandi','Planlandı'),('geldi','Geldi'),('gelmedi','Gelmedi'),('iptal','İptal')] %}<option value={{s}}{% if a.status==s %} selected{% endif %}>{{l}}</option>{% endfor %}</select></span></div>
