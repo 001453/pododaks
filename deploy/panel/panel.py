@@ -345,45 +345,45 @@ GUNAD = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', '
 AYAD = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 
 def _gun_html(d0, taban, aylik_link=False):
+    import math
     from flask import render_template_string as r
     from markupsafe import Markup
     rows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE substr(a.at,1,10)=? ORDER BY a.at", (d0.isoformat(),)).fetchall()
     rows = [dict(x, step=step(x)) for x in rows]
-    bad = _active_conflicts(rows); slots = []
+    bad = _active_conflicts(rows)
+    labs = []; starts = []
     for h in range(SLOT0, SLOT1):
         for m in (0, 30):
-            lab = '%02d:%02d' % (h, m); nxt = '%02d:%02d' % ((h, m + 30) if m == 0 else (h + 1, 0))
-            sl = dt.datetime.combine(d0, dt.time(h, m))
-            cont = [x for x in rows if x['status'] not in ('iptal', 'gelmedi') and _dt(x['at']) < sl < _bit(x)]
-            slots.append((lab, [x for x in rows if lab <= x['at'].replace(' ', 'T')[11:16] < nxt], cont))
-    sp = []  # (span, skip)
-    for i, (lab, it, cont) in enumerate(slots):
-        sp.append([1, False])
-    for i, (lab, it, cont) in enumerate(slots):
-        if sp[i][1] or not it: continue
-        a = it[0]
-        if len(it) != 1 or a['status'] in ('iptal', 'gelmedi') or sure(a) <= 30: continue
-        n = 1; s0 = _dt(a['at']); e0 = _bit(a)
-        while i + n < len(slots):
-            nl, nit, ncont = slots[i + n]
-            hh, mm = int(nl[:2]), int(nl[3:])
-            if dt.datetime.combine(d0, dt.time(hh, mm)) >= e0: break
-            if nit or any(c['id'] != a['id'] for c in ncont): n = -1; break
-            n += 1
-        if n > 1:
-            sp[i][0] = n
-            for k in range(1, n): sp[i + k][1] = True
-    slots = [(lab, it, cont, sp[i][0], sp[i][1]) for i, (lab, it, cont) in enumerate(slots)]
-    inside = {x['id'] for _, it, _c, _s, _k in slots for x in it}
-    diger = [x for x in rows if x['id'] not in inside]
+            labs.append('%02d:%02d' % (h, m)); starts.append(dt.datetime.combine(d0, dt.time(h, m)))
+    N = len(labs); grid_end = starts[-1] + dt.timedelta(minutes=30)
+    blocks = []; diger = []
+    for x in rows:
+        try: s = _dt(x['at'])
+        except ValueError: diger.append(x); continue
+        if not (starts[0] <= s < grid_end): diger.append(x); continue
+        i = int((s - starts[0]).total_seconds() // 1800)
+        n = 1 if x['status'] in ('iptal', 'gelmedi') else max(1, math.ceil((_bit(x) - starts[i]).total_seconds() / 1800))
+        blocks.append({'a': x, 'i': i, 'n': min(n, N - i), 'lane': 0})
+    blocks.sort(key=lambda b: (b['i'], -b['n']))
+    lane_end = []
+    for b in blocks:
+        for l, e in enumerate(lane_end):
+            if e <= b['i']: b['lane'] = l; lane_end[l] = b['i'] + b['n']; break
+        else: b['lane'] = len(lane_end); lane_end.append(b['i'] + b['n'])
+    L = max(1, len(lane_end)); covered = [False] * N
+    for b in blocks:
+        for k in range(b['i'], b['i'] + b['n']): covered[k] = True
     return Markup(r(MINI_HTML + """<div class=c><div class=row><a class="b x" href="{{taban}}?gun={{(d0-td(1)).isoformat()}}">&larr;</a><b style=text-align:center>{{d0.strftime('%d.%m.%Y')}} · {{gunad[d0.weekday()]}}{% if d0==today %} (bugün){% endif %}</b><a class="b x" href="{{taban}}?gun={{(d0+td(1)).isoformat()}}">&rarr;</a></div>
 <div class=row style=margin-top:8px>{% if aylik_link %}<a class="b x" href="/panel/takvim?ay={{d0.strftime('%Y-%m')}}">Aylık görünüm</a>{% endif %}<a class="b g" href="/panel/yeni?at={{d0.isoformat()}}T10:00">+ Randevu ekle</a></div></div>
-{% if bad %}<div class=c style="background:#fff3e0;color:#8a5200"><b>Bilgi:</b> aynı saatte (30 dakikadan yakın) birden fazla randevu var. Sorun değil, sadece hatırlatma.</div>{% endif %}
+{% if bad %}<div class=c style="background:#fff3e0;color:#8a5200"><b>Bilgi:</b> aynı saate denk gelen randevular yan yana gösterilir. Sorun değil, sadece hatırlatma.</div>{% endif %}
 {% if aktif %}<details class=c><summary><b>Toplu işlem</b> <small>({{aktif}} planlı randevu)</small></summary><div class=row style="margin-top:8px"><form method=post action=/panel/gun/{{d0.isoformat()}}/ertele style=flex:1><input type=hidden name=t value={{csrf()}}><button class=x style="width:100%">Hepsini ertesi güne kaydır</button></form><form method=post action=/panel/gun/{{d0.isoformat()}}/gelmedi style=flex:1><input type=hidden name=t value={{csrf()}}><button class=d style="width:100%">Hepsi gelmedi</button></form></div><small>Ertesi güne kaydırırken saatler aynı kalır, hastalara yeni onay mesajı gönderilebilir. "Hepsi gelmedi": planlı tüm randevular mor "Gelmeyenler" listesine gider. İşlemden önce gelenleri "Geldi" yapın.</small></details>{% endif %}
-<div class=c><table>{% for lab, it, cont, span, skip in slots %}<tr><td style=width:56px><b>{{lab}}</b></td>{% if not skip %}<td{% if span>1 %} rowspan={{span}} style="vertical-align:top"{% endif %}>{% if cont or it %}<div style="display:flex;gap:6px;align-items:stretch">{% endif %}{% for c in cont %}<div style="flex:1;min-width:0;padding:3px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(c)}};background:{{rka(c)}};opacity:.8"><a href=/panel/tasi/{{c.id}}><b>{{c.name}}</b></a> <small>{{c.at.replace('T',' ')[11:16]}}–{{bitis(c)}} randevusu sürüyor</small></div>{% endfor %}{% for r in it %}<div style="flex:1;min-width:0;padding:5px 8px;margin:3px 0;border-radius:6px;{% if span>1 %}min-height:{{span*38}}px;box-sizing:border-box;{% endif %}border-left:6px solid {{rk(r)}};background:{% if r.status=='iptal' %}#eee{% else %}{{rka(r)}}{% endif %}"><a href=/panel/tasi/{{r.id}}><b>{{r.name}}</b></a> <small>{% if r.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{r.at.replace('T',' ')[11:16]}}{% if sure(r)>30 %}–{{bitis(r)}} <b>({{sure_yaz(sure(r))}})</b>{% endif %}{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · <b style="color:{{rk(r)}}">{{r.viewers}}</b>{% endif %}{% if r.son_isl and r.son_isl|lower!=(r.viewers or '')|lower %} · <span style="color:#777">işlem: {{r.son_isl}}</span>{% endif %}{% if r.id in bad %} · <b style="color:#666">aynı saatte başka randevu var</b>{% endif %}</small>
-<div style="margin-top:4px">{{ mini(r) }} {% if r.status=='planlandi' %}<a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href=/panel/tasi/{{r.id}}>Saati değiştir</a>{% if not (r.step and r.step[0]=='durum') %} <form method=post action=/panel/durum/{{r.id}} style="display:inline"><input type=hidden name=t value={{csrf()}}><button name=s value=gelmedi class=d style="padding:4px 10px;min-height:34px;font-size:14px">Gelmedi</button></form>{% endif %}{% endif %} <a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href="tel:{{r.phone}}">Ara</a> <a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href="/panel/mesaj/{{r.patient_id}}">Mesaj</a></div></div>{% endfor %}{% if cont or it %}</div>{% endif %}{% if not it %}{% if not cont %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="color:#25a244;text-decoration:none">+ boş</a>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="color:#999;text-decoration:none;font-size:13px">+ yine de randevu ver</a>{% endif %}{% endif %}</td>{% endif %}</tr>{% endfor %}</table></div>
+<div class=c><div style="display:grid;grid-template-columns:50px repeat({{L}},minmax(0,1fr)) 26px;column-gap:6px;grid-auto-rows:minmax(38px,auto)">
+{% for lab in labs %}{% set ri = loop.index %}<div style="grid-row:{{ri}};grid-column:1/-1;border-bottom:1px solid #eee"></div><div style="grid-row:{{ri}};grid-column:1;align-self:center"><b>{{lab}}</b></div>{% if not covered[loop.index0] %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="grid-row:{{ri}};grid-column:2/-1;align-self:center;color:#25a244;text-decoration:none">+ boş</a>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" title="Bu saate yine de randevu ver" style="grid-row:{{ri}};grid-column:{{L+2}};align-self:center;text-align:center;color:#999;text-decoration:none;font-size:20px">+</a>{% endif %}{% endfor %}
+{% for b in blocks %}{% set r = b.a %}<div style="grid-row:{{b.i+1}} / span {{b.n}};grid-column:{{b.lane+2}};align-self:stretch;margin:3px 0;padding:5px 8px;border-radius:6px;box-sizing:border-box;min-width:0;border-left:6px solid {{rk(r)}};background:{% if r.status=='iptal' %}#eee{% else %}{{rka(r)}}{% endif %}"><a href=/panel/tasi/{{r.id}}><b>{{r.name}}</b></a> <small>{% if r.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{r.at.replace('T',' ')[11:16]}}{% if sure(r)>30 %}–{{bitis(r)}} <b>({{sure_yaz(sure(r))}})</b>{% endif %}{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · <b style="color:{{rk(r)}}">{{r.viewers}}</b>{% endif %}{% if r.son_isl and r.son_isl|lower!=(r.viewers or '')|lower %} · <span style="color:#777">işlem: {{r.son_isl}}</span>{% endif %}</small>
+<div style="margin-top:4px">{{ mini(r) }} {% if r.status=='planlandi' %}<a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href=/panel/tasi/{{r.id}}>Saati değiştir</a>{% if not (r.step and r.step[0]=='durum') %} <form method=post action=/panel/durum/{{r.id}} style="display:inline"><input type=hidden name=t value={{csrf()}}><button name=s value=gelmedi class=d style="padding:4px 10px;min-height:34px;font-size:14px">Gelmedi</button></form>{% endif %}{% endif %} <a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href="tel:{{r.phone}}">Ara</a> <a class="b x" style="padding:4px 10px;min-height:34px;font-size:14px" href="/panel/mesaj/{{r.patient_id}}">Mesaj</a></div></div>{% endfor %}
+</div></div>
 {% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(r)}};background:{{rka(r)}}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}} · {{r.viewers}}</small></div>{% endfor %}</div>{% endif %}""",
-        d0=d0, slots=slots, diger=diger, bad=bad, aktif=sum(1 for x in rows if x['status']=='planlandi'), td=lambda n: dt.timedelta(days=n), gunad=GUNAD, taban=taban, today=dt.date.today(), aylik_link=aylik_link))
+        d0=d0, labs=labs, blocks=blocks, covered=covered, L=L, diger=diger, bad=bad, aktif=sum(1 for x in rows if x['status']=='planlandi'), td=lambda n: dt.timedelta(days=n), gunad=GUNAD, taban=taban, today=dt.date.today(), aylik_link=aylik_link))
 
 def _ay_html(y, m, secili, taban):
     import calendar
