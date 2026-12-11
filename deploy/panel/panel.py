@@ -876,6 +876,7 @@ def randevu():
         else:
             d.execute('INSERT INTO talepler(name,phone,at,created) VALUES(?,?,?,?)', (name, phone, at, now()))
             d.execute('INSERT INTO log(at,who,what) VALUES(?,?,?)', (now(), 'web', 'online randevu talebi: %s %s' % (name, at.replace('T', ' ')))); d.commit()
+            talep_epostasi(name, phone, at)
             return r(PUB, bitti=t.strftime('%d.%m.%Y %H:%M'), clinic=CLINIC, err=None, gunler=gunler, gun=gun, slots=[], gunad=GUNAD, tok='', f={})
     return r(PUB, bitti=None, clinic=CLINIC, err=err, gunler=gunler, gun=gun, slots=_bos_slotlar(gun), gunad=GUNAD, tok=_ser().dumps(time.time()), f=f)
 
@@ -1062,6 +1063,20 @@ def sms_netgsm(phone, text):
     d = phone_wa(phone)[2:] if phone_wa(phone).startswith('90') else phone_wa(phone)
     res = http_get('https://api.netgsm.com.tr/sms/send/get', dict(usercode=u, password=pw, gsmno=d, message=text, msgheader=h, dil='TR'))
     return res.split()[0] == '00'
+def talep_epostasi(name, phone, at):
+    # Yeni online talep gelince kurum e-postasina haber verir (sunucudaki mevcut randevu e-posta servisi uzerinden).
+    # Hata olursa panel etkilenmez; talep zaten panelde gorunur.
+    import json, threading, urllib.request
+    url = os.environ.get('MAILER_URL', 'http://127.0.0.1:8790/api/randevu')
+    if os.environ.get('TALEP_EPOSTA', '1') == '0': return
+    govde = 'Yeni online randevu talebi geldi.\n\nAd soyad: %s\nTelefon: %s\nIstenen zaman: %s\n\nOnaylamak veya baska saat onermek icin panelde Talep ekranini acin:\nhttps://podologdidemaksoy.com/panel/talepler' % (name, phone, at.replace('T', ' '))
+    veri = json.dumps(dict(name=name, phone=phone, lang='tr', kvkk=True, message=govde)).encode('utf-8')
+    def gonder():
+        try:
+            rq = urllib.request.Request(url, data=veri, headers={'Content-Type': 'application/json', 'Origin': 'https://podologdidemaksoy.com'})
+            urllib.request.urlopen(rq, timeout=15).read()
+        except Exception as e: print('talep e-postasi gonderilemedi:', type(e).__name__, flush=True)
+    threading.Thread(target=gonder, daemon=True).start()
 def telegram(text):
     t, c = os.environ.get('TG_TOKEN'), os.environ.get('TG_CHAT')
     if t and c:
