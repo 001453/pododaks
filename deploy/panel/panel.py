@@ -889,7 +889,7 @@ def talepler():
     return page("""<div class=c><b>Online randevu talepleri</b><br><small>Onayla'ya basınca randevu takvime yazılır ve onay mesajı hazırlanır. Uygun değilse "Uygun değil" ile başka saat yazılır.</small><br><small>Talep linki: <b>/panel/randevu</b> (Google profili ve siteye bu adres konur)</small></div>
 {% for a in rows %}<div class=c style="border-left:8px solid #25a244"><b>{{a.at.replace('T',' ')}}</b> · {{a.name}}<br><small>{{a.phone}} · talep: {{a.created}}</small>
 <div class=row style=margin-top:8px><form method=post action=/panel/talep/{{a.id}}/onay><input type=hidden name=t value={{csrf()}}><button class=g>Onayla</button></form>
-<form method=post action=/panel/talep/{{a.id}}/red><input type=hidden name=t value={{csrf()}}><button class=x>Uygun değil</button></form><a class="b x" href="tel:{{a.phone}}">Ara</a></div></div>{% else %}<div class=c>Bekleyen talep yok.</div>{% endfor %}
+<form method=post action=/panel/talep/{{a.id}}/red target=_blank data-sonra="/panel/talepler"><input type=hidden name=t value={{csrf()}}><button class=x>Uygun değil</button></form><a class="b x" href="tel:{{a.phone}}">Ara</a></div></div>{% else %}<div class=c>Bekleyen talep yok.</div>{% endfor %}
 {% if son %}<div class=c><b>Son sonuçlanan talepler</b>{% for a in son %}<div><small>{{a.at.replace('T',' ')}} · {{a.name}} · {{a.status}}</small></div>{% endfor %}</div>{% endif %}""", rows=rows, son=son)
 
 @app.route('/panel/talep/<int:i>/<islem>', methods=['POST'])
