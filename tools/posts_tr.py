@@ -1,6 +1,81 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='sporcularda-ayak-sorunlari', img='sporcu', date='2026-12-12',
+  title='Sporcularda Ayak ve Tırnak Sorunları: Siyah Tırnak, Su Toplaması ve Nasır',
+  short='Sporcularda Ayak Sorunları',
+  desc='Koşucularda ve spor yapanlarda sık görülen siyah tırnak, su toplaması, nasır ve ayak mantarı nasıl önlenir? Evde dikkat edilecekler ve hekime başvuru zamanı.',
+  lead='Düzenli spor yapanlarda ayak ve tırnaklarda sık görülen sorunlar, korunma yolları ve ne zaman başvurulması gerektiği.',
+  body='''<p>Koşu, futbol, yürüyüş, fitness ya da dans... Hangi sporu yaparsanız yapın, ayaklarınız her antrenmanda tekrar tekrar darbe, sürtünme, sıcak ve nem ile karşılaşır. Küçük bir baskı noktası haftalar içinde ağrılı bir soruna dönüşebilir. Bu yazıda sporcularda sık görülen ayak ve tırnak sorunlarını ve nasıl önlenebileceğini özetledik.</p>
+<h2>Siyah tırnak (tırnak altı morarma)</h2>
+<p>Koşu ve yokuş inişlerinde ayak ayakkabının önüne tekrar tekrar çarpar. Tırnağın altında kan birikir ve tırnak mor, kahverengi ya da siyaha döner. Çoğu zaman tek bir ağır darbeden ya da uzun bir antrenmandan sonra ortaya çıkar. Tırnak aylar içinde yerinden ayrılıp düşebilir ve altından yenisi çıkar.</p>
+<ul><li>Tırnak altındaki kanı kendiniz delerek boşaltmaya çalışmayın; enfeksiyon riski vardır.</li>
+<li>Zonklayıcı şiddetli ağrı, tırnak çevresinde kızarıklık, şişlik ya da akıntı varsa hekime başvurun.</li>
+<li>Darbe hatırlamıyorsanız ve tırnakta uzayla birlikte ilerlemeyen koyu bir çizgi ya da leke varsa bunu mutlaka bir hekime gösterin.</li></ul>
+<h2>Su toplaması</h2>
+<p>Sürtünme ve nem derinin üst katmanlarını ayırır, aradaki boşluk sıvıyla dolar. Çoğunlukla topuk, parmak kenarları ve ayak ucunda görülür.</p>
+<ul><li>Su toplamış bölgeyi mümkünse patlatmayın; üstündeki deri doğal bir koruma görevi görür. Sürtünmeyi azaltacak şekilde temiz bir bantla kapatın.</li>
+<li>Kendiliğinden patlarsa bölgeyi temiz suyla yıkayın, kurulayın ve temiz bir pansumanla kapatın.</li>
+<li>Kızarıklık yayılıyor, akıntı ya da ağrı artıyorsa hekime başvurun.</li>
+<li>Şeker hastalığı ya da his kaybı olanlar su toplamasına kendileri müdahale etmemeli, hemen hekime başvurmalıdır.</li></ul>
+<h2>Nasır ve sertleşmiş deri</h2>
+<p>Aynı noktaya binen tekrarlayan baskı deriyi kalınlaştırır. Antrenman sonrası yürürken ağrı yapıyorsa bu nokta artık sizi rahatsız ediyor demektir. Nasırı kesmek ya da asitli bantlarla yakmak yerine baskının kaynağını (ayakkabı, çorap, adım şekli) bulmak önemlidir. Ayrıntılar için <a href="/yazilar/nasir-olusumunu-azaltma/">nasır oluşumunu azaltma</a> yazımıza bakabilirsiniz.</p>
+<h2>Batık tırnak</h2>
+<p>Tırnakları köşelerinden oyarak ya da çok kısa kesmek, sporcularda tırnak batmasının en sık nedenlerindendir. Sıkı spor ayakkabısı ve sürekli darbe de bunu tetikler. Tırnaklar düz kesilmeli, köşeler derinden alınmamalıdır. Nasıl kesileceğini <a href="/yazilar/ayak-tirnagi-nasil-kesilir/">ayak tırnağı nasıl kesilir</a> yazımızda anlattık.</p>
+<h2>Ayak mantarı ve terleme</h2>
+<p>Terli çorap, kapalı ayakkabı, ortak duş ve soyunma odaları mantar ve kokunun en sık görüldüğü ortamlardır. Parmak aralarında kaşıntı, soyulma ve beyazlaşma ilk işaretler olabilir.</p>
+<ul><li>Antrenman sonrası ayakları yıkayın, özellikle parmak aralarını iyice kurulayın.</li>
+<li>Ortak duşlarda ve soyunma odalarında terlik giyin.</li>
+<li>Terleyen çorabı hemen değiştirin; nemi dışarı atan çoraplar tercih edin.</li>
+<li>Spor ayakkabısını her gün giymeyin, içinin kurumasına zaman tanıyın.</li></ul>
+<p>Terleme ve koku hakkında daha fazlası için <a href="/yazilar/ayak-terlemesi-ve-koku/">ayak terlemesi ve koku</a> yazımızı okuyabilirsiniz.</p>
+<h2>Önlemek için neler yapılabilir?</h2>
+<ul><li><strong>Doğru ayakkabı:</strong> Ayakkabıyı akşam, spor çorabınızla deneyin. Parmak ucunda yaklaşık bir başparmak genişliğinde boşluk kalmalı. Ayrıntılar <a href="/yazilar/dogru-ayakkabi-secimi/">doğru ayakkabı seçimi</a> yazımızda.</li>
+<li><strong>Kademeli artış:</strong> Mesafeyi ya da yoğunluğu bir anda artırmayın.</li>
+<li><strong>Bağcık ayarı:</strong> Ayak ucuna ve tırnağa binen baskıyı azaltmak için bağcığı ayağınıza göre gevşetin ya da sıkın.</li>
+<li><strong>Çorap seçimi:</strong> Dikişsiz ya da düz dikişli, nemi tutmayan çoraplar sürtünmeyi azaltır.</li>
+<li><strong>Düzenli kontrol:</strong> Antrenmandan sonra ayak tabanına, topuğa ve tırnaklara göz atın.</li></ul>
+<h2>Podolojik bakımın rolü</h2>
+<p>Podolog, sertleşmiş deriyi ve nasırı kontrollü şekilde inceltir, tırnak bakımı yapar ve ayakkabı, çorap ve tırnak kesimi konusunda size özel önerilerde bulunur. Podolog teşhis koymaz; şüpheli bir durum gördüğünde sizi hekime yönlendirir. Bakım, sorun büyümeden yapıldığında antrenmanınızı aksatmadan sürdürmenize yardımcı olur.</p>
+<h2>Ne zaman hekime başvurmalısınız?</h2>
+<p>Şiddetli ya da giderek artan ağrı, yayılan kızarıklık, şişlik, sıcaklık artışı, akıntı, ateş, iyileşmeyen yara ya da ayakta ani renk değişimi varsa vakit kaybetmeden hekime başvurun. Şeker hastalığı ve dolaşım sorunu olanlar ayaklarındaki her yaraya aynı gün dikkat etmelidir.</p>'''),
+
+ dict(slug='yaslilarda-ayak-bakimi', img='koruyucu', date='2026-12-12',
+  title='Yaşlı Yakınlarınız İçin Ayak Bakımı: Evde Nelere Dikkat Edilmeli?',
+  short='Yaşlılarda Ayak Bakımı',
+  desc='Anne, baba ya da büyükler için ayak bakımı: günlük kontrol, tırnak kesimi, ayakkabı ve çorap seçimi, yanık riski ve hekime ne zaman başvurulacağı.',
+  lead='Yaşlı yakınlarınızın ayak sağlığını korumak için evde yapılabilecekler ve dikkat edilmesi gereken uyarı işaretleri.',
+  body='''<p>Yaş ilerledikçe ayaklara bakmak zorlaşır. Eğilmek, ayağı görmek ya da kalınlaşmış tırnağı kesmek her zaman mümkün olmayabilir. Ayakta his azaldığında küçük bir yara fark edilmeden günlerce ilerleyebilir. Bu yüzden yakınların ve bakım verenlerin ayaklara düzenli göz atması önemlidir.</p>
+<h2>Neden ayak bakımı yaşla birlikte zorlaşır?</h2>
+<ul><li><strong>Görme ve esneklik:</strong> Ayak tabanı, parmak araları ve tırnaklar görülemez ya da ulaşılamaz hâle gelir.</li>
+<li><strong>Kalınlaşan tırnaklar:</strong> Tırnaklar sertleşir, kesmek zorlaşır, yanlış kesim batmaya yol açabilir.</li>
+<li><strong>Kuruyan deri:</strong> Deri incelir ve kurur, topuklar çatlamaya yatkın olur.</li>
+<li><strong>His ve dolaşım değişiklikleri:</strong> Sıcak, soğuk ya da acı daha geç fark edilir; yaralar geç iyileşir.</li></ul>
+<h2>Günlük ayak kontrolü</h2>
+<p>Her gün, tercihen akşam, ayaklara birkaç dakika bakın. Ayak tabanı görülemiyorsa küçük bir ayna ya da bakım verenin yardımı kullanılabilir. Şunlara bakın:</p>
+<ul><li>Kızarıklık, çatlak, kabarcık, kesik ya da yara</li>
+<li>Parmak aralarında beyazlaşma, soyulma veya nem</li>
+<li>Tırnak kenarlarında kızarıklık ve şişlik</li>
+<li>Ayakta renk değişikliği, şişlik ya da koku</li></ul>
+<h2>Yıkama, kurulama, nemlendirme</h2>
+<p>Ayaklar ılık suyla yıkanmalı, suyun ısısı önce bir başka kişi tarafından dirsekle kontrol edilmelidir; his azalmışsa çok sıcak su yanığa yol açabilir. Yıkadıktan sonra özellikle parmak araları iyice kurulanmalıdır. Topuğa ve tabana nemlendirici sürülür, parmak aralarına sürülmez.</p>
+<h2>Tırnak kesimi</h2>
+<p>Tırnaklar düz kesilmeli, köşeler oyulmamalıdır. Kalın, sert, renk değiştirmiş ya da şekli bozulmuş tırnakları evde zorlamayın; makas ya da cımbızla müdahale yara ve batmaya neden olabilir. Diyabeti ya da dolaşım sorunu olanların tırnaklarını bir sağlık profesyoneline bırakması daha güvenlidir. Nasıl kesileceği için <a href="/yazilar/ayak-tirnagi-nasil-kesilir/">ayak tırnağı nasıl kesilir</a>, kalınlaşan tırnaklar için <a href="/yazilar/yasla-kalinlasan-tirnaklar/">yaşla kalınlaşan tırnaklar</a> yazılarına bakabilirsiniz.</p>
+<h2>Ayakkabı ve çorap</h2>
+<ul><li>Ayakkabı ayağı sıkmamalı, parmakların hareket edebileceği genişlikte olmalı.</li>
+<li>Taban kaymaz olmalı; düşme riskini azaltır.</li>
+<li>Çorap lastiği bacağı sıkmamalı; dikişsiz, pamuklu ya da nemi dışarı atan çoraplar uygundur.</li>
+<li>Evde bile çıplak ayakla ya da sadece çorapla gezmek yerine rahat, kaymaz terlik tercih edin.</li></ul>
+<p>Daha ayrıntılı bilgi için <a href="/yazilar/dogru-ayakkabi-secimi/">doğru ayakkabı seçimi</a> yazımıza göz atın.</p>
+<h2>Yanık ve yaralanmaya karşı</h2>
+<p>Ayakta his azalmışsa sıcak su torbası, elektrikli ısıtıcı ya da sobaya yakın oturmak fark edilmeden yanığa yol açabilir. Ayakları ısıtmak için bunları kullanmayın; kalın ve yumuşak çorap tercih edin.</p>
+<h2>Kimler özellikle dikkatli olmalı?</h2>
+<p>Şeker hastalığı, damar tıkanıklığı, ayakta his kaybı ya da uzun süredir iyileşmeyen yarası olan yaşlılar ayaklarına her gün bakmalı ve düzenli kontrol yaptırmalıdır. Diyabetli ayak bakımı için <a href="/yazilar/diyabetik-ayakta-gunluk-bakim/">günlük bakım yazımızı</a> okuyabilirsiniz.</p>
+<h2>Podolojik bakım ne zaman düşünülebilir?</h2>
+<p>Kalınlaşmış tırnaklar, nasır, sertleşmiş deri ve çatlaklar için podolojik bakım düşünülebilir. Bakım steril aletlerle yapılır ve evde nelere dikkat edileceği anlatılır. Podolog teşhis koymaz; hekim değerlendirmesi gereken bir durum fark ettiğinde sizi yönlendirir.</p>
+<h2>Ne zaman hekime başvurmalısınız?</h2>
+<p>Yara, akıntı, yayılan kızarıklık, şişlik, ayakta soğukluk ya da solukluk, ani renk değişimi, ateş ve giderek artan ağrı hekim değerlendirmesi gerektirir. Bu belirtilerde beklemeden bir hekime başvurun.</p>'''),
+
  dict(slug='kisin-ayak-bakimi', img='ayakkabi', date='2026-12-09',
   title='Kışın Ayak Bakımı: Bot, Kalın Çorap ve Kuru Havada Nelere Dikkat Edilmeli?',
   short='Kışın Ayak Bakımı',
