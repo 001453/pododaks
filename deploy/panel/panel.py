@@ -46,6 +46,9 @@ def db():
         g.db = sqlite3.connect(DB); g.db.row_factory = sqlite3.Row; g.db.executescript(SCHEMA)
         if 'viewers' not in [r[1] for r in g.db.execute('PRAGMA table_info(appts)')]:
             g.db.execute("ALTER TABLE appts ADD COLUMN viewers TEXT DEFAULT ''"); g.db.execute("UPDATE appts SET viewers=''"); g.db.commit()
+        for tb in ('talepler', 'patients'):
+            if 'dil' not in [r[1] for r in g.db.execute('PRAGMA table_info(%s)' % tb)]:
+                g.db.execute("ALTER TABLE %s ADD COLUMN dil TEXT" % tb); g.db.commit()
         for col in ('missed', 'onay_gon', 'prev', 'prev_at', 'kontrol_ok', 'yorum', 'kontrol', 'sure', 'son_isl'):
             if col not in [r[1] for r in g.db.execute('PRAGMA table_info(appts)')]:
                 g.db.execute("ALTER TABLE appts ADD COLUMN %s TEXT" % col); g.db.commit()
@@ -97,16 +100,31 @@ def imza():
     from flask import has_request_context
     u = (session.get('u') or '').lower() if has_request_context() else ''
     return IMZA.get(u, CLINIC)
-def reminder_text(name, at):
-    d = dt.datetime.strptime(at.replace(' ', 'T')[:16], '%Y-%m-%dT%H:%M')
-    return 'Merhaba %s, %s tarihinde saat %s için randevunuzu hatırlatmak isteriz. Gelemeyecekseniz lütfen haber veriniz.\n%s' % (
-        name, d.strftime('%d.%m.%Y'), d.strftime('%H:%M'), imza())
-
+DILLER = ('tr', 'en', 'de', 'ru', 'ar')
+def _dl(dil): return dil if dil in DILLER else 'tr'
+def reminder_text(name, at, dil='tr'):
+    d = dt.datetime.strptime(at.replace(' ', 'T')[:16], '%Y-%m-%dT%H:%M'); dil = _dl(dil)
+    D, H = d.strftime('%d.%m.%Y'), d.strftime('%H:%M')
+    if dil == 'en': return 'Hello %s, a friendly reminder of your appointment on %s at %s (Istanbul time). If you cannot come, please let us know.\n%s' % (name, D, H, imza())
+    if dil == 'de': return 'Guten Tag %s, wir erinnern Sie an Ihren Termin am %s um %s Uhr (Istanbuler Zeit). Falls Sie nicht kommen können, geben Sie uns bitte Bescheid.\n%s' % (name, D, H, imza())
+    if dil == 'ru': return 'Здравствуйте, %s! Напоминаем о вашей записи на %s в %s (стамбульское время). Если вы не сможете прийти, пожалуйста, сообщите нам.\n%s' % (name, D, H, imza())
+    if dil == 'ar': return 'مرحباً %s، نذكّرك بموعدك بتاريخ %s الساعة %s (بتوقيت إسطنبول). إذا لم تتمكن من الحضور، يرجى إبلاغنا.\n%s' % (name, D, H, imza())
+    return 'Merhaba %s, %s tarihinde saat %s için randevunuzu hatırlatmak isteriz. Gelemeyecekseniz lütfen haber veriniz.\n%s' % (name, D, H, imza())
 def _dt(at): return dt.datetime.strptime(at.replace(' ', 'T')[:16], '%Y-%m-%dT%H:%M')
-def confirm_text(name, at):
-    d = _dt(at)
-    return 'Merhaba %s, randevunuz %s tarihinde saat %s için oluşturuldu.\nAdres: %s\nHarita: %s\nGelemeyecekseniz lütfen haber veriniz.\n%s' % (
-        name, d.strftime('%d.%m.%Y'), d.strftime('%H:%M'), ADRES, HARITA, imza())
+def confirm_text(name, at, dil='tr'):
+    d = _dt(at); dil = _dl(dil); D, H = d.strftime('%d.%m.%Y'), d.strftime('%H:%M')
+    if dil == 'en': return 'Hello %s, your appointment is booked for %s at %s (Istanbul time).\nAddress: %s\nMap: %s\nIf you cannot come, please let us know.\n%s' % (name, D, H, ADRES, HARITA, imza())
+    if dil == 'de': return 'Guten Tag %s, Ihr Termin ist für den %s um %s Uhr (Istanbuler Zeit) eingetragen.\nAdresse: %s\nKarte: %s\nFalls Sie nicht kommen können, geben Sie uns bitte Bescheid.\n%s' % (name, D, H, ADRES, HARITA, imza())
+    if dil == 'ru': return 'Здравствуйте, %s! Ваша запись оформлена на %s в %s (стамбульское время).\nАдрес: %s\nКарта: %s\nЕсли вы не сможете прийти, пожалуйста, сообщите нам.\n%s' % (name, D, H, ADRES, HARITA, imza())
+    if dil == 'ar': return 'مرحباً %s، تم تأكيد موعدك بتاريخ %s الساعة %s (بتوقيت إسطنبول).\nالعنوان: %s\nالخريطة: %s\nإذا لم تتمكن من الحضور، يرجى إبلاغنا.\n%s' % (name, D, H, ADRES, HARITA, imza())
+    return 'Merhaba %s, randevunuz %s tarihinde saat %s için oluşturuldu.\nAdres: %s\nHarita: %s\nGelemeyecekseniz lütfen haber veriniz.\n%s' % (name, D, H, ADRES, HARITA, imza())
+def red_text(name, at, dil='tr'):
+    d = _dt(at); dil = _dl(dil); D, H = d.strftime('%d.%m.%Y'), d.strftime('%H:%M')
+    if dil == 'en': return 'Hello %s, unfortunately %s %s is not available. Please write us another day and time that suits you and we will arrange it.\n%s' % (name, D, H, imza())
+    if dil == 'de': return 'Guten Tag %s, leider ist der %s um %s Uhr nicht verfügbar. Schreiben Sie uns gern einen anderen Tag und eine andere Uhrzeit, dann richten wir es ein.\n%s' % (name, D, H, imza())
+    if dil == 'ru': return 'Здравствуйте, %s! К сожалению, на %s в %s записаться нельзя. Напишите, пожалуйста, другой удобный день и время, и мы всё организуем.\n%s' % (name, D, H, imza())
+    if dil == 'ar': return 'مرحباً %s، للأسف الموعد %s الساعة %s غير متاح. يرجى كتابة يوم ووقت آخر يناسبك وسنقوم بترتيبه.\n%s' % (name, D, H, imza())
+    return 'Merhaba %s, %s için talebiniz o saatte uygun değil. Size uygun başka bir gün ve saat yazarsanız ayarlayalım.\n%s' % (name, d.strftime('%d.%m.%Y %H:%M'), imza())
 def missed_text(name, at):
     return 'Merhaba %s, %s tarihli randevunuza gelemediniz. Yeni bir randevu planlamak isterseniz bize yazabilirsiniz.\n%s' % (name, _dt(at).strftime('%d.%m.%Y'), imza())
 def review_text(name):
@@ -461,8 +479,8 @@ def geri(i):
         log('durum geri alindi: %s' % a['prev'], i)
     return redirect(request.form.get('sonra') or '/panel/')
 
-ADIM = {'onay': ('onay_gon', lambda a: confirm_text(a['name'], a['at']), 'onay mesaji gonderildi'),
-        'hatirlat': ('reminded', lambda a: reminder_text(a['name'], a['at']), 'hatirlatma gonderildi'),
+ADIM = {'onay': ('onay_gon', lambda a: confirm_text(a['name'], a['at'], a['dil']), 'onay mesaji gonderildi'),
+        'hatirlat': ('reminded', lambda a: reminder_text(a['name'], a['at'], a['dil']), 'hatirlatma gonderildi'),
         'yeniden': ('missed', lambda a: missed_text(a['name'], a['at']), 'gelmeyene mesaj yazildi'),
         'yorum': ('yorum', lambda a: review_text(a['name']), 'yorum istegi gonderildi')}
 
@@ -470,7 +488,7 @@ ADIM = {'onay': ('onay_gon', lambda a: confirm_text(a['name'], a['at']), 'onay m
 @login_required
 def adim(i, tur):
     if tur not in ADIM or (tur == 'yorum' and not REVIEW_URL): abort(404)
-    a = db().execute('SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.id=?', (i,)).fetchone() or abort(404)
+    a = db().execute('SELECT a.*,p.name,p.phone,p.dil FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.id=?', (i,)).fetchone() or abort(404)
     col, txt, lg = ADIM[tur]
     db().execute('UPDATE appts SET %s=? WHERE id=?' % col, (now(), i)); db().commit(); log(lg, i)
     return redirect(wa_link(a['phone'], txt(a)))
@@ -832,25 +850,53 @@ def _bos_slotlar(d0):
             out.append(t.strftime('%Y-%m-%dT%H:%M'))
     return out
 
-PUB = """<!doctype html><html lang=tr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><title>Randevu Talebi</title>
+TXT = {
+ 'tr': dict(title='Randevu Talebi', sub='Randevu talebi', s1='1. Gün seçin', s2='2. Saat seçin', s3='3. Bilgileriniz', gunler=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],
+   bos='Bu gün için boş saat kalmadı, başka bir gün seçin.', ad='Ad soyad', tel='Telefon', telph='05xx xxx xx xx',
+   kvkk='Adım ve telefon numaramın, randevu talebimin değerlendirilmesi ve bana ulaşılması amacıyla işlenmesini kabul ediyorum. Bu forma sağlık bilgisi yazmayacağım.', kvkkl='KVKK aydınlatma metni', kvkku='/kvkk/',
+   btn='Randevu talebi gönder', ok='Talebiniz alındı.', okt='{w} için talebiniz ekibimize ulaştı. Onaylandığında WhatsApp veya telefonla size haber vereceğiz. <b>Onay mesajı gelene kadar randevu kesinleşmiş sayılmaz.</b>', acil='Acil bir durumda lütfen bizi telefonla arayın.', tz='',
+   e_bekle='Lütfen birkaç saniye sonra tekrar gönderin.', e_bilgi='Ad soyad ve geçerli bir telefon numarası yazın (örnek: 0532 123 45 67).', e_onay='Devam etmek için onay kutusunu işaretleyin.', e_saat='Seçtiğiniz saat artık uygun değil, lütfen başka bir saat seçin.', e_dolu='Şu an yeni talep alamıyoruz. Lütfen bizi telefonla arayın.'),
+ 'en': dict(title='Appointment request', sub='Appointment request', s1='1. Choose a day', s2='2. Choose a time', s3='3. Your details', gunler=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+   bos='No free times left on this day, please choose another day.', ad='Full name', tel='Phone (with country code)', telph='+44 7xxx xxx xxx',
+   kvkk='I agree that my name and phone number are processed to handle my appointment request and to contact me. I will not write any health information in this form.', kvkkl='Privacy notice', kvkku='/en/privacy/',
+   btn='Send appointment request', ok='Your request has been received.', okt='Your request for {w} has reached our team. We will confirm by WhatsApp or phone. <b>Your appointment is not confirmed until you receive our confirmation message.</b> You can write to us in your own language.', acil='In an emergency, please call us by phone.', tz='All times are Istanbul time (UTC+3).',
+   e_bekle='Please wait a few seconds and send again.', e_bilgi='Please enter your full name and a valid phone number with country code (for example +44 7911 123456).', e_onay='Please tick the consent box to continue.', e_saat='The time you chose is no longer available, please choose another time.', e_dolu='We cannot take new requests right now. Please call us.'),
+ 'de': dict(title='Terminanfrage', sub='Terminanfrage', s1='1. Tag wählen', s2='2. Uhrzeit wählen', s3='3. Ihre Angaben', gunler=['Mo','Di','Mi','Do','Fr','Sa','So'],
+   bos='An diesem Tag ist keine Uhrzeit mehr frei, bitte wählen Sie einen anderen Tag.', ad='Vor- und Nachname', tel='Telefon (mit Landesvorwahl)', telph='+49 15x xxxxxxxx',
+   kvkk='Ich bin damit einverstanden, dass mein Name und meine Telefonnummer zur Bearbeitung meiner Terminanfrage und zur Kontaktaufnahme verarbeitet werden. Ich schreibe keine Gesundheitsdaten in dieses Formular.', kvkkl='Datenschutzhinweis', kvkku='/de/privacy/',
+   btn='Terminanfrage senden', ok='Ihre Anfrage ist eingegangen.', okt='Ihre Anfrage für {w} ist bei unserem Team angekommen. Wir bestätigen per WhatsApp oder Telefon. <b>Der Termin gilt erst als bestätigt, wenn Sie unsere Bestätigungsnachricht erhalten haben.</b> Sie können uns in Ihrer eigenen Sprache schreiben.', acil='Im Notfall rufen Sie uns bitte telefonisch an.', tz='Alle Zeiten sind Istanbuler Zeit (UTC+3).',
+   e_bekle='Bitte warten Sie einige Sekunden und senden Sie erneut.', e_bilgi='Bitte geben Sie Ihren Namen und eine gültige Telefonnummer mit Landesvorwahl an (z. B. +49 151 12345678).', e_onay='Bitte setzen Sie das Häkchen bei der Einwilligung.', e_saat='Die gewählte Uhrzeit ist nicht mehr frei, bitte wählen Sie eine andere.', e_dolu='Wir können derzeit keine neuen Anfragen annehmen. Bitte rufen Sie uns an.'),
+ 'ru': dict(title='Запрос на запись', sub='Запрос на запись', s1='1. Выберите день', s2='2. Выберите время', s3='3. Ваши данные', gunler=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
+   bos='На этот день свободного времени не осталось, выберите другой день.', ad='Имя и фамилия', tel='Телефон (с кодом страны)', telph='+7 9xx xxx xx xx',
+   kvkk='Я согласен(на) на обработку моего имени и номера телефона для рассмотрения запроса на запись и связи со мной. Я не буду указывать в этой форме сведения о здоровье.', kvkkl='Уведомление о конфиденциальности', kvkku='/ru/privacy/',
+   btn='Отправить запрос на запись', ok='Ваш запрос получен.', okt='Ваш запрос на {w} получен нашей командой. Мы подтвердим запись через WhatsApp или по телефону. <b>Запись считается подтверждённой только после нашего сообщения.</b> Вы можете писать нам на своём языке.', acil='В экстренном случае, пожалуйста, позвоните нам.', tz='Время указано стамбульское (UTC+3).',
+   e_bekle='Подождите несколько секунд и отправьте снова.', e_bilgi='Укажите имя и действующий номер телефона с кодом страны (например, +7 912 345 67 89).', e_onay='Отметьте галочку согласия, чтобы продолжить.', e_saat='Выбранное время уже недоступно, выберите другое.', e_dolu='Сейчас мы не можем принять новые запросы. Пожалуйста, позвоните нам.'),
+ 'ar': dict(title='طلب موعد', sub='طلب موعد', s1='1. اختر اليوم', s2='2. اختر الوقت', s3='3. بياناتك', gunler=['الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'],
+   bos='لا توجد أوقات متاحة في هذا اليوم، يرجى اختيار يوم آخر.', ad='الاسم الكامل', tel='رقم الهاتف (مع رمز الدولة)', telph='+966 5x xxx xxxx',
+   kvkk='أوافق على معالجة اسمي ورقم هاتفي لغرض تقييم طلب الموعد والتواصل معي. لن أكتب أي معلومات صحية في هذا النموذج.', kvkkl='إشعار الخصوصية', kvkku='/ar/privacy/',
+   btn='إرسال طلب الموعد', ok='تم استلام طلبك.', okt='وصل طلبك لموعد {w} إلى فريقنا. سنؤكد لك عبر واتساب أو الهاتف. <b>لا يُعتبر الموعد مؤكداً حتى تصلك رسالة التأكيد.</b> يمكنك مراسلتنا بلغتك.', acil='في الحالات الطارئة يرجى الاتصال بنا هاتفياً.', tz='جميع الأوقات بتوقيت إسطنبول (UTC+3).',
+   e_bekle='يرجى الانتظار بضع ثوانٍ ثم الإرسال مرة أخرى.', e_bilgi='يرجى كتابة اسمك ورقم هاتف صحيح مع رمز الدولة (مثال: +966 5x xxx xxxx).', e_onay='يرجى تحديد مربع الموافقة للمتابعة.', e_saat='الوقت الذي اخترته لم يعد متاحاً، يرجى اختيار وقت آخر.', e_dolu='لا يمكننا استقبال طلبات جديدة حالياً. يرجى الاتصال بنا.'),
+}
+PUB = """<!doctype html><html lang={{dil}} dir="{{'rtl' if dil=='ar' else 'ltr'}}"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><title>{{t.title}}</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f5;color:#222}main{max-width:560px;margin:0 auto;padding:14px}h1{font-size:22px;margin:8px 0}.c{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0001}
 .g{display:flex;flex-wrap:wrap;gap:8px}.g a{padding:9px 12px;border-radius:10px;background:#eef2ef;text-decoration:none;color:#222;font-size:15px;text-align:center}.g a.on{background:#25a244;color:#fff}
 .s{position:relative}.s input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.s span{display:block;padding:10px 14px;border-radius:10px;background:#eef2ef;font-size:16px}.s input:checked+span{background:#25a244;color:#fff}.s input:focus-visible+span{outline:3px solid #1e6fd9}
 input[type=text],input[type=tel]{width:100%;box-sizing:border-box;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:10px;margin:4px 0 10px}button{width:100%;padding:15px;font-size:18px;border:0;border-radius:12px;background:#25a244;color:#fff}
-.e{background:#fdecea;color:#b3261e;padding:10px;border-radius:10px}.k{font-size:14px;color:#444}.h{position:absolute;left:-9999px}small{color:#555}</style></head><body><main>
-<h1>{{clinic}}</h1><div>Randevu talebi</div>{% if bitti %}<div class=c><b>Talebiniz alındı.</b><p>{{bitti}} için talebiniz ekibimize ulaştı. Onaylandığında WhatsApp veya telefonla size haber vereceğiz. <b>Onay mesajı gelene kadar randevu kesinleşmiş sayılmaz.</b></p><p class=k>Acil bir durumda lütfen bizi telefonla arayın.</p></div>
+.e{background:#fdecea;color:#b3261e;padding:10px;border-radius:10px}.k{font-size:14px;color:#444}.h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}small{color:#555}.lg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.lg a{padding:4px 10px;border-radius:8px;background:#e3e9e5;color:#222;text-decoration:none;font-size:14px}.lg a.on{background:#222;color:#fff}</style></head><body><main>
+<h1>{{clinic}}</h1><div class=lg>{% for k in ['tr','en','de','ru','ar'] %}<a href="/panel/randevu?dil={{k}}" class="{{'on' if k==dil else ''}}">{{k|upper}}</a>{% endfor %}</div><div>{{t.sub}}</div>{% if bitti %}<div class=c><b>{{t.ok}}</b><p>{{t.okt.replace('{w}', bitti)|safe}}</p><p class=k>{{t.acil}}</p></div>
 {% else %}{% if err %}<div class="c e">{{err}}</div>{% endif %}
-<div class=c><b>1. Gün seçin</b><div class=g style=margin-top:8px>{% for d in gunler %}<a href="/panel/randevu?gun={{d.isoformat()}}" class="{{'on' if d==gun else ''}}">{{['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'][d.weekday()]}}<br>{{d.strftime('%d.%m')}}</a>{% endfor %}</div></div>
-<form method=post class=c><input type=hidden name=k value="{{tok}}"><div class=h><label>Web<input name=web autocomplete=off tabindex=-1></label></div>
-<b>2. Saat seçin</b> <small>({{gun.strftime('%d.%m.%Y')}} {{gunad[gun.weekday()]}})</small><div class=g style=margin:8px>{% for s in slots %}<label class=s><input type=radio name=at value="{{s}}" required><span>{{s[11:]}}</span></label>{% else %}<small>Bu gün için boş saat kalmadı, başka bir gün seçin.</small>{% endfor %}</div>
-<b>3. Bilgileriniz</b><br><label>Ad soyad<input type=text name=name maxlength=60 required autocomplete=name value="{{f.get('name','')}}"></label><label>Telefon<input type=tel name=phone maxlength=20 required autocomplete=tel placeholder="05xx xxx xx xx" value="{{f.get('phone','')}}"></label>
-<label class=k><input type=checkbox name=kvkk value=1 required> Adım ve telefon numaramın, randevu talebimin değerlendirilmesi ve bana ulaşılması amacıyla işlenmesini kabul ediyorum. Bu forma sağlık bilgisi yazmayacağım. <a href="/kvkk/" target=_blank rel=noopener>KVKK aydınlatma metni</a></label><br><br>
-<button {{'disabled' if not slots}}>Randevu talebi gönder</button></form>{% endif %}</main></body></html>"""
+<div class=c><b>{{t.s1}}</b><div class=g style=margin-top:8px>{% for d in gunler %}<a href="/panel/randevu?dil={{dil}}&gun={{d.isoformat()}}" class="{{'on' if d==gun else ''}}">{{t.gunler[d.weekday()]}}<br>{{d.strftime('%d.%m')}}</a>{% endfor %}</div></div>
+<form method=post class=c><input type=hidden name=k value="{{tok}}"><input type=hidden name=dil value="{{dil}}"><div class=h><label>Web<input name=web autocomplete=off tabindex=-1></label></div>
+<b>{{t.s2}}</b> <small>({{gun.strftime('%d.%m.%Y')}} {{t.gunler[gun.weekday()]}}){% if t.tz %} · {{t.tz}}{% endif %}</small><div class=g style=margin:8px>{% for s in slots %}<label class=s><input type=radio name=at value="{{s}}" required><span>{{s[11:]}}</span></label>{% else %}<small>{{t.bos}}</small>{% endfor %}</div>
+<b>{{t.s3}}</b><br><label>{{t.ad}}<input type=text name=name maxlength=60 required autocomplete=name value="{{f.get('name','')}}"></label><label>{{t.tel}}<input type=tel name=phone maxlength=24 required autocomplete=tel placeholder="{{t.telph}}" value="{{f.get('phone','')}}" dir=ltr></label>
+<label class=k><input type=checkbox name=kvkk value=1 required> {{t.kvkk}} <a href="{{t.kvkku}}" target=_blank rel=noopener>{{t.kvkkl}}</a></label><br><br>
+<button {{'disabled' if not slots}}>{{t.btn}}</button></form>{% endif %}</main></body></html>"""
 
 @app.route('/panel/randevu', methods=['GET', 'POST'])
 def randevu():
     from flask import render_template_string as r
     d = db(); today = dt.date.today()
+    dil = _dl((request.form.get('dil') or request.args.get('dil') or 'tr').lower()); t_ = TXT[dil]
     gunler = [today + dt.timedelta(days=i) for i in range(ONLINE_ILERI) if (today + dt.timedelta(days=i)).weekday() in ONLINE_GUN]
     if not gunler: abort(404)
     try: gun = dt.date.fromisoformat(request.args.get('gun', ''))
@@ -860,25 +906,27 @@ def randevu():
     if request.method == 'POST':
         try: yas = time.time() - _ser().loads(f.get('k', ''), max_age=3600)
         except Exception: yas = -1
-        name = f.get('name', '').strip()[:60]; phone = f.get('phone', '').strip()[:20]; at = f.get('at', '')
+        name = f.get('name', '').strip()[:60]; phone = f.get('phone', '').strip()[:24]; at = f.get('at', '')
         try: t = dt.datetime.strptime(at, '%Y-%m-%dT%H:%M')
         except ValueError: t = None
         if f.get('web'): return redirect('/panel/randevu')
-        if yas < 3: err = 'Lütfen birkaç saniye sonra tekrar gönderin.'
-        elif len(name) < 3 or not phone_ok(phone): err = 'Ad soyad ve geçerli bir telefon numarası yazın (örnek: 0532 123 45 67).'
-        elif not f.get('kvkk'): err = 'Devam etmek için onay kutusunu işaretleyin.'
+        rakam = len(''.join(c for c in phone if c.isdigit()))
+        tel_ok = phone_ok(phone) if dil == 'tr' else (rakam >= 8 and phone.startswith(('+', '00')))
+        if yas < 3: err = t_['e_bekle']
+        elif len(name) < 3 or not tel_ok: err = t_['e_bilgi']
+        elif not f.get('kvkk'): err = t_['e_onay']
         elif not t or t.date() not in gunler or at not in _bos_slotlar(t.date()):
-            err = 'Seçtiğiniz saat artık uygun değil, lütfen başka bir saat seçin.'
+            err = t_['e_saat']
             if t and t.date() in gunler: gun = t.date()
         elif d.execute("SELECT COUNT(*) FROM talepler WHERE status='bekliyor'").fetchone()[0] >= 40 or \
                 sum(1 for x in d.execute("SELECT phone FROM talepler WHERE status='bekliyor'") if phone_wa(x['phone']) == phone_wa(phone)) >= 2:
-            err = 'Şu an yeni talep alamıyoruz. Lütfen bizi telefonla arayın.'
+            err = t_['e_dolu']
         else:
-            d.execute('INSERT INTO talepler(name,phone,at,created) VALUES(?,?,?,?)', (name, phone, at, now()))
-            d.execute('INSERT INTO log(at,who,what) VALUES(?,?,?)', (now(), 'web', 'online randevu talebi: %s %s' % (name, at.replace('T', ' ')))); d.commit()
-            talep_epostasi(name, phone, at)
-            return r(PUB, bitti=t.strftime('%d.%m.%Y %H:%M'), clinic=CLINIC, err=None, gunler=gunler, gun=gun, slots=[], gunad=GUNAD, tok='', f={})
-    return r(PUB, bitti=None, clinic=CLINIC, err=err, gunler=gunler, gun=gun, slots=_bos_slotlar(gun), gunad=GUNAD, tok=_ser().dumps(time.time()), f=f)
+            d.execute('INSERT INTO talepler(name,phone,at,created,dil) VALUES(?,?,?,?,?)', (name, phone, at, now(), dil))
+            d.execute('INSERT INTO log(at,who,what) VALUES(?,?,?)', (now(), 'web', 'online randevu talebi (%s): %s %s' % (dil.upper(), name, at.replace('T', ' ')))); d.commit()
+            talep_epostasi(name, phone, at, dil)
+            return r(PUB, bitti=t.strftime('%d.%m.%Y %H:%M'), clinic=CLINIC, err=None, gunler=gunler, gun=gun, slots=[], tok='', f={}, t=t_, dil=dil)
+    return r(PUB, bitti=None, clinic=CLINIC, err=err, gunler=gunler, gun=gun, slots=_bos_slotlar(gun), tok=_ser().dumps(time.time()), f=f, t=t_, dil=dil)
 
 @app.route('/panel/talepler')
 @login_required
@@ -887,7 +935,7 @@ def talepler():
     rows = d.execute("SELECT * FROM talepler WHERE status='bekliyor' ORDER BY at").fetchall()
     son = d.execute("SELECT * FROM talepler WHERE status!='bekliyor' ORDER BY id DESC LIMIT 8").fetchall()
     return page("""<div class=c><b>Online randevu talepleri</b><br><small>Onayla'ya basınca randevu takvime yazılır ve onay mesajı hazırlanır. Uygun değilse "Uygun değil" ile başka saat yazılır.</small><br><small>Talep linki: <b>/panel/randevu</b> (Google profili ve siteye bu adres konur)</small></div>
-{% for a in rows %}<div class=c style="border-left:8px solid #25a244"><b>{{a.at.replace('T',' ')}}</b> · {{a.name}}<br><small>{{a.phone}} · talep: {{a.created}}</small>
+{% for a in rows %}<div class=c style="border-left:8px solid #25a244"><b>{{a.at.replace('T',' ')}}</b> · {{a.name}}{% if a.dil and a.dil!='tr' %} <span style="background:#e3e9e5;border-radius:6px;padding:1px 7px;font-size:13px">{{a.dil|upper}}</span>{% endif %}<br><small>{{a.phone}} · talep: {{a.created}}{% if a.dil and a.dil!='tr' %} · mesaj {{a.dil|upper}} dilinde hazırlanır{% endif %}</small>
 <div class=row style=margin-top:8px><form method=post action=/panel/talep/{{a.id}}/onay><input type=hidden name=t value={{csrf()}}><button class=g>Onayla</button></form>
 <form method=post action=/panel/talep/{{a.id}}/red target=_blank data-sonra="/panel/talepler"><input type=hidden name=t value={{csrf()}}><button class=x>Uygun değil</button></form><a class="b x" href="tel:{{a.phone}}">Ara</a></div></div>{% else %}<div class=c>Bekleyen talep yok.</div>{% endfor %}
 {% if son %}<div class=c><b>Son sonuçlanan talepler</b>{% for a in son %}<div><small>{{a.at.replace('T',' ')}} · {{a.name}} · {{a.status}}</small></div>{% endfor %}</div>{% endif %}""", rows=rows, son=son)
@@ -898,7 +946,8 @@ def talep_islem(i, islem):
     d = db(); x = d.execute("SELECT * FROM talepler WHERE id=? AND status='bekliyor'", (i,)).fetchone() or abort(404)
     if islem == 'onay':
         mevcut = [r for r in d.execute('SELECT id,phone FROM patients').fetchall() if phone_wa(r['phone']) == phone_wa(x['phone'])]
-        pid = mevcut[0]['id'] if mevcut else d.execute('INSERT INTO patients(name,phone,consent,created) VALUES(?,?,?,?)', (x['name'], x['phone'], 1, now())).lastrowid
+        pid = mevcut[0]['id'] if mevcut else d.execute('INSERT INTO patients(name,phone,consent,created,dil) VALUES(?,?,?,?,?)', (x['name'], x['phone'], 1, now(), x['dil'])).lastrowid
+        if mevcut and x['dil'] and x['dil'] != 'tr': d.execute('UPDATE patients SET dil=? WHERE id=?', (x['dil'], pid))
         aid = d.execute('INSERT INTO appts(patient_id,at,viewers,note,created) VALUES(?,?,?,?,?)', (pid, x['at'], _sahip(d, session['u'], session['u']), 'online talep', now())).lastrowid
         d.execute("UPDATE talepler SET status='onaylandi' WHERE id=?", (i,)); d.commit()
         log('online talep onaylandi: %s %s' % (x['name'], x['at'].replace('T', ' ')))
@@ -906,7 +955,7 @@ def talep_islem(i, islem):
     if islem == 'red':
         d.execute("UPDATE talepler SET status='uygun degil' WHERE id=?", (i,)); d.commit()
         log('online talep: uygun degil - %s %s' % (x['name'], x['at'].replace('T', ' ')))
-        return redirect(wa_link(x['phone'], 'Merhaba %s, %s için talebiniz o saatte uygun değil. Size uygun başka bir gün ve saat yazarsanız ayarlayalım.\n%s' % (x['name'], _dt(x['at']).strftime('%d.%m.%Y %H:%M'), imza())))
+        return redirect(wa_link(x['phone'], red_text(x['name'], x['at'], x['dil'])))
     abort(404)
 
 @app.route('/panel/hasta/<int:i>')
@@ -1063,14 +1112,14 @@ def sms_netgsm(phone, text):
     d = phone_wa(phone)[2:] if phone_wa(phone).startswith('90') else phone_wa(phone)
     res = http_get('https://api.netgsm.com.tr/sms/send/get', dict(usercode=u, password=pw, gsmno=d, message=text, msgheader=h, dil='TR'))
     return res.split()[0] == '00'
-def talep_epostasi(name, phone, at):
+def talep_epostasi(name, phone, at, dil='tr'):
     # Yeni online talep gelince kurum e-postasina haber verir (sunucudaki mevcut randevu e-posta servisi uzerinden).
     # Hata olursa panel etkilenmez; talep zaten panelde gorunur.
     import json, threading, urllib.request
     url = os.environ.get('MAILER_URL', 'http://127.0.0.1:8790/api/randevu')
     if os.environ.get('TALEP_EPOSTA', '1') == '0': return
-    govde = 'Yeni online randevu talebi geldi.\n\nAd soyad: %s\nTelefon: %s\nIstenen zaman: %s\n\nOnaylamak veya baska saat onermek icin panelde Talep ekranini acin:\nhttps://podologdidemaksoy.com/panel/talepler' % (name, phone, at.replace('T', ' '))
-    veri = json.dumps(dict(name=name, phone=phone, lang='tr', kvkk=True, message=govde)).encode('utf-8')
+    govde = 'Yeni online randevu talebi geldi%s.\n\nAd soyad: %s\nTelefon: %s\nIstenen zaman: %s\n\nOnaylamak veya baska saat onermek icin panelde Talep ekranini acin:\nhttps://podologdidemaksoy.com/panel/talepler' % ('' if dil == 'tr' else ' (hasta dili: %s - mesaji o dilde hazirlar)' % dil.upper(), name, phone, at.replace('T', ' '))
+    veri = json.dumps(dict(name=name, phone=phone, lang=dil, kvkk=True, message=govde)).encode('utf-8')
     def gonder():
         try:
             rq = urllib.request.Request(url, data=veri, headers={'Content-Type': 'application/json', 'Origin': 'https://podologdidemaksoy.com'})

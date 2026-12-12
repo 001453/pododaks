@@ -44,6 +44,8 @@ PATHS = {
  '/yazilar/hamilelikte-ayak-bakimi/': '/articles/foot-care-in-pregnancy/',
  '/yazilar/cocuklarda-tirnak-batmasi/': '/articles/ingrown-toenails-in-children/',
  '/yazilar/kisin-ayak-bakimi/': '/articles/winter-foot-care/',
+ '/yazilar/sporcularda-ayak-sorunlari/': '/articles/foot-problems-in-athletes/',
+ '/yazilar/yaslilarda-ayak-bakimi/': '/articles/foot-care-for-seniors/',
 }
 INLINE = {'strong', 'em', 'b', 'i', 'br', 'small'}
 ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'label')
@@ -197,6 +199,7 @@ def rewrite_urls(s, lang):
     def href(m):
         p = m.group(2); base, frag = (p.split('#', 1) + [''])[:2]
         if base == '' and frag: return m.group(0)
+        if base == '/panel/randevu': return m.group(1) + '/panel/randevu?dil=' + lang + m.group(3)
         if base in PATHS:
             return m.group(1) + lang_url(lang, base) + ('#' + frag if frag else '') + m.group(3)
         return m.group(0)
