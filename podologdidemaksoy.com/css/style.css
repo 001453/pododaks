@@ -229,6 +229,8 @@ section { padding: 5rem 0; }
 .prose li::before { content: ""; position: absolute; left: .95rem; top: 1.05rem; width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid var(--teal); background: #fff; }
 .prose blockquote { margin: 1.5rem 0; padding: 1.4rem 1.6rem; border-left: 4px solid var(--coral); background: color-mix(in srgb, var(--coral) 10%, #fff); border-radius: 0 14px 14px 0; font-family: var(--display); font-size: 1.35rem; color: var(--coral-dark); }
 .prose blockquote p { margin: 0; color: inherit; }
+.art-cta { margin-top: 1.8rem; padding: 1.1rem 1.3rem; border-radius: 12px; background: var(--bg-soft, #f3f7f6); border: 1px solid var(--line); line-height: 1.6; }
+.art-cta a { font-weight: 600; text-decoration: underline; }
 .note { margin-top: 2rem; font-size: .85rem; color: var(--ink-soft); padding: 1rem 1.2rem; border: 1px dashed var(--line); border-radius: 12px; }
 
 .aside { position: sticky; top: 6rem; display: grid; gap: 1.25rem; }

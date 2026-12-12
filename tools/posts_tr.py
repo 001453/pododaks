@@ -1,6 +1,98 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='batik-tirnakta-ne-zaman-basvurulmali', img='batma', date='2026-12-12',
+  title='Batık Tırnakta Bu Belirtiler Varsa Beklemeyin: İltihap Belirtileri ve Ne Zaman Başvurulmalı',
+  short='Batık Tırnakta Ne Zaman Başvurulmalı',
+  desc='Batık tırnakta kızarıklık, şişlik, irin ve ağrı ne anlama gelir? Evde nelere dikkat edilir, ne zaman podologa ya da hekime başvurmak gerekir?',
+  lead='Batık tırnakta hangi belirtilerin beklememeyi gerektirdiği, evde yapılabilecekler ve doğru başvuru zamanı.',
+  body='''<p>Batık tırnak çoğu zaman hafif bir hassasiyetle başlar ve fark edilmeden ilerler. Ne yazık ki birçok kişi ağrı artıncaya kadar bekler. Oysa erken dönemde yapılan basit bir değerlendirme, sonradan ortaya çıkabilecek sorunları azaltır.</p>
+<h2>Başlangıç belirtileri</h2>
+<ul><li>Tırnağın yan köşesinde dokunulduğunda ya da ayakkabı giyildiğinde hassasiyet.</li>
+<li>Tırnak kenarında hafif kızarıklık ve sıkışma hissi.</li>
+<li>Tırnağın kenarının deriye doğru ilerlediğinin fark edilmesi.</li></ul>
+<p>Bu aşamada tırnak köşesini oymadan, düz kesmeye dikkat etmek ve dar ayakkabılardan kaçınmak önemlidir.</p>
+<h2>İlerlediğini gösteren belirtiler</h2>
+<ul><li>Tırnak çevresinde şişlik ve sıcaklık artışı.</li>
+<li>Dokunmasanız da süren zonklayıcı ağrı.</li>
+<li>Tırnak kenarında sarımsı ya da yeşilimsi akıntı, irin.</li>
+<li>Deri kenarında kabarık, kolay kanayan doku oluşması.</li></ul>
+<p>Bu belirtilerden biri varsa tırnak çevresinde enfeksiyon başlamış olabilir. Beklemeden bir sağlık profesyoneline başvurmak gerekir.</p>
+<h2>Evde nelere dikkat edilmeli?</h2>
+<ul><li>Ayağınızı temiz ve kuru tutun, ayakkabıdan çıkınca havalandırın.</li>
+<li>Geniş burunlu, parmakları sıkmayan ayakkabı ve pamuklu çorap giyin.</li>
+<li>Tırnağı köşelerinden oyarak kesmeyin; düz ve çok kısa olmayacak şekilde kesin.</li>
+<li>Tırnağın altına pamuk, tel ya da keskin bir alet sokmaya çalışmayın.</li>
+<li>Batan kısmı kendiniz çekip çıkarmaya çalışmayın; yara ve enfeksiyon riski vardır.</li></ul>
+<h2>Kimler beklememeli?</h2>
+<p>Şeker hastalığı, damar tıkanıklığı ya da bağışıklığı baskılayan bir durumu olanlarda küçük bir yara bile hızla ciddileşebilir. Bu kişiler hafif belirtilerde bile geciktirmeden başvurmalıdır.</p>
+<h2>Podolog ne yapar?</h2>
+<p>Podolog batık tırnağı inceler, hafif ve orta düzeydeki durumlarda tırnak kenarının bakımını yapar ve tırnağın doğru yönde uzamasına yardımcı olacak yöntemleri değerlendirir. Podolog teşhis koymaz, ilaç yazmaz. Enfeksiyon bulguları belirginse sizi hekime yönlendirir.</p>
+<p>Tel uygulaması ve tırnak çekme gibi seçenekler için <a href="/yazilar/tirnak-teli-mi-tirnak-cekme-mi/">tırnak teli mi, tırnak çekme mi?</a> yazımıza göz atabilirsiniz.</p>
+<h2>Hemen hekime başvurmanız gereken durumlar</h2>
+<p>Ateş, ayağın üzerine doğru yayılan kızarıklık, şiddetli ağrı, kötü kokulu akıntı ya da iyileşmeyen yara varsa vakit kaybetmeden hekime başvurun. Şeker hastalığınız varsa bu belirtilerin hiçbirini beklemeyin.</p>
+<p>Batık tırnağın nedenleri hakkında daha fazlası için <a href="/yazilar/tirnak-batmasi-neden-olur/">tırnak batması neden olur?</a> yazımızı okuyabilirsiniz.</p>'''),
+
+ dict(slug='nasir-tekrar-neden-cikar', img='nasir', date='2026-12-12',
+  title='Nasır Neden Tekrar Tekrar Çıkar? Nasır Bulaşıcı mıdır?',
+  short='Nasır Neden Tekrar Çıkar',
+  desc='Nasır bulaşıcı mı, neden aynı yerde tekrar çıkar? Nasırın nedenleri, siğilden farkı ve tekrarını azaltmak için dikkat edilecekler.',
+  lead='Nasırın bulaşıcı olup olmadığı, neden tekrar ettiği ve tekrarını azaltmak için yapılabilecekler.',
+  body='''<p>Nasırı inceltirsiniz, bir süre sonra aynı yerde yeniden oluşur. Bu çok yaygın bir durumdur ve genellikle nasırın kendisinden çok onu oluşturan nedenle ilgilidir.</p>
+<h2>Nasır bulaşıcı mıdır?</h2>
+<p>Hayır. Nasır, aynı noktaya tekrar eden baskı ve sürtünmeye derinin verdiği koruyucu bir kalınlaşmadır; bir virüsle ya da mikropla bulaşmaz. Birbirine benzeyen siğil ise virüs kaynaklıdır ve bulaşabilir. İkisini ayırt etmek için <a href="/yazilar/nasir-ve-sigil-farki/">nasır ve siğil farkı</a> yazımıza bakabilirsiniz.</p>
+<h2>Nasır neden tekrar çıkar?</h2>
+<ul><li>Baskıya yol açan neden ortadan kalkmamıştır; aynı ayakkabıya, aynı yürüyüş şekline devam edilir.</li>
+<li>Ayakkabı dardır, burun kısmı sıkıştırır ya da topuk yüksektir.</li>
+<li>Çorap kalın dikişli, kaygan ya da ayağa göre büyük ya da küçüktür.</li>
+<li>Çekiç parmak, çıkıntılı eklem ya da ayak yapısı gibi baskıyı tek noktaya toplayan bir durum vardır.</li>
+<li>Uzun süre ayakta kalmak, spor ya da ağır iş nedeniyle aynı bölgeye sürekli yük binmektedir.</li></ul>
+<h2>Parmak aralarındaki nasır</h2>
+<p>Parmaklar arasında oluşan nasırlar nem nedeniyle yumuşak ve beyazımsı görünebilir. Bu bölgeyi her yıkamadan sonra iyice kurulamak ve parmak arasını sıkıştıran ayakkabılardan kaçınmak önemlidir.</p>
+<h2>Tekrarını azaltmak için ne yapılabilir?</h2>
+<ul><li>Ayakkabıyı akşam saatlerinde, giyeceğiniz çorapla deneyin; parmaklarınız rahatça hareket etmeli.</li>
+<li>Nemlendirici kullanarak deriyi yumuşak tutun.</li>
+<li>Nasırı kesici aletlerle ya da asitli bantlarla kendiniz gidermeye çalışmayın; yara ve yanık riski vardır.</li>
+<li>Baskı noktasına özel koruyucu pedler kullanmayı düşünebilirsiniz.</li>
+<li>Düzenli aralıklarla podolojik bakım yaptırarak sertleşmiş deriyi kontrollü şekilde inceltin.</li></ul>
+<p>Doğru ayakkabı seçimi için <a href="/yazilar/dogru-ayakkabi-secimi/">doğru ayakkabı seçimi</a> yazımıza göz atabilirsiniz. Nasırı azaltmaya yönelik daha fazla öneri için <a href="/yazilar/nasir-olusumunu-azaltma/">nasır oluşumunu azaltma</a> yazımız yardımcı olabilir.</p>
+<h2>Çocuklarda nasır</h2>
+<p>Çocuklarda nasır nadirdir. Çocuğunuzun ayağında sertleşme ya da ağrılı bir nokta fark ederseniz ayakkabısının boyunu ve genişliğini kontrol edin; geçmiyorsa bir sağlık profesyoneline gösterin.</p>
+<h2>Ne zaman değerlendirme yaptırmalısınız?</h2>
+<p>Nasırın ortasında siyah noktalar varsa, hızla büyüyorsa, kanıyorsa ya da ağrı yürümenizi zorlaştırıyorsa değerlendirme yaptırın. Şeker hastalığı ya da his kaybı olanlar nasıra kendileri müdahale etmemeli, mutlaka bir sağlık profesyoneline başvurmalıdır.</p>'''),
+
+ dict(slug='ayak-tirnagi-sorununda-kime-basvurulur', img='podolog', date='2026-12-12',
+  title='Ayak Tırnağı Sorunlarında Kime Başvurulur? Podolog mu, Hekim mi?',
+  short='Tırnak Sorununda Kime Başvurulur',
+  desc='Ayak tırnağı sorunlarında podolog ne zaman, hekim ne zaman gerekir? Kalın tırnak, batık tırnak, mantar şüphesi ve enfeksiyonda doğru başvuru yolu.',
+  lead='Ayak tırnağı sorunlarında hangi durumda podologa, hangi durumda hekime başvurulacağını anlatan kısa rehber.',
+  body='''<p>Ayak tırnağında bir sorun fark ettiğinizde ilk soru genellikle şudur: Kime gitmeliyim? Cevap, sorunun türüne göre değişir. Bu yazı doğru kapıyı seçmenize yardımcı olmak için hazırlandı.</p>
+<h2>Podolog neye bakar?</h2>
+<p>Podolog, ayak ve tırnaklarda koruyucu ve destekleyici bakım yapar. Aşağıdaki durumlarda podolojik değerlendirme uygun olabilir:</p>
+<ul><li>Kalınlaşmış, sertleşmiş ya da şekli bozulmuş tırnaklar.</li>
+<li>Nasır ve sertleşmiş deri.</li>
+<li>Hafif ve başlangıç düzeyindeki batık tırnaklar.</li>
+<li>Tırnakların nasıl kesileceği ve bakımı konusunda yönlendirme.</li>
+<li>Ayak sağlığını koruyacak ayakkabı ve çorap önerileri.</li></ul>
+<h2>Hekime ne zaman gitmelisiniz?</h2>
+<p>Teşhis koymak, ilaç yazmak ve enfeksiyonu değerlendirmek hekimin işidir. Şu durumlarda önce hekime başvurun:</p>
+<ul><li>Ateş, yayılan kızarıklık, irin ya da kötü kokulu akıntı.</li>
+<li>Tırnağın altında nedeni belli olmayan koyu leke ya da uzamayla ilerlemeyen koyu çizgi.</li>
+<li>Kısa sürede ortaya çıkan ani renk değişikliği ya da şekil bozukluğu.</li>
+<li>İyileşmeyen yara ya da çok şiddetli ağrı.</li>
+<li>Tırnak mantarı şüphesiyle ilaç gerekip gerekmediğine karar verilmesi.</li></ul>
+<h2>Bazı durumlarda ikisi birlikte gerekir</h2>
+<p>Bazı sorunlarda önce hekim tanıyı koyar, ardından podolog bakım sürecinde destek olur. Örneğin tırnak mantarında tanı ve ilaç kararı hekime aittir; kalınlaşan tırnağın bakımı ise podolog tarafından yapılabilir. İyi bir iş birliği, süreci hem güvenli hem de daha konforlu kılar.</p>
+<h2>Şeker hastalığı ya da damar sorunu varsa</h2>
+<p>Şeker hastalığı, damar tıkanıklığı ya da his kaybı olanlarda ayak ve tırnaklardaki küçük bir değişiklik bile gecikmeden değerlendirilmelidir. Bu kişiler tırnaklarına kendileri müdahale etmemeli, düzenli kontrol yaptırmalıdır.</p>
+<h2>Randevuya giderken yanınıza alın</h2>
+<ul><li>Kullandığınız ilaçların listesi.</li>
+<li>Varsa kronik hastalıklarınız ve geçirdiğiniz işlemler.</li>
+<li>Sorunun ne zaman başladığı ve nasıl değiştiği.</li>
+<li>Günlük kullandığınız ayakkabılar.</li></ul>
+<p>Podolojik bakımın kapsamı hakkında daha fazlası için <a href="/yazilar/podolog-nedir/">podolog nedir?</a> yazımızı okuyabilirsiniz.</p>
+<p>Tırnak mantarının belirtilerini merak ediyorsanız <a href="/yazilar/tirnak-mantari-belirtileri/">tırnak mantarı belirtileri</a> yazımıza göz atabilirsiniz.</p>'''),
+
  dict(slug='sporcularda-ayak-sorunlari', img='sporcu', date='2026-12-12',
   title='Sporcularda Ayak ve Tırnak Sorunları: Siyah Tırnak, Su Toplaması ve Nasır',
   short='Sporcularda Ayak Sorunları',

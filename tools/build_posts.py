@@ -15,6 +15,8 @@ ALT = {'podolog':'Podolog E. Didem Aksoy muayenehanesinde ayak bakımı','batma'
        'diyabetik':'Diyabetik ayak bakımı ve kontrolü','ayakkabi':'Ayak sağlığına uygun ayakkabı seçimi',
        'sporcu':'Sporcu ayak bakımı','deforme':'Kalınlaşmış ve deforme tırnak bakımı',
        'koruyucu':'Podolog tarafından steril aletlerle koruyucu ayak bakımı','tel-uygulamasi':'Tırnak batmasında tel uygulaması','gebe':'Gebelikte ayak bakımı'}
+CTA = ('\n<p class="art-cta"><strong>Aklınıza takılan bir şey mi var?</strong> Ayağınız ya da tırnaklarınızla ilgili bizden görüş almak isterseniz '
+       '<a href="/iletisim/">iletişim sayfamızdan</a> bize ulaşabilir ya da <a href="/panel/randevu">online randevu</a> oluşturabilirsiniz.</p>')
 TPL = open(os.path.join(ROOT, 'yazilar/nasir-olusumunu-azaltma/index.html'), encoding='utf-8').read()
 
 def esc(s): return html.escape(s, quote=True)
@@ -38,7 +40,7 @@ def page(p):
     s = re.sub(r'(<span>/</span><a href="/yazilar/">Yazılar</a><span>/</span>)[^<]*(</p>)', lambda m: m.group(1)+esc(p['short'])+m.group(2), s)
     s = re.sub(r'<h1>.*?</h1><p>.*?</p>', f'<h1>{esc(p["title"])}</h1><p>{esc(p["lead"])}</p>', s, count=1, flags=re.S)
     s = re.sub(r'(<div class="ph-art"><img[^>]*src="/images/)[\w-]+(\.jpg" alt=")[^"]*', lambda m: m.group(1)+p['img']+m.group(2)+ALT[p['img']], s, count=1)
-    s = re.sub(r'<article class="prose">.*?<p class="note">', '<article class="prose">'+p['body']+'\n    <p class="note">', s, count=1, flags=re.S)
+    s = re.sub(r'<article class="prose">.*?<p class="note">', '<article class="prose">'+p['body']+CTA+'\n    <p class="note">', s, count=1, flags=re.S)
     s = re.sub(r'<div class="aside-card"><h3>Diğer yazılar</h3>.*?</ul></div>', aside(p['slug']), s, count=1, flags=re.S)
     # yapilandirilmis veri
     s = re.sub(r'<script type="application/ld\+json">.*?</script>\n?', '', s, flags=re.S)

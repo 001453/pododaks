@@ -46,6 +46,9 @@ PATHS = {
  '/yazilar/kisin-ayak-bakimi/': '/articles/winter-foot-care/',
  '/yazilar/sporcularda-ayak-sorunlari/': '/articles/foot-problems-in-athletes/',
  '/yazilar/yaslilarda-ayak-bakimi/': '/articles/foot-care-for-seniors/',
+ '/yazilar/batik-tirnakta-ne-zaman-basvurulmali/': '/articles/ingrown-toenail-when-to-seek-help/',
+ '/yazilar/nasir-tekrar-neden-cikar/': '/articles/why-corns-keep-coming-back/',
+ '/yazilar/ayak-tirnagi-sorununda-kime-basvurulur/': '/articles/who-to-see-for-toenail-problems/',
 }
 INLINE = {'strong', 'em', 'b', 'i', 'br', 'small'}
 ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'label')
