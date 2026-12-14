@@ -4,13 +4,13 @@ POSTS = [
  dict(slug='istanbul-havalimanindan-podologa-ulasim', img='podolog', date='2026-12-14',
   title='İstanbul Havalimanı\'ndan Beylikdüzü\'ndeki Podolog Ofisimize Nasıl Gelinir?',
   short='Havalimanından Bize Ulaşım',
-  desc='İstanbul Havalimanı\'ndan Havaist ile Beylikdüzü\'ne gelip Ekinoks Rezidans önünde inerek Podolog E. Didem Aksoy\'a nasıl ulaşacağınızın adım adım tarifi.',
+  desc='İstanbul Havalimanı\'ndan Havaist ile Beylikdüzü (Marmarapark) durağına gelip Podolog E. Didem Aksoy\'a nasıl ulaşacağınızın adım adım tarifi.',
   lead='Havalimanından Havaist ile Beylikdüzü\'ne gelip bize ulaşmanın adım adım tarifi.',
   body='''<p>Yurt dışından ya da şehir dışından geliyorsanız ve İstanbul Havalimanı\'ndan doğrudan bize ulaşmak istiyorsanız yol tarifi oldukça basit. Aşağıdaki adımları izlemeniz yeterli.</p>
 <h2>Havaist ile adım adım</h2>
 <ul><li>İstanbul Havalimanı\'nda Havaist otobüslerine binin ve Beylikdüzü yönündeki seferi seçin.</li>
-<li>Beylikdüzü\'nde Cumhuriyet Caddesi üzerinde, Ekinoks Rezidans\'ın önünde inin.</li>
-<li>İndiğinizde bize WhatsApp\'tan yazın ya da arayın: 0538 742 85 95. Mesajınızı ya da aramanızı alır almaz sizi karşılarız.</li>
+<li>Beylikdüzü (Marmarapark) durağında, yani Marmara Park AVM\'nin önünde inin. Bu durak bize yaklaşık 2 km uzaklıktadır; kısa bir taksi yolculuğuyla ya da yürüyerek gelebilirsiniz.</li>
+<li>İndiğinizde bize WhatsApp\'tan yazın ya da arayın: 0538 742 85 95. Size en kolay yolu tarif ederiz ve geldiğinizde sizi karşılarız.</li>
 <li>Adresimiz: Büyükşehir Mahallesi, Cumhuriyet Caddesi, Ekinoks Rezidans E1 Blok, Kat 3, Daire 107, Beylikdüzü / İstanbul.</li></ul>
 <p>Sefer saatleri ve duraklar değişebilir. Yola çıkmadan önce havalimanındaki Havaist bankolarından ya da Havaist\'in resmi kanallarından güncel bilgiyi kontrol etmenizi öneririz.</p>
 <h2>Önceden randevu almak en rahatıdır</h2>
