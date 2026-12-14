@@ -49,6 +49,7 @@ PATHS = {
  '/yazilar/batik-tirnakta-ne-zaman-basvurulmali/': '/articles/ingrown-toenail-when-to-seek-help/',
  '/yazilar/nasir-tekrar-neden-cikar/': '/articles/why-corns-keep-coming-back/',
  '/yazilar/ayak-tirnagi-sorununda-kime-basvurulur/': '/articles/who-to-see-for-toenail-problems/',
+ '/yazilar/istanbul-havalimanindan-podologa-ulasim/': '/articles/getting-to-us-from-istanbul-airport/',
 }
 INLINE = {'strong', 'em', 'b', 'i', 'br', 'small'}
 ATTRS = ('alt', 'placeholder', 'aria-label', 'title', 'label')

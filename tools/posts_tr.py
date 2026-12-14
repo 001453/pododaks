@@ -1,6 +1,27 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='istanbul-havalimanindan-podologa-ulasim', img='podolog', date='2026-12-14',
+  title='İstanbul Havalimanı\'ndan Beylikdüzü\'ndeki Podolog Ofisimize Nasıl Gelinir?',
+  short='Havalimanından Bize Ulaşım',
+  desc='İstanbul Havalimanı\'ndan Havaist ile Beylikdüzü\'ne gelip Ekinoks Rezidans önünde inerek Podolog E. Didem Aksoy\'a nasıl ulaşacağınızın adım adım tarifi.',
+  lead='Havalimanından Havaist ile Beylikdüzü\'ne gelip bize ulaşmanın adım adım tarifi.',
+  body='''<p>Yurt dışından ya da şehir dışından geliyorsanız ve İstanbul Havalimanı\'ndan doğrudan bize ulaşmak istiyorsanız yol tarifi oldukça basit. Aşağıdaki adımları izlemeniz yeterli.</p>
+<h2>Havaist ile adım adım</h2>
+<ul><li>İstanbul Havalimanı\'nda Havaist otobüslerine binin ve Beylikdüzü yönündeki seferi seçin.</li>
+<li>Beylikdüzü\'nde Cumhuriyet Caddesi üzerinde, Ekinoks Rezidans\'ın önünde inin.</li>
+<li>İndiğinizde bize WhatsApp\'tan yazın ya da arayın: 0538 742 85 95. Mesajınızı ya da aramanızı alır almaz sizi karşılarız.</li>
+<li>Adresimiz: Büyükşehir Mahallesi, Cumhuriyet Caddesi, Ekinoks Rezidans E1 Blok, Kat 3, Daire 107, Beylikdüzü / İstanbul.</li></ul>
+<p>Sefer saatleri ve duraklar değişebilir. Yola çıkmadan önce havalimanındaki Havaist bankolarından ya da Havaist\'in resmi kanallarından güncel bilgiyi kontrol etmenizi öneririz.</p>
+<h2>Önceden randevu almak en rahatıdır</h2>
+<p>Uçuşunuzdan önce ya da şehre vardığınızda online randevu talebi oluşturabilirsiniz. Böylece geldiğiniz saatte sizi bekliyor oluruz. Randevu talebinizi gün ve saat seçerek <a href="/panel/randevu">online randevu sayfamızdan</a> gönderebilirsiniz.</p>
+<h2>Kendi dilinizde yazabilirsiniz</h2>
+<p>Bize WhatsApp ya da e-posta ile kendi dilinizde yazabilirsiniz. Mesajınıza aynı dilde yanıt veririz. Ayağınız ya da tırnaklarınızla ilgili sorunuzu ve yaklaşık geliş zamanınızı yazmanız yeterlidir.</p>
+<h2>Gelmeden önce bilmeniz gerekenler</h2>
+<ul><li>Çalışma saatlerimiz Pazartesi–Cumartesi 10:00–18:00, Pazar kapalıdır. Havalimanından gelişinizi bu saatlere göre planlamanız işinizi kolaylaştırır.</li>
+<li>Şeker hastalığınız, kan sulandırıcı kullanımınız ya da yara gibi önemli bir durumunuz varsa mesajınızda belirtin.</li></ul>
+<p>Hizmetlerimiz hakkında bilgi almak için <a href="/hizmetler/">hizmetler sayfamıza</a>, podologun ne yaptığını merak ediyorsanız <a href="/yazilar/podolog-nedir/">podolog nedir?</a> yazımıza göz atabilirsiniz.</p>'''),
+
  dict(slug='batik-tirnakta-ne-zaman-basvurulmali', img='batma', date='2026-12-12',
   title='Batık Tırnakta Bu Belirtiler Varsa Beklemeyin: İltihap Belirtileri ve Ne Zaman Başvurulmalı',
   short='Batık Tırnakta Ne Zaman Başvurulmalı',
