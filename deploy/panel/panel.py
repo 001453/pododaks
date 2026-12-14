@@ -877,13 +877,20 @@ TXT = {
    btn='إرسال طلب الموعد', ok='تم استلام طلبك.', okt='وصل طلبك لموعد {w} إلى فريقنا. سنؤكد لك عبر واتساب أو الهاتف. <b>لا يُعتبر الموعد مؤكداً حتى تصلك رسالة التأكيد.</b> يمكنك مراسلتنا بلغتك.', acil='في الحالات الطارئة يرجى الاتصال بنا هاتفياً.', tz='جميع الأوقات بتوقيت إسطنبول (UTC+3).',
    e_bekle='يرجى الانتظار بضع ثوانٍ ثم الإرسال مرة أخرى.', e_bilgi='يرجى كتابة اسمك ورقم هاتف صحيح مع رمز الدولة (مثال: +966 5x xxx xxxx).', e_onay='يرجى تحديد مربع الموافقة للمتابعة.', e_saat='الوقت الذي اخترته لم يعد متاحاً، يرجى اختيار وقت آخر.', e_dolu='لا يمكننا استقبال طلبات جديدة حالياً. يرجى الاتصال بنا.'),
 }
+HAVA = {
+ 'tr': ('Havalimanından mı geliyorsunuz? Havaist ile Beylikdüzü (Marmarapark) durağına gelip bize WhatsApp\'tan yazabilirsiniz (0538 742 85 95).', 'Ulaşım tarifi', '/yazilar/istanbul-havalimanindan-podologa-ulasim/'),
+ 'en': ('Coming from the airport? Take Havaist to the Beylikdüzü (Marmarapark) stop, then message us on WhatsApp (0538 742 85 95).', 'Directions', '/en/articles/getting-to-us-from-istanbul-airport/'),
+ 'de': ('Kommen Sie vom Flughafen? Fahren Sie mit Havaist bis Beylikdüzü (Marmarapark) und schreiben Sie uns per WhatsApp (0538 742 85 95).', 'Wegbeschreibung', '/de/articles/getting-to-us-from-istanbul-airport/'),
+ 'ru': ('Приезжаете из аэропорта? Доезжайте на Havaist до остановки Beylikdüzü (Marmarapark) и напишите нам в WhatsApp (0538 742 85 95).', 'Как добраться', '/ru/articles/getting-to-us-from-istanbul-airport/'),
+ 'ar': ('هل أنت قادم من المطار؟ استقل حافلة Havaist إلى محطة Beylikdüzü (Marmarapark) ثم راسلنا عبر واتساب (0538 742 85 95).', 'الاتجاهات', '/ar/articles/getting-to-us-from-istanbul-airport/'),
+}
 PUB = """<!doctype html><html lang={{dil}} dir="{{'rtl' if dil=='ar' else 'ltr'}}"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><title>{{t.title}}</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f5;color:#222}main{max-width:560px;margin:0 auto;padding:14px}h1{font-size:22px;margin:8px 0}.c{background:#fff;border-radius:12px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0001}
 .g{display:flex;flex-wrap:wrap;gap:8px}.g a{padding:9px 12px;border-radius:10px;background:#eef2ef;text-decoration:none;color:#222;font-size:15px;text-align:center}.g a.on{background:#25a244;color:#fff}
 .s{position:relative}.s input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.s span{display:block;padding:10px 14px;border-radius:10px;background:#eef2ef;font-size:16px}.s input:checked+span{background:#25a244;color:#fff}.s input:focus-visible+span{outline:3px solid #1e6fd9}
 input[type=text],input[type=tel]{width:100%;box-sizing:border-box;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:10px;margin:4px 0 10px}button{width:100%;padding:15px;font-size:18px;border:0;border-radius:12px;background:#25a244;color:#fff}
 .e{background:#fdecea;color:#b3261e;padding:10px;border-radius:10px}.k{font-size:14px;color:#444}.h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}small{color:#555}.lg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.lg a{padding:4px 10px;border-radius:8px;background:#e3e9e5;color:#222;text-decoration:none;font-size:14px}.lg a.on{background:#222;color:#fff}</style></head><body><main>
-<h1>{{clinic}}</h1><div class=lg>{% for k in ['tr','en','de','ru','ar'] %}<a href="/panel/randevu?dil={{k}}" class="{{'on' if k==dil else ''}}">{{k|upper}}</a>{% endfor %}</div><div>{{t.sub}}</div>{% if bitti %}<div class=c><b>{{t.ok}}</b><p>{{t.okt.replace('{w}', bitti)|safe}}</p><p class=k>{{t.acil}}</p></div>
+<h1>{{clinic}}</h1><div class=lg>{% for k in ['tr','en','de','ru','ar'] %}<a href="/panel/randevu?dil={{k}}" class="{{'on' if k==dil else ''}}">{{k|upper}}</a>{% endfor %}</div><div>{{t.sub}}</div>{% if hava %}<div class=c><small>{{hava[0]}} <a href="{{hava[1+1]}}">{{hava[1]}}</a></small></div>{% endif %}{% if bitti %}<div class=c><b>{{t.ok}}</b><p>{{t.okt.replace('{w}', bitti)|safe}}</p><p class=k>{{t.acil}}</p></div>
 {% else %}{% if err %}<div class="c e">{{err}}</div>{% endif %}
 <div class=c><b>{{t.s1}}</b><div class=g style=margin-top:8px>{% for d in gunler %}<a href="/panel/randevu?dil={{dil}}&gun={{d.isoformat()}}" class="{{'on' if d==gun else ''}}">{{t.gunler[d.weekday()]}}<br>{{d.strftime('%d.%m')}}</a>{% endfor %}</div></div>
 <form method=post class=c><input type=hidden name=k value="{{tok}}"><input type=hidden name=dil value="{{dil}}"><div class=h><label>Web<input name=web autocomplete=off tabindex=-1></label></div>
@@ -925,8 +932,8 @@ def randevu():
             d.execute('INSERT INTO talepler(name,phone,at,created,dil) VALUES(?,?,?,?,?)', (name, phone, at, now(), dil))
             d.execute('INSERT INTO log(at,who,what) VALUES(?,?,?)', (now(), 'web', 'online randevu talebi (%s): %s %s' % (dil.upper(), name, at.replace('T', ' ')))); d.commit()
             talep_epostasi(name, phone, at, dil)
-            return r(PUB, bitti=t.strftime('%d.%m.%Y %H:%M'), clinic=CLINIC, err=None, gunler=gunler, gun=gun, slots=[], tok='', f={}, t=t_, dil=dil)
-    return r(PUB, bitti=None, clinic=CLINIC, err=err, gunler=gunler, gun=gun, slots=_bos_slotlar(gun), tok=_ser().dumps(time.time()), f=f, t=t_, dil=dil)
+            return r(PUB, bitti=t.strftime('%d.%m.%Y %H:%M'), clinic=CLINIC, err=None, gunler=gunler, gun=gun, slots=[], tok='', f={}, t=t_, dil=dil, hava=HAVA.get(dil))
+    return r(PUB, bitti=None, clinic=CLINIC, err=err, gunler=gunler, gun=gun, slots=_bos_slotlar(gun), tok=_ser().dumps(time.time()), f=f, t=t_, dil=dil, hava=HAVA.get(dil))
 
 @app.route('/panel/talepler')
 @login_required
