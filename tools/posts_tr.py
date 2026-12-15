@@ -1,6 +1,78 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='ilk-podolog-randevusunda-neler-olur', img='podolog', date='2026-12-15',
+  title='Podolog Randevusunda İlk Ziyarette Neler Olur?',
+  short='İlk Randevuda Neler Olur',
+  desc='Podolojik bakım randevusuna ilk kez gelecekler için: randevudan önce hazırlık, ayak değerlendirmesi, bakım adımları ve sonrasında evde dikkat edilecekler.',
+  lead='İlk randevuya gelmeden önce bilmeniz gerekenler: hazırlık, değerlendirme ve bakım adımları.',
+  body='''<p>Podologa ilk kez gitmek bazı insanlarda "orada neler yapılıyor?" sorusunu getirir. Bu yazıda ilk randevunuzun nasıl ilerlediğini sade bir dille anlattık; böylece ne bekleyeceğinizi önceden bilirsiniz.</p>
+<h2>Randevudan önce</h2>
+<ul><li>Şikâyetinizin ne zaman başladığını ve neleri artırdığını düşünün (ayakkabı, spor, uzun süre ayakta kalmak gibi).</li>
+<li>Şeker hastalığı, damar sorunu, kan sulandırıcı kullanımı ya da bir alerjiniz varsa not edin ve randevuda belirtin.</li>
+<li>Mümkünse günlük giydiğiniz ayakkabıyı da getirin; baskı noktalarını anlamaya yardımcı olur.</li>
+<li>Ayağınızda açık yara, ateş ya da yayılan kızarıklık varsa önce hekime başvurmanız gerekir.</li></ul>
+<h2>Görüşme ve ayak değerlendirmesi</h2>
+<p>Bakıma başlamadan önce şikâyetiniz, günlük yaşantınız ve sağlık durumunuzla ilgili kısa bir görüşme yapılır. Ardından ayaklarınız, tırnaklarınız ve cildiniz incelenir; nasır, kalınlaşmış deri, çatlak ya da tırnak kenarındaki sorunlar değerlendirilir. Podolog teşhis koymaz ve ilaç yazmaz; hekim değerlendirmesi gereken bir bulgu görürse sizi bilgilendirir ve yönlendirir.</p>
+<h2>Bakım nasıl yapılır?</h2>
+<p>Bakım steril aletlerle ve sizin için mümkün olduğunca rahat bir pozisyonda yapılır. Neye ihtiyacınız olduğuna değerlendirmeden sonra karar verilir; örneğin kalınlaşmış derinin inceltilmesi, nasır bakımı, tırnak kenarının düzeltilmesi ya da kalın tırnakların inceltilmesi gibi. Süre kişiden kişiye değişir; bazı bakımlar daha uzun sürebilir.</p>
+<h2>Randevunun sonunda</h2>
+<ul><li>Evde yapmanız ve yapmamanız gerekenler anlatılır.</li>
+<li>Ayakkabı ve çorap seçimi için öneriler verilir.</li>
+<li>Gerekiyorsa bir sonraki kontrol için bir zaman aralığı planlanır; bu aralık kişiye göre değişir.</li></ul>
+<h2>Randevu nasıl alınır?</h2>
+<p>Gün ve saat seçerek <a href="/panel/randevu">online randevu sayfamızdan</a> talep oluşturabilir, WhatsApp’tan yazabilir ya da 0538 742 85 95 numarasını arayabilirsiniz. Çalışma saatlerimiz Pazartesi–Cumartesi 10:00–18:00’dir, Pazar günü kapalıyız.</p>
+<p>Hangi sorunlarda başvurabileceğinizi <a href="/hizmetler/">hizmetler sayfamızda</a>, podologun ne yaptığını ise <a href="/yazilar/podolog-nedir/">podolog nedir?</a> yazımızda bulabilirsiniz.</p>'''),
+
+ dict(slug='yabanci-hastalar-icin-podolog-rehberi', img='podolog', date='2026-12-15',
+  title='İstanbul’da Podolog Arayan Yurt Dışından Gelenler İçin Rehber',
+  short='Yurt Dışından Gelenler İçin Rehber',
+  desc='İstanbul’da podolojik bakım için yurt dışından gelecekler: kendi dilinizde yazarak randevu, ulaşım, ziyarete getirilecekler ve bakım sonrası.',
+  lead='Yurt dışından gelenler için randevu, ulaşım ve ziyaret günü hakkında kısa bir rehber.',
+  body='''<p>İstanbul’a tatil, iş ya da başka bir nedenle gelen ve ayak ya da tırnak bakımı için podolog arayanlar için bu rehberi hazırladık. Süreç basit: önce bize yazın, birlikte gününüzü planlayalım.</p>
+<h2>1. Kendi dilinizde yazın</h2>
+<p>Bize WhatsApp’tan (0538 742 85 95) ya da info@podologdidemaksoy.com adresine e-posta ile kendi dilinizde yazabilirsiniz. Mesajınıza aynı dilde yanıt veririz. Yazarken şunları belirtmeniz yeterli:</p>
+<ul><li>Şikâyetiniz nedir ve ne zamandır sürüyor?</li>
+<li>İstanbul’a geliş ve ayrılış tarihleriniz.</li>
+<li>Şeker hastalığı, kan sulandırıcı kullanımı, yara ya da alerji gibi önemli bir durumunuz var mı?</li></ul>
+<p>İsterseniz sorunlu bölgenin fotoğrafını gönderebilirsiniz, ancak göndermek zorunda değilsiniz.</p>
+<h2>2. Randevu</h2>
+<p>Gün ve saat seçerek <a href="/panel/randevu">online randevu sayfamızdan</a> talep oluşturabilirsiniz; sayfa Türkçe, İngilizce, Almanca, Rusça ve Arapça olarak açılır. Randevunuz onaylandığında size yazarız. Çalışma saatlerimiz Pazartesi–Cumartesi 10:00–18:00’dir, Pazar günü kapalıyız.</p>
+<h2>3. Bize nasıl ulaşırsınız?</h2>
+<p>Adresimiz Beylikdüzü’ndeki Ekinoks Rezidans’tır (Büyükşehir Mah., Cumhuriyet Cad., E1 Blok, Kat 3, Daire 107). İstanbul Havalimanı’ndan geliyorsanız adım adım tarif için <a href="/yazilar/istanbul-havalimanindan-podologa-ulasim/">havalimanından bize ulaşım</a> yazımıza bakın. Yola çıktığınızda ya da vardığınızda bize yazın; size en kolay yolu tarif ederiz.</p>
+<h2>4. Ziyaret günü yanınızda neler olsun?</h2>
+<ul><li>Düzenli kullandığınız ilaçların listesi.</li>
+<li>Varsa daha önce hekiminizden aldığınız bir not ya da rapor.</li>
+<li>Günlük giydiğiniz ayakkabı; baskı noktalarını anlamaya yardımcı olur.</li></ul>
+<h2>5. Bakımdan sonra</h2>
+<p>Bakımın ardından evde nelere dikkat etmeniz gerektiğini anlatırız. İsterseniz ülkenize döndükten sonra da sorularınızı yazabilirsiniz. Podolojik bakım hekim muayenesinin yerini tutmaz; enfeksiyon belirtisi ya da hekim değerlendirmesi gerektiren bir durum fark edersek sizi bilgilendirir ve yönlendiririz.</p>
+<p>Hangi sorunlarda başvurulabileceğini görmek için <a href="/hizmetler/">hizmetler sayfamıza</a>, ilk randevuda neler olduğunu merak ediyorsanız <a href="/yazilar/ilk-podolog-randevusunda-neler-olur/">ilk randevu</a> yazımıza göz atabilirsiniz.</p>'''),
+
+ dict(slug='bakim-sonrasi-evde-dikkat-edilecekler', img='podolog', date='2026-12-15',
+  title='Podolojik Bakımdan Sonra Evde Nelere Dikkat Etmeli?',
+  short='Bakım Sonrası Evde Dikkat',
+  desc='Podolojik ayak ve tırnak bakımından sonra evde yapılacaklar ve kaçınılacaklar: temizlik, nemlendirme, ayakkabı seçimi ve hekime ya da podologa ne zaman haber verilmeli.',
+  lead='Bakımın faydasını korumak için evde alışkanlıklarınız: temizlik, nemlendirme, ayakkabı ve takip.',
+  body='''<p>Podolojik bakım ayaklarınızın rahatlamasına yardımcı olur, ancak sonucun korunması büyük ölçüde evdeki alışkanlıklara bağlıdır. Aşağıdakiler genel önerilerdir; size özel talimatlar bakım sırasında verilir ve onlar önceliklidir.</p>
+<h2>Her gün yapabilecekleriniz</h2>
+<ul><li>Ayaklarınızı ılık suyla ve yumuşak bir sabunla yıkayın, uzun süre suda beklemeyin.</li>
+<li>Parmak aralarını dahil olmak üzere iyice kurulayın.</li>
+<li>Topuk ve tabana nemlendirici sürün; parmak aralarına sürmeyin, nem orada birikebilir.</li>
+<li>Pamuklu ya da nem çeken çorap giyin ve her gün değiştirin.</li></ul>
+<h2>Kaçınmanız gerekenler</h2>
+<ul><li>Bakım yapılan bölgedeki nasırı ya da kalınlaşmış deriyi jilet, makas ya da asitli bantlarla kendiniz almaya çalışmayın.</li>
+<li>Tırnak kenarlarını oymayın; tırnakları düz kesin. Ayrıntı için <a href="/yazilar/ayak-tirnagi-nasil-kesilir/">ayak tırnağı nasıl kesilir</a> yazısına bakabilirsiniz.</li>
+<li>Dar, burnu sıkıştıran ya da topuğu yüksek ayakkabıları sık giymeyin; baskı aynı noktaya yeniden binerse sorun geri gelebilir. Seçim için <a href="/yazilar/dogru-ayakkabi-secimi/">doğru ayakkabı seçimi</a> yazımız yardımcı olur.</li>
+<li>Çıplak ayakla ortak ıslak alanlarda (havuz, duş) dolaşmayın.</li></ul>
+<h2>Tırnak teli (VHO) kullanıyorsanız</h2>
+<p>Tel takılı olduğu sürece tırnak çevresini temiz ve kuru tutun, tele ya da tırnağa kendiniz müdahale etmeyin. Kontrol zamanlarını aksatmamak önemlidir. Uygulama hakkında <a href="/yazilar/vho-tel-uygulamasi-nedir/">VHO tel uygulaması nedir?</a> yazımızdan bilgi alabilirsiniz.</p>
+<h2>Nasırın tekrarını azaltmak</h2>
+<p>Nasır genellikle aynı noktadaki baskı ve sürtünme sürdüğü için geri gelir. Ayakkabı seçimi, silikon ped gibi koruyucular ve düzenli nemlendirme sıklığı azaltmaya yardımcı olur; ayrıntılar için <a href="/yazilar/nasir-olusumunu-azaltma/">nasır oluşumunu azaltma</a> yazımıza bakın.</p>
+<h2>Ne zaman haber vermelisiniz?</h2>
+<p>Bakımdan sonra kızarıklık yayılıyor, şişlik ve sıcaklık artıyor, ağrı şiddetleniyor, akıntı ya da kötü koku ortaya çıkıyorsa ya da ateşiniz yükselirse beklemeyin; bize yazın ve gerekiyorsa hekime başvurun. Şeker hastalığı olanlar küçük belirtilerde bile gecikmemelidir.</p>
+<h2>Kontrol</h2>
+<p>Bir sonraki kontrolün zamanı kişiden kişiye değişir; bakım sırasında size söylenir. Soru işareti kalırsa WhatsApp’tan yazabilir ya da <a href="/panel/randevu">online randevu</a> oluşturabilirsiniz.</p>'''),
+
  dict(slug='istanbul-havalimanindan-podologa-ulasim', img='podolog', date='2026-12-14',
   title='İstanbul Havalimanı\'ndan Beylikdüzü\'ndeki Podolog Ofisimize Nasıl Gelinir?',
   short='Havalimanından Bize Ulaşım',

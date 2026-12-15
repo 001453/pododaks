@@ -49,6 +49,9 @@ PATHS = {
  '/yazilar/batik-tirnakta-ne-zaman-basvurulmali/': '/articles/ingrown-toenail-when-to-seek-help/',
  '/yazilar/nasir-tekrar-neden-cikar/': '/articles/why-corns-keep-coming-back/',
  '/yazilar/ayak-tirnagi-sorununda-kime-basvurulur/': '/articles/who-to-see-for-toenail-problems/',
+ '/yazilar/ilk-podolog-randevusunda-neler-olur/': '/articles/what-to-expect-at-your-first-podologist-visit/',
+ '/yazilar/yabanci-hastalar-icin-podolog-rehberi/': '/articles/podologist-in-istanbul-guide-for-international-patients/',
+ '/yazilar/bakim-sonrasi-evde-dikkat-edilecekler/': '/articles/home-care-after-podiatric-foot-care/',
  '/yazilar/istanbul-havalimanindan-podologa-ulasim/': '/articles/getting-to-us-from-istanbul-airport/',
 }
 INLINE = {'strong', 'em', 'b', 'i', 'br', 'small'}
