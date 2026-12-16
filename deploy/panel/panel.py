@@ -90,12 +90,14 @@ app.jinja_env.globals['csrf'] = csrf
 def vis(): return ''  # herkes herkesin eklediklerini gorur
 def own(): return ''
 def phone_wa(p):
-    d = ''.join(c for c in p if c.isdigit())
+    d = ''.join(c for c in (p or '') if c.isdigit())
     if d.startswith('00'): d = d[2:]
     if d.startswith('0'): d = '90' + d[1:]
     if len(d) == 10: d = '90' + d
     return d
-def wa_link(p, text): return 'https://wa.me/%s?text=%s' % (phone_wa(p), urllib.parse.quote(text))
+def wa_link(p, text):
+    # telefon kayitli degilse numara yazilmaz: WhatsApp kisi secme ekrani acilir, mesaj hazir gelir
+    return 'https://wa.me/%s?text=%s' % (phone_wa(p), urllib.parse.quote(text))
 def imza():
     from flask import has_request_context
     u = (session.get('u') or '').lower() if has_request_context() else ''
@@ -336,10 +338,10 @@ def liste():
 <a class="b {{'g' if sayi.gel else 'x'}}" href=/panel/gelmeyenler>Gelmeyene yazılacak: {{sayi.gel}}</a>
 <a class="b {{'g' if sayi.ara else 'x'}}" href=/panel/ara>Aranacak / kontrol: {{sayi.ara}}</a></div></div>
 {{ legend() }}<div class=c><div class=row><a class="b {{'g' if sek=='yaklasan' else 'x'}}" href="/panel/liste?g=yaklasan">Yaklaşan</a><a class="b {{'g' if sek=='gecmis' else 'x'}}" href="/panel/liste?g=gecmis">Geçmiş</a><a class="b {{'g' if sek=='hepsi' else 'x'}}" href="/panel/liste?g=hepsi">Hepsi</a></div>
-<form class=row style=margin-top:8px><input type=hidden name=g value={{sek}}><input name=q value="{{aq}}" placeholder="Hasta adı / telefon ara"><button>Ara</button></form></div>{% for a in rows %}<div class=c style="border-left:8px solid {{rk(a)}}"><div class=row><span><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone}}</small>
+<form class=row style=margin-top:8px><input type=hidden name=g value={{sek}}><input name=q value="{{aq}}" placeholder="Hasta adı / telefon ara"><button>Ara</button></form></div>{% for a in rows %}<div class=c style="border-left:8px solid {{rk(a)}}"><div class=row><span><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone or 'telefon yok'}}</small>
 <br><small>{% if a.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{a.status}}{% if a.note %} · {{a.note}}{% endif %}{% if a.viewers %} · <b style="color:{{rk(a)}}">hasta: {{a.viewers}}</b>{% endif %}</small>
 </span></div>{{ adim(a) }}
-<div class=row style="margin-top:6px"><a class="b x" href="tel:{{a.phone}}">Ara</a><a class="b x" href="/panel/mesaj/{{a.patient_id}}">Mesaj</a><a class="b x" href="/panel/duzenle/{{a.id}}">Düzenle</a>
+<div class=row style="margin-top:6px">{% if a.phone %}<a class="b x" href="tel:{{a.phone}}">Ara</a>{% endif %}<a class="b x" href="/panel/mesaj/{{a.patient_id}}">Mesaj</a><a class="b x" href="/panel/duzenle/{{a.id}}">Düzenle</a>
 {% if a.status=='planlandi' %}<form method=post action=/panel/durum/{{a.id}} style=flex:0><input type=hidden name=t value={{csrf()}}><button name=s value=iptal class=x>İptal</button></form>{% endif %}</div></div>{% else %}<div class=c>Bu görünümde randevu yok.</div>{% endfor %}
 <div class=c><b>Son işlemler</b> <small><a href=/panel/kayit>(tümü)</a></small><table>{% for r in son %}<tr><td><small>{{r.at}}</small></td><td>{{r.who}}</td><td>{{r.what}}</td></tr>{% endfor %}</table></div>""", rows=rows, sayi=sayi, sek=sek, aq=ara_q, gb=geri_banner(),
         son=db().execute('SELECT * FROM log WHERE what NOT LIKE ? ORDER BY id DESC LIMIT 6', ('giris%',)).fetchall())
@@ -534,7 +536,8 @@ def confirm(action, form, rows):
 <form method=post action="{{action}}"><input type=hidden name=t value={{csrf()}}>{% for k,v in form.items() if k!='t' and k!='force' %}<input type=hidden name="{{k}}" value="{{v}}">{% endfor %}<input type=hidden name=force value=1>
 <div class=row><button class=d>Yine de kaydet</button>{% if action=='/panel/yeni' %}<button class=x name=duzelt value=1 formaction=/panel/yeni>Vazgeç, düzelt</button>{% else %}<a class="b x" href="{{action}}">Vazgeç</a>{% endif %}</div></form></div>""", rows=rows, action=action, form=form)
 
-def phone_ok(ph): return len(''.join(c for c in ph if c.isdigit())) >= 10
+def phone_ok(ph): return len(''.join(c for c in (ph or '') if c.isdigit())) >= 10
+def phone_opt_ok(ph): return not (ph or '').strip() or phone_ok(ph)  # telefon bos olabilir, yazildiysa gecerli olmali
 
 def yeni_form(v=None, err=''):
     d = db(); v = v or {}
@@ -550,8 +553,8 @@ def yeni_form(v=None, err=''):
     sahip = v.get('sahip') or session.get('u')
     return page("""{% if err %}<div class=c style="background:#fdecea;color:#b3261e"><b>{{err}}</b><br><small>Girdiğiniz bilgiler aşağıda duruyor, düzeltip tekrar kaydedin.</small></div>{% endif %}
 <form method=post action=/panel/yeni class=c><input type=hidden name=t value={{csrf()}}>
-<b>Hasta</b> <small>(kayıtlıysa adını veya telefonunu yazın, çıkan listeden dokunun)</small><input id=hq placeholder="Ada veya telefona göre ara" autocomplete=off><div id=sonuc></div><div id=secili></div><select name=pid id=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}{% if sec==p.id|string %} selected{% endif %}>{{p.name}} · {{p.phone}}</option>{% endfor %}</select>
-<div id=yenibox><small>Kayıtlı değilse yeni hasta bilgisini yazın:</small><div class=row><span>Yeni hasta adı<input name=name value="{{v.get('name','')}}"></span><span>Telefon<input name=phone placeholder="05xx xxx xx xx" inputmode=tel value="{{v.get('phone','')}}"></span></div>
+<b>Hasta</b> <small>(kayıtlıysa adını veya telefonunu yazın, çıkan listeden dokunun)</small><input id=hq placeholder="Ada veya telefona göre ara" autocomplete=off><div id=sonuc></div><div id=secili></div><select name=pid id=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}{% if sec==p.id|string %} selected{% endif %}>{{p.name}} · {{p.phone or 'telefon yok'}}</option>{% endfor %}</select>
+<div id=yenibox><small>Kayıtlı değilse yeni hasta bilgisini yazın:</small><div class=row><span>Yeni hasta adı<input name=name value="{{v.get('name','')}}"></span><span>Telefon <small>(isteğe bağlı)</small><input name=phone placeholder="05xx xxx xx xx" inputmode=tel value="{{v.get('phone','')}}"></span></div>
 <label><input type=checkbox name=consent{% if v.get('consent') %} checked{% endif %}> Hasta, iletişim bilgilerinin randevu hatırlatması için kullanılmasını onayladı</label></div>
 <div class=c style="background:#f5f6f4;box-shadow:none"><b>Bu hasta kimin?</b> <small>(renk ve "kimin hastası" bilgisi ona göre olur; başkasının hastasını da ekleyebilirsiniz)</small>
 <select name=sahip>{% for k in kisiler %}<option value="{{k}}"{% if k==sahip %} selected{% endif %}>{{k}}{% if k==session.u %} (ben){% endif %}</option>{% endfor %}</select></div>
@@ -571,7 +574,7 @@ def yeni_form(v=None, err=''):
 <input type=date name=followup value="{{v.get('followup','')}}"></div>
 Kısa not (sağlık bilgisi yazmayın)<input name=note maxlength=200 value="{{v.get('note','')}}">
 <button style="width:100%;padding:14px;font-size:18px">Kaydet</button></form>
-<script type="application/json" id=veri>{{ {"busy": busy, "ps": ps_js, "notes": notes}|tojson }}</script>""", ps=ps, gunler=gunler, saatler=saatler, sureler=SURELER, busy=busy, notes=notes, ps_js=[[p['id'], '%s · %s' % (p['name'], p['phone'])] for p in ps], v=v, err=err, sec=sec, kisiler=kisiler, sahip=sahip)
+<script type="application/json" id=veri>{{ {"busy": busy, "ps": ps_js, "notes": notes}|tojson }}</script>""", ps=ps, gunler=gunler, saatler=saatler, sureler=SURELER, busy=busy, notes=notes, ps_js=[[p['id'], ('%s · %s' % (p['name'], p['phone'])) if p['phone'] else p['name']] for p in ps], v=v, err=err, sec=sec, kisiler=kisiler, sahip=sahip)
 
 @app.route('/panel/yeni', methods=['GET', 'POST'])
 @login_required
@@ -591,12 +594,13 @@ def yeni():
         ats = [(base + dt.timedelta(days=gap * k)).strftime('%Y-%m-%dT%H:%M') for k in range(adet if gap else 1)]
         if not pid:
             if not f.get('name', '').strip(): return yeni_form(f, 'Hasta adı yazılmamış.')
-            if not phone_ok(f.get('phone', '')): return yeni_form(f, 'Telefon numarası geçersiz. En az 10 rakam yazın, örnek: 0532 123 45 67.')
-            mevcut = [r for r in d.execute('SELECT id,phone FROM patients').fetchall() if phone_wa(r['phone']) == phone_wa(f['phone'])]
-            if mevcut: pid = mevcut[0]['id']  # ayni telefon: ikinci kayit acilmaz
+            if not phone_opt_ok(f.get('phone', '')): return yeni_form(f, 'Telefon numarası geçersiz. Yazacaksanız en az 10 rakam yazın (örnek: 0532 123 45 67), ya da boş bırakın.')
+            if f.get('phone', '').strip():  # telefon yazildiysa: ayni telefon ikinci kayit acmaz (telefonsuz hastalar birlestirilmez)
+                mevcut = [r for r in d.execute('SELECT id,phone FROM patients').fetchall() if phone_wa(r['phone']) == phone_wa(f['phone'])]
+                if mevcut: pid = mevcut[0]['id']
         if not pid:
             pid = d.execute('INSERT INTO patients(name,phone,consent,created) VALUES(?,?,?,?)',
-                            (f['name'].strip(), f['phone'].strip(), 1 if f.get('consent') else 0, now())).lastrowid
+                            (f['name'].strip(), f.get('phone', '').strip(), 1 if f.get('consent') else 0, now())).lastrowid
         sahip = _sahip(d, f.get('sahip'), session['u'])
         ids = []
         for x in ats:
@@ -724,9 +728,9 @@ def tasi(i):
             slots.append((lab, '%sT%s' % (gun.isoformat(), lab), ad))
     a = dict(a, step=step(a))
     yarin = (_dt(eski) + dt.timedelta(days=1)).strftime('%Y-%m-%dT%H:%M'); hafta = (_dt(eski) + dt.timedelta(days=7)).strftime('%Y-%m-%dT%H:%M')
-    return page(STEP_HTML + """<div class=c><b style="font-size:19px">{{a.name}}</b> <small>{{a.phone}}</small><br><small>Şu anki randevu: <b>{{eski.replace('T',' ')}}</b> · süre: {{sure_yaz(sure(a))}}{% if a.son_isl %} · son işlem: <b>{{a.son_isl}}</b>{% endif %}</small></div>
+    return page(STEP_HTML + """<div class=c><b style="font-size:19px">{{a.name}}</b> <small>{{a.phone or 'telefon yok'}}</small><br><small>Şu anki randevu: <b>{{eski.replace('T',' ')}}</b> · süre: {{sure_yaz(sure(a))}}{% if a.son_isl %} · son işlem: <b>{{a.son_isl}}</b>{% endif %}</small></div>
 <div class=c>{{ adim(a) }}<form method=post action=/panel/durum/{{a.id}}><input type=hidden name=t value={{csrf()}}><div class=row>{% if not (a.step and a.step[0]=='durum') %}<button name=s value=geldi class=g>Geldi</button><button name=s value=gelmedi class=d>Gelmedi (mor)</button>{% endif %}<button name=s value=iptal class=x>İptal et</button></div></form>
-<div class=row style="margin-top:8px"><a class="b x" href="tel:{{a.phone}}">Ara</a><a class="b x" href="/panel/mesaj/{{a.patient_id}}">Mesaj</a><a class="b x" href="/panel/hasta/{{a.patient_id}}">Hasta dosyası</a></div></div>
+<div class=row style="margin-top:8px">{% if a.phone %}<a class="b x" href="tel:{{a.phone}}">Ara</a>{% endif %}<a class="b x" href="/panel/mesaj/{{a.patient_id}}">Mesaj</a><a class="b x" href="/panel/hasta/{{a.patient_id}}">Hasta dosyası</a></div></div>
 <form method=post action=/panel/sahip/{{a.id}} class=c><input type=hidden name=t value={{csrf()}}><b>Bu hasta kimin?</b> <small>(renk buna göre değişir; örneğin Didem'in hastasını Gizem'e verebilirsiniz)</small><div class=row style="margin-top:8px"><select name=sahip>{% for k in kisiler %}<option value="{{k}}"{% if k==a.viewers %} selected{% endif %}>{{k}}{% if k==session.u %} (ben){% endif %}</option>{% endfor %}</select><button class=g style="flex:0 0 auto">Kaydet</button></div></form>
 <form method=post class=c><input type=hidden name=t value={{csrf()}}><b>Hızlı işlem</b><div class=row style="margin-top:8px"><button name=at value="{{yarin}}" class=x>Yarın aynı saat</button><button name=at value="{{hafta}}" class=x>1 hafta sonra</button></div></form>
 
@@ -773,7 +777,7 @@ def duzenle(i):
         if sahip != a['viewers']: ne.append('hasta sahibi %s -> %s' % (a['viewers'] or '-', sahip))
         log('randevu duzenlendi: %s' % (', '.join(ne) or 'not/takip'), i)
         return redirect('/panel/hasta/%d' % a['patient_id'])
-    return page("""<div class=c><b>{{a.name}}</b> <small>{{a.phone}}{% if a.son_isl %} · son işlem: <b>{{a.son_isl}}</b>{% endif %}</small></div>
+    return page("""<div class=c><b>{{a.name}}</b> <small>{{a.phone or 'telefon yok'}}{% if a.son_isl %} · son işlem: <b>{{a.son_isl}}</b>{% endif %}</small></div>
 <form method=post class=c><input type=hidden name=t value={{csrf()}}>
 <div class=row><span>Tarih ve saat<input type=datetime-local name=at required value="{{a.at.replace(' ','T')[:16]}}"></span>
 <span>Durum<select name=status>{% for s,l in [('planlandi','Planlandı'),('geldi','Geldi'),('gelmedi','Gelmedi'),('iptal','İptal')] %}<option value={{s}}{% if a.status==s %} selected{% endif %}>{{l}}</option>{% endfor %}</select></span></div>
@@ -790,13 +794,13 @@ def hastaduzenle(i):
     d = db(); p = d.execute('SELECT * FROM patients WHERE id=?', (i,)).fetchone() or abort(404)
     if request.method == 'POST':
         n = request.form.get('name', '').strip(); ph = request.form.get('phone', '').strip()
-        if not n or not phone_ok(ph): return hata('Ad ve geçerli bir telefon numarası (en az 10 rakam) yazın.')
-        if any(r['id'] != i and phone_wa(r['phone']) == phone_wa(ph) for r in d.execute('SELECT id,phone FROM patients').fetchall()):
+        if not n or not phone_opt_ok(ph): return hata('Ad yazın. Telefon yazacaksanız en az 10 rakam olmalı, istemezseniz boş bırakın.')
+        if ph and any(r['id'] != i and phone_wa(r['phone']) == phone_wa(ph) for r in d.execute('SELECT id,phone FROM patients').fetchall()):
             return hata('Bu telefon numarası başka bir hastada kayıtlı.')
         d.execute('UPDATE patients SET name=?,phone=? WHERE id=?', (n, ph, i)); d.commit()
         log('hasta bilgisi duzenlendi: %s' % n); return redirect('/panel/hasta/%d' % i)
     return page("""<form method=post class=c><input type=hidden name=t value={{csrf()}}><b>Hasta bilgisi</b>
-<div class=row><span>Ad Soyad<input name=name required value="{{p.name}}"></span><span>Telefon<input name=phone required value="{{p.phone}}"></span></div><button>Kaydet</button></form>""", p=p)
+<div class=row><span>Ad Soyad<input name=name required value="{{p.name}}"></span><span>Telefon <small>(isteğe bağlı)</small><input name=phone value="{{p.phone or ''}}"></span></div><button>Kaydet</button></form>""", p=p)
 
 @app.route('/panel/sifre', methods=['GET', 'POST'])
 @login_required
@@ -825,7 +829,7 @@ def hastalar():
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id) n
       FROM patients p WHERE p.name LIKE ? OR p.phone LIKE ? ORDER BY p.name LIMIT 200""", (q, q)).fetchall()
     return page("""<form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' or session.u=='didem' %}<a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar</a><a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a>{% endif %}</form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi<th>İptal<th>Planlı</tr>
-{% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone}}</td><td>{{r.g}}</td><td{% if r.gm %} style="color:#8e44ad;font-weight:bold"{% endif %}>{{r.gm}}</td><td>{{r.ip}}</td><td>{{r.pl}}</td></tr>{% endfor %}</table></div>""", rows=rows)
+{% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone or 'telefon yok'}}</td><td>{{r.g}}</td><td{% if r.gm %} style="color:#8e44ad;font-weight:bold"{% endif %}>{{r.gm}}</td><td>{{r.ip}}</td><td>{{r.pl}}</td></tr>{% endfor %}</table></div>""", rows=rows)
 
 
 # ---------------- Herkese acik randevu talebi ----------------
@@ -942,9 +946,9 @@ def talepler():
     rows = d.execute("SELECT * FROM talepler WHERE status='bekliyor' ORDER BY at").fetchall()
     son = d.execute("SELECT * FROM talepler WHERE status!='bekliyor' ORDER BY id DESC LIMIT 8").fetchall()
     return page("""<div class=c><b>Online randevu talepleri</b><br><small>Onayla'ya basınca randevu takvime yazılır ve onay mesajı hazırlanır. Uygun değilse "Uygun değil" ile başka saat yazılır.</small><br><small>Talep linki: <b>/panel/randevu</b> (Google profili ve siteye bu adres konur)</small></div>
-{% for a in rows %}<div class=c style="border-left:8px solid #25a244"><b>{{a.at.replace('T',' ')}}</b> · {{a.name}}{% if a.dil and a.dil!='tr' %} <span style="background:#e3e9e5;border-radius:6px;padding:1px 7px;font-size:13px">{{a.dil|upper}}</span>{% endif %}<br><small>{{a.phone}} · talep: {{a.created}}{% if a.dil and a.dil!='tr' %} · mesaj {{a.dil|upper}} dilinde hazırlanır{% endif %}</small>
+{% for a in rows %}<div class=c style="border-left:8px solid #25a244"><b>{{a.at.replace('T',' ')}}</b> · {{a.name}}{% if a.dil and a.dil!='tr' %} <span style="background:#e3e9e5;border-radius:6px;padding:1px 7px;font-size:13px">{{a.dil|upper}}</span>{% endif %}<br><small>{{a.phone or 'telefon yok'}} · talep: {{a.created}}{% if a.dil and a.dil!='tr' %} · mesaj {{a.dil|upper}} dilinde hazırlanır{% endif %}</small>
 <div class=row style=margin-top:8px><form method=post action=/panel/talep/{{a.id}}/onay><input type=hidden name=t value={{csrf()}}><button class=g>Onayla</button></form>
-<form method=post action=/panel/talep/{{a.id}}/red target=_blank data-sonra="/panel/talepler"><input type=hidden name=t value={{csrf()}}><button class=x>Uygun değil</button></form><a class="b x" href="tel:{{a.phone}}">Ara</a></div></div>{% else %}<div class=c>Bekleyen talep yok.</div>{% endfor %}
+<form method=post action=/panel/talep/{{a.id}}/red target=_blank data-sonra="/panel/talepler"><input type=hidden name=t value={{csrf()}}><button class=x>Uygun değil</button></form>{% if a.phone %}<a class="b x" href="tel:{{a.phone}}">Ara</a>{% endif %}</div></div>{% else %}<div class=c>Bekleyen talep yok.</div>{% endfor %}
 {% if son %}<div class=c><b>Son sonuçlanan talepler</b>{% for a in son %}<div><small>{{a.at.replace('T',' ')}} · {{a.name}} · {{a.status}}</small></div>{% endfor %}</div>{% endif %}""", rows=rows, son=son)
 
 @app.route('/panel/talep/<int:i>/<islem>', methods=['POST'])
@@ -979,9 +983,9 @@ def hasta(i):
     ilk = ''.join(w[0] for w in p['name'].split()[:2]).upper()
     renk = rk(rows[0]) if rows else '#8a948f'
     return page("""<div class=c><div class=row style="justify-content:flex-start;gap:12px"><div style="flex:none;width:54px;height:54px;border-radius:50%;background:{{renk}};color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold">{{ilk}}</div>
-<div><b style="font-size:19px">{{p.name}}</b><br><small>{{p.phone}}{% if sahip %} · hastası: <b style="color:{{renk}}">{{sahip}}</b>{% endif %}</small><br><small>Hasta no: #{{p.id}} · kayıt: {{(p.created or '')[:10]}}</small></div></div>
+<div><b style="font-size:19px">{{p.name}}</b><br><small>{{p.phone or 'telefon yok'}}{% if sahip %} · hastası: <b style="color:{{renk}}">{{sahip}}</b>{% endif %}</small><br><small>Hasta no: #{{p.id}} · kayıt: {{(p.created or '')[:10]}}</small></div></div>
 <div class=row style="margin-top:10px;gap:6px;justify-content:flex-start"><span style="background:#e6f4ea;border-radius:8px;padding:4px 10px">Geldi <b>{{oz.geldi}}</b></span><span style="background:#f1e6f7;border-radius:8px;padding:4px 10px">Gelmedi <b>{{oz.gelmedi}}</b></span><span style="background:#eee;border-radius:8px;padding:4px 10px">İptal <b>{{oz.iptal}}</b></span><span style="background:#eef2ef;border-radius:8px;padding:4px 10px">Son ziyaret <b>{{oz.son or '-'}}</b></span><span style="background:#e8f0fc;border-radius:8px;padding:4px 10px">Sıradaki <b>{{oz.siradaki or '-'}}</b></span></div>
-<div class=row style="margin-top:10px"><a class="b g" href="tel:{{p.phone}}">Ara</a><a class="b g" href="/panel/mesaj/{{p.id}}">Mesaj</a><a class="b g" href="/panel/yeni?pid={{p.id}}">Yeni randevu</a><a class="b x" href="/panel/hastaduzenle/{{p.id}}">Düzenle</a></div></div>
+<div class=row style="margin-top:10px">{% if p.phone %}<a class="b g" href="tel:{{p.phone}}">Ara</a>{% endif %}<a class="b g" href="/panel/mesaj/{{p.id}}">Mesaj</a><a class="b g" href="/panel/yeni?pid={{p.id}}">Yeni randevu</a><a class="b x" href="/panel/hastaduzenle/{{p.id}}">Düzenle</a></div></div>
 <details class=c open><summary><b>Randevular ({{rows|length}})</b></summary><table style=margin-top:8px>{% for a in rows %}<tr style="border-left:6px solid {{rk(a)}}"><td>{{a.at.replace('T',' ')[:16]}}{% if a.kontrol=='1' %} <b style="background:#e0a800;border-radius:4px;padding:0 5px">KONTROL</b>{% endif %}<br><small style="color:{{rk(a)}}">{{a.viewers}}</small></td><td>{{a.status}}</td><td><small>{{a.note or ''}}{% if a.followup %} (kontrol: {{a.followup}}){% endif %}</small></td><td><a href=/panel/duzenle/{{a.id}}>düzenle</a></td></tr>{% else %}<tr><td>Henüz randevu yok.</td></tr>{% endfor %}</table></details>
 <details class=c><summary><b>İşlem geçmişi ({{gecmis|length}})</b></summary><small>Bu hastayla ilgili son kayıtlar: kim, ne zaman, ne yaptı.</small>{% for g in gecmis %}<div style="padding:4px 0;border-bottom:1px solid #eee"><small>{{g.at}} · <b>{{g.who}}</b><br>{{g.what}}</small></div>{% else %}<div><small>Kayıt yok.</small></div>{% endfor %}</details>
 <details class=c><summary><b>Mesaj izni</b></summary><small>Hatırlatma mesajı onayı: <b>{{'var' if p.consent else 'işaretli değil'}}</b></small>
@@ -1020,7 +1024,7 @@ def sirayla():
     except ValueError: k = 0
     if k >= len(rows): k = 0
     return page("""<div class=c><b>Hatırlatmalar, sırayla</b><br><small>WhatsApp açılır, mesajı gönderirsiniz, bu sayfa otomatik sıradakine geçer.</small></div>
-{% if rows %}{% set a = rows[k] %}<div class=c style="font-size:18px"><small>{{k+1}} / {{rows|length}}</small><br><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone}}</small>
+{% if rows %}{% set a = rows[k] %}<div class=c style="font-size:18px"><small>{{k+1}} / {{rows|length}}</small><br><b>{{a.at.replace('T',' ')}}</b><br>{{a.name}} <small>{{a.phone or 'telefon yok'}}</small>
 <form method=post action=/panel/adim/{{a.id}}/hatirlat target=_blank data-sonra="/panel/sirayla" style=margin-top:12px><input type=hidden name=t value={{csrf()}}>
 <button class=g style="width:100%;padding:16px;font-size:20px">WhatsApp'ta gönder, sıradakine geç</button></form>
 {% if rows|length > 1 %}<a class="b x" href="/panel/sirayla?k={{k+1}}" style="display:block;text-align:center;margin-top:10px">Bunu atla</a>{% endif %}</div>
@@ -1032,17 +1036,17 @@ def gelmeyenler():
     rows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status='gelmedi' ORDER BY (a.missed IS NOT NULL), a.at DESC LIMIT 60").fetchall()
     rows = [dict(r, step=step(r) if not r['missed'] else None) for r in rows]
     return page(STEP_HTML + """<div class=c><b>Gelmeyenler</b><br><small>Yeni randevu mesajı gönderilmemiş olanlar üstte.</small></div>
-{% for a in rows %}<div class=c style="border-left:8px solid {{rk(a)}}"><b>{{a.name}}</b> <small>{{a.phone}} · {{a.at.replace('T',' ')}}{% if a.viewers %} · <b style="color:{{rk(a)}}">{{a.viewers}}</b>{% endif %}</small>
+{% for a in rows %}<div class=c style="border-left:8px solid {{rk(a)}}"><b>{{a.name}}</b> <small>{{a.phone or 'telefon yok'}} · {{a.at.replace('T',' ')}}{% if a.viewers %} · <b style="color:{{rk(a)}}">{{a.viewers}}</b>{% endif %}</small>
 {% if a.missed %}<br><small>Mesaj yazıldı: {{a.missed}}</small>{% endif %}{{ adim(a) }}
-<div class=row style=margin-top:6px><a class="b x" href="tel:{{a.phone}}">Ara</a><a class="b x" href="/panel/yeni?pid={{a.patient_id}}">Randevu ver</a></div></div>{% else %}<div class=c>Gelmeyen yok.</div>{% endfor %}<div class=c><a class="b x" href=/panel/iptaller>İptal edilenleri gör</a></div>""", rows=rows)
+<div class=row style=margin-top:6px>{% if a.phone %}<a class="b x" href="tel:{{a.phone}}">Ara</a>{% endif %}<a class="b x" href="/panel/yeni?pid={{a.patient_id}}">Randevu ver</a></div></div>{% else %}<div class=c>Gelmeyen yok.</div>{% endfor %}<div class=c><a class="b x" href=/panel/iptaller>İptal edilenleri gör</a></div>""", rows=rows)
 
 @app.route('/panel/iptaller')
 @login_required
 def iptaller():
     rows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status='iptal' ORDER BY a.at DESC LIMIT 60").fetchall()
     return page("""<div class=c><b>İptal edilenler</b><br><small>Son 60 iptal. Hasta tekrar gelmek isterse "Yeniden planla" ile randevuyu geri alabilirsiniz.</small></div>
-{% for a in rows %}<div class=c style="border-left:8px solid {{rk(a)}}"><b>{{a.name}}</b> <small>{{a.phone}} · {{a.at.replace('T',' ')}}{% if a.viewers %} · <b style="color:{{rk(a)}}">{{a.viewers}}</b>{% endif %}{% if a.son_isl %} · iptal eden/son işlem: {{a.son_isl}}{% endif %}</small>
-<div class=row style=margin-top:6px><a class="b x" href="tel:{{a.phone}}">Ara</a><a class="b g" href="/panel/tasi/{{a.id}}">Yeniden planla</a><a class="b x" href="/panel/yeni?pid={{a.patient_id}}">Yeni randevu</a></div></div>{% else %}<div class=c>İptal edilen randevu yok.</div>{% endfor %}""", rows=rows)
+{% for a in rows %}<div class=c style="border-left:8px solid {{rk(a)}}"><b>{{a.name}}</b> <small>{{a.phone or 'telefon yok'}} · {{a.at.replace('T',' ')}}{% if a.viewers %} · <b style="color:{{rk(a)}}">{{a.viewers}}</b>{% endif %}{% if a.son_isl %} · iptal eden/son işlem: {{a.son_isl}}{% endif %}</small>
+<div class=row style=margin-top:6px>{% if a.phone %}<a class="b x" href="tel:{{a.phone}}">Ara</a>{% endif %}<a class="b g" href="/panel/tasi/{{a.id}}">Yeniden planla</a><a class="b x" href="/panel/yeni?pid={{a.patient_id}}">Yeni randevu</a></div></div>{% else %}<div class=c>İptal edilen randevu yok.</div>{% endfor %}""", rows=rows)
 
 @app.route('/panel/mesaj/<int:i>')
 @login_required
@@ -1050,7 +1054,7 @@ def mesaj(i):
     p = db().execute('SELECT * FROM patients WHERE id=?', (i,)).fetchone() or abort(404)
     items = [(t, wa_link(p['phone'], f(p['name']))) for t, f in HAZIR]
     if REVIEW_URL: items.append(('Google yorum isteği', wa_link(p['phone'], review_text(p['name']))))
-    return page("""<div class=c><b>{{p.name}}</b> <small>{{p.phone}}</small><br><small>Mesajın altına sizin adınız yazılır. Gönder'e siz basarsınız.</small></div>
+    return page("""<div class=c><b>{{p.name}}</b> <small>{{p.phone or 'telefon yok'}}</small><br><small>Mesajın altına sizin adınız yazılır. Gönder'e siz basarsınız.</small></div>
 {% for t, l in items %}<div class=c><a class="b g" target=_blank rel=noopener href="{{l}}" style="display:block;text-align:center;padding:12px">{{t}}</a></div>{% endfor %}
 <div class=c><a class="b x" href="/panel/hasta/{{p.id}}">Hasta kartı</a></div>""", p=p, items=items)
 
@@ -1070,8 +1074,8 @@ def ara():
     rows = db().execute("SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.followup IS NOT NULL AND a.followup<=? AND a.status!='iptal' "
                         + vis() + " ORDER BY a.followup", (dt.date.today().isoformat(),)).fetchall()
     rows = [dict(r, wa=wa_link(r['phone'], followup_text(r['name']))) for r in rows]
-    return page("""<div class=c><b>Aranacak / kontrol zamanı gelenler</b></div>{% for a in rows %}<div class=c style="border-left:8px solid #e0a800"><div class=row><span><b>{{a.name}}</b> <small>{{a.phone}}</small><br><small>Kontrol tarihi: {{a.followup}}{% if a.note %} · {{a.note}}{% endif %}</small></span>
-<a class="b g" href="tel:{{a.phone}}">Ara</a><a class="b g" target=_blank rel=noopener href="{{a.wa}}">WhatsApp</a><a class="b x" href="/panel/yeni?pid={{a.patient_id}}&kontrol=1">Kontrol randevusu ver</a>
+    return page("""<div class=c><b>Aranacak / kontrol zamanı gelenler</b></div>{% for a in rows %}<div class=c style="border-left:8px solid #e0a800"><div class=row><span><b>{{a.name}}</b> <small>{{a.phone or 'telefon yok'}}</small><br><small>Kontrol tarihi: {{a.followup}}{% if a.note %} · {{a.note}}{% endif %}</small></span>
+{% if a.phone %}<a class="b g" href="tel:{{a.phone}}">Ara</a>{% endif %}<a class="b g" target=_blank rel=noopener href="{{a.wa}}">WhatsApp</a><a class="b x" href="/panel/yeni?pid={{a.patient_id}}&kontrol=1">Kontrol randevusu ver</a>
 <form method=post action=/panel/arandi/{{a.id}}><input type=hidden name=t value={{csrf()}}><button class=x>Arandı</button></form></div></div>{% else %}<div class=c>Aranacak kimse yok.</div>{% endfor %}""", rows=rows)
 @app.route('/panel/arandi/<int:i>', methods=['POST'])
 @login_required
