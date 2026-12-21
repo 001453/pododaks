@@ -14,7 +14,8 @@ except AttributeError: pass
 
 DB = os.environ.get('PANEL_DB', '/var/lib/podolog-panel/panel.db')
 KEY = os.environ.get('PANEL_SECRET_FILE', '/var/lib/podolog-panel/secret')
-CLINIC = 'Podolog E. Didem Aksoy'
+CLINIC = os.environ.get('CLINIC_NAME', 'Podolog E. Didem Aksoy')
+SITE = os.environ.get('SITE_URL', 'https://podologdidemaksoy.com').rstrip('/')
 ADRES = os.environ.get('CLINIC_ADRES', 'Büyükşehir Mah. Cumhuriyet Cad. Ekinoks Rezidans E1 Blok Kat: 3 Daire: 107, Beylikdüzü / İstanbul')
 HARITA = os.environ.get('CLINIC_HARITA', 'https://www.google.com/maps/search/?api=1&query=Podolog%20E.%20Didem%20Aksoy%20Ekinoks%20Beylikd%C3%BCz%C3%BC')
 # WhatsApp/SMS mesajlarinin altina giren imza: mesaji hazirlayan kullanici
@@ -47,6 +48,8 @@ def db():
         if 'viewers' not in [r[1] for r in g.db.execute('PRAGMA table_info(appts)')]:
             g.db.execute("ALTER TABLE appts ADD COLUMN viewers TEXT DEFAULT ''"); g.db.execute("UPDATE appts SET viewers=''"); g.db.commit()
         for tb in ('talepler', 'patients'):
+            if tb == 'talepler' and 'sahip' not in [r[1] for r in g.db.execute('PRAGMA table_info(talepler)')]:
+                g.db.execute('ALTER TABLE talepler ADD COLUMN sahip TEXT'); g.db.commit()
             if 'dil' not in [r[1] for r in g.db.execute('PRAGMA table_info(%s)' % tb)]:
                 g.db.execute("ALTER TABLE %s ADD COLUMN dil TEXT" % tb); g.db.commit()
         for col in ('missed', 'onay_gon', 'prev', 'prev_at', 'kontrol_ok', 'yorum', 'kontrol', 'sure', 'son_isl'):
@@ -894,10 +897,10 @@ PUB = """<!doctype html><html lang={{dil}} dir="{{'rtl' if dil=='ar' else 'ltr'}
 .s{position:relative}.s input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.s span{display:block;padding:10px 14px;border-radius:10px;background:#eef2ef;font-size:16px}.s input:checked+span{background:#25a244;color:#fff}.s input:focus-visible+span{outline:3px solid #1e6fd9}
 input[type=text],input[type=tel]{width:100%;box-sizing:border-box;padding:12px;font-size:17px;border:1px solid #bbb;border-radius:10px;margin:4px 0 10px}button{width:100%;padding:15px;font-size:18px;border:0;border-radius:12px;background:#25a244;color:#fff}
 .e{background:#fdecea;color:#b3261e;padding:10px;border-radius:10px}.k{font-size:14px;color:#444}.h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}small{color:#555}.lg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.lg a{padding:4px 10px;border-radius:8px;background:#e3e9e5;color:#222;text-decoration:none;font-size:14px}.lg a.on{background:#222;color:#fff}</style></head><body><main>
-<h1>{{clinic}}</h1><div class=lg>{% for k in ['tr','en','de','ru','ar'] %}<a href="/panel/randevu?dil={{k}}" class="{{'on' if k==dil else ''}}">{{k|upper}}</a>{% endfor %}</div><div>{{t.sub}}</div>{% if hava %}<div class=c><small>{{hava[0]}} <a href="{{hava[1+1]}}">{{hava[1]}}</a></small></div>{% endif %}{% if bitti %}<div class=c><b>{{t.ok}}</b><p>{{t.okt.replace('{w}', bitti)|safe}}</p><p class=k>{{t.acil}}</p></div>
+<h1>{{clinic}}</h1><div class=lg>{% for k in ['tr','en','de','ru','ar'] %}<a href="/panel/randevu?dil={{k}}{{kq}}" class="{{'on' if k==dil else ''}}">{{k|upper}}</a>{% endfor %}</div><div>{{t.sub}}</div>{% if hava %}<div class=c><small>{{hava[0]}} <a href="{{hava[1+1]}}">{{hava[1]}}</a></small></div>{% endif %}{% if bitti %}<div class=c><b>{{t.ok}}</b><p>{{t.okt.replace('{w}', bitti)|safe}}</p><p class=k>{{t.acil}}</p></div>
 {% else %}{% if err %}<div class="c e">{{err}}</div>{% endif %}
-<div class=c><b>{{t.s1}}</b><div class=g style=margin-top:8px>{% for d in gunler %}<a href="/panel/randevu?dil={{dil}}&gun={{d.isoformat()}}" class="{{'on' if d==gun else ''}}">{{t.gunler[d.weekday()]}}<br>{{d.strftime('%d.%m')}}</a>{% endfor %}</div></div>
-<form method=post class=c><input type=hidden name=k value="{{tok}}"><input type=hidden name=dil value="{{dil}}"><div class=h><label>Web<input name=web autocomplete=off tabindex=-1></label></div>
+<div class=c><b>{{t.s1}}</b><div class=g style=margin-top:8px>{% for d in gunler %}<a href="/panel/randevu?dil={{dil}}{{kq}}&gun={{d.isoformat()}}" class="{{'on' if d==gun else ''}}">{{t.gunler[d.weekday()]}}<br>{{d.strftime('%d.%m')}}</a>{% endfor %}</div></div>
+<form method=post class=c><input type=hidden name=k value="{{tok}}"><input type=hidden name=dil value="{{dil}}"><input type=hidden name=h value="{{hedef}}"><div class=h><label>Web<input name=web autocomplete=off tabindex=-1></label></div>
 <b>{{t.s2}}</b> <small>({{gun.strftime('%d.%m.%Y')}} {{t.gunler[gun.weekday()]}}){% if t.tz %} · {{t.tz}}{% endif %}</small><div class=g style=margin:8px>{% for s in slots %}<label class=s><input type=radio name=at value="{{s}}" required><span>{{s[11:]}}</span></label>{% else %}<small>{{t.bos}}</small>{% endfor %}</div>
 <b>{{t.s3}}</b><br><label>{{t.ad}}<input type=text name=name maxlength=60 required autocomplete=name value="{{f.get('name','')}}"></label><label>{{t.tel}}<input type=tel name=phone maxlength=24 required autocomplete=tel placeholder="{{t.telph}}" value="{{f.get('phone','')}}" dir=ltr></label>
 <label class=k><input type=checkbox name=kvkk value=1 required> {{t.kvkk}} <a href="{{t.kvkku}}" target=_blank rel=noopener>{{t.kvkkl}}</a></label><br><br>
@@ -913,6 +916,11 @@ def randevu():
     try: gun = dt.date.fromisoformat(request.args.get('gun', ''))
     except ValueError: gun = gunler[0]
     if gun not in gunler: gun = gunler[0]
+    hedef = (request.form.get('h') or request.args.get('k') or '').lower()
+    if 'podologizemkurnaz' in (request.host or '').lower(): hedef = 'gizem'
+    hedef = 'gizem' if hedef == 'gizem' else ''
+    kq = '&k=gizem' if hedef else ''
+    klinik = IMZA['gizem'] if hedef else CLINIC
     err = None; f = request.form
     if request.method == 'POST':
         try: yas = time.time() - _ser().loads(f.get('k', ''), max_age=3600)
@@ -933,11 +941,11 @@ def randevu():
                 sum(1 for x in d.execute("SELECT phone FROM talepler WHERE status='bekliyor'") if phone_wa(x['phone']) == phone_wa(phone)) >= 2:
             err = t_['e_dolu']
         else:
-            d.execute('INSERT INTO talepler(name,phone,at,created,dil) VALUES(?,?,?,?,?)', (name, phone, at, now(), dil))
+            d.execute('INSERT INTO talepler(name,phone,at,created,dil,sahip) VALUES(?,?,?,?,?,?)', (name, phone, at, now(), dil, hedef or None))
             d.execute('INSERT INTO log(at,who,what) VALUES(?,?,?)', (now(), 'web', 'online randevu talebi (%s): %s %s' % (dil.upper(), name, at.replace('T', ' ')))); d.commit()
-            talep_epostasi(name, phone, at, dil)
-            return r(PUB, bitti=t.strftime('%d.%m.%Y %H:%M'), clinic=CLINIC, err=None, gunler=gunler, gun=gun, slots=[], tok='', f={}, t=t_, dil=dil, hava=HAVA.get(dil))
-    return r(PUB, bitti=None, clinic=CLINIC, err=err, gunler=gunler, gun=gun, slots=_bos_slotlar(gun), tok=_ser().dumps(time.time()), f=f, t=t_, dil=dil, hava=HAVA.get(dil))
+            talep_epostasi(name, phone, at, dil, hedef)
+            return r(PUB, bitti=t.strftime('%d.%m.%Y %H:%M'), clinic=klinik, hedef=hedef, kq=kq, err=None, gunler=gunler, gun=gun, slots=[], tok='', f={}, t=t_, dil=dil, hava=HAVA.get(dil))
+    return r(PUB, bitti=None, clinic=klinik, hedef=hedef, kq=kq, err=err, gunler=gunler, gun=gun, slots=_bos_slotlar(gun), tok=_ser().dumps(time.time()), f=f, t=t_, dil=dil, hava=HAVA.get(dil))
 
 @app.route('/panel/talepler')
 @login_required
@@ -959,7 +967,7 @@ def talep_islem(i, islem):
         mevcut = [r for r in d.execute('SELECT id,phone FROM patients').fetchall() if phone_wa(r['phone']) == phone_wa(x['phone'])]
         pid = mevcut[0]['id'] if mevcut else d.execute('INSERT INTO patients(name,phone,consent,created,dil) VALUES(?,?,?,?,?)', (x['name'], x['phone'], 1, now(), x['dil'])).lastrowid
         if mevcut and x['dil'] and x['dil'] != 'tr': d.execute('UPDATE patients SET dil=? WHERE id=?', (x['dil'], pid))
-        aid = d.execute('INSERT INTO appts(patient_id,at,viewers,note,created) VALUES(?,?,?,?,?)', (pid, x['at'], _sahip(d, session['u'], session['u']), 'online talep', now())).lastrowid
+        aid = d.execute('INSERT INTO appts(patient_id,at,viewers,note,created) VALUES(?,?,?,?,?)', (pid, x['at'], _sahip(d, x['sahip'] or session['u'], session['u']), 'online talep', now())).lastrowid
         d.execute("UPDATE talepler SET status='onaylandi' WHERE id=?", (i,)); d.commit()
         log('online talep onaylandi: %s %s' % (x['name'], x['at'].replace('T', ' ')))
         return redirect('/panel/kaydedildi/%d' % aid)
@@ -1123,17 +1131,17 @@ def sms_netgsm(phone, text):
     d = phone_wa(phone)[2:] if phone_wa(phone).startswith('90') else phone_wa(phone)
     res = http_get('https://api.netgsm.com.tr/sms/send/get', dict(usercode=u, password=pw, gsmno=d, message=text, msgheader=h, dil='TR'))
     return res.split()[0] == '00'
-def talep_epostasi(name, phone, at, dil='tr'):
+def talep_epostasi(name, phone, at, dil='tr', hedef=''):
     # Yeni online talep gelince kurum e-postasina haber verir (sunucudaki mevcut randevu e-posta servisi uzerinden).
     # Hata olursa panel etkilenmez; talep zaten panelde gorunur.
     import json, threading, urllib.request
     url = os.environ.get('MAILER_URL', 'http://127.0.0.1:8790/api/randevu')
     if os.environ.get('TALEP_EPOSTA', '1') == '0': return
-    govde = 'Yeni online randevu talebi geldi%s.\n\nAd soyad: %s\nTelefon: %s\nIstenen zaman: %s\n\nOnaylamak veya baska saat onermek icin panelde Talep ekranini acin:\nhttps://podologdidemaksoy.com/panel/talepler' % ('' if dil == 'tr' else ' (hasta dili: %s - mesaji o dilde hazirlar)' % dil.upper(), name, phone, at.replace('T', ' '))
-    veri = json.dumps(dict(name=name, phone=phone, lang=dil, kvkk=True, message=govde)).encode('utf-8')
+    govde = 'Yeni online randevu talebi geldi%s.\n\nAd soyad: %s\nTelefon: %s\nIstenen zaman: %s\n\nOnaylamak veya baska saat onermek icin panelde Talep ekranini acin:\n%s/panel/talepler' % ('' if dil == 'tr' else ' (hasta dili: %s - mesaji o dilde hazirlar)' % dil.upper(), name, phone, at.replace('T', ' '), SITE)
+    veri = json.dumps(dict(name=name, phone=phone, lang=dil, kvkk=True, message=govde, to=hedef)).encode('utf-8')
     def gonder():
         try:
-            rq = urllib.request.Request(url, data=veri, headers={'Content-Type': 'application/json', 'Origin': 'https://podologdidemaksoy.com'})
+            rq = urllib.request.Request(url, data=veri, headers={'Content-Type': 'application/json', 'Origin': SITE})
             urllib.request.urlopen(rq, timeout=15).read()
         except Exception as e: print('talep e-postasi gonderilemedi:', type(e).__name__, flush=True)
     threading.Thread(target=gonder, daemon=True).start()

@@ -13,6 +13,7 @@ HOST, PORT = E('BIND', '127.0.0.1'), int(E('PORT', '8790'))
 SMTP_HOST, SMTP_PORT = E('SMTP_HOST', ''), int(E('SMTP_PORT', '465'))
 SMTP_USER, SMTP_PASS = E('SMTP_USER', ''), E('SMTP_PASS', '')
 MAIL_TO = E('MAIL_TO', SMTP_USER)
+MAIL_TO_GIZEM = E('MAIL_TO_GIZEM', '')   # bos ise Gizem'e ait talepler de MAIL_TO'ya gider
 ORIGINS = {o.strip() for o in E('ALLOWED_ORIGINS', 'https://podologdidemaksoy.com,https://www.podologdidemaksoy.com').split(',') if o.strip()}
 DRY = E('DRY_RUN') == '1'
 EMAIL_RE = re.compile(r'^[^@\s<>"]{1,64}@[^@\s<>"]{1,190}\.[^@\s<>"]{2,24}$')
@@ -20,11 +21,11 @@ EMAIL_RE = re.compile(r'^[^@\s<>"]{1,64}@[^@\s<>"]{1,190}\.[^@\s<>"]{2,24}$')
 def one_line(s, n):
     return re.sub(r'[\r\n\t]+', ' ', str(s or '')).strip()[:n]
 
-def send(name, phone, email, lang, body):
+def send(name, phone, email, lang, body, to=''):
     m = EmailMessage()
     m['Subject'] = f'Web randevu talebi - {name} ({lang.upper()})'
     m['From'] = formataddr(('Web sitesi randevu formu', SMTP_USER))
-    m['To'] = MAIL_TO
+    m['To'] = MAIL_TO_GIZEM if (to == 'gizem' and MAIL_TO_GIZEM) else MAIL_TO
     m['Date'] = formatdate(localtime=True)
     m['Message-ID'] = make_msgid(domain=SMTP_USER.split('@')[-1] or None)
     if email: m['Reply-To'] = email
@@ -62,7 +63,7 @@ class H(BaseHTTPRequestHandler):
             return self.out(422, {'ok': False, 'e': 'fields'})
         if email and not EMAIL_RE.match(email): email = ''
         try:
-            send(name, phone, email, lang, body)
+            send(name, phone, email, lang, body, one_line(d.get('to'), 10))
         except Exception as ex:
             print('SMTP hatasi:', type(ex).__name__, ex, file=sys.stderr, flush=True)
             return self.out(502, {'ok': False, 'e': 'smtp'})
