@@ -1,6 +1,35 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='ayak-tirnagi-renk-degisimi', img='podolog', date='2026-12-21',
+  title='Ayak Tırnağında Renk Değişimi: Sarı, Beyaz ve Siyah Tırnak Ne Anlama Gelebilir?',
+  short='Tırnakta Renk Değişimi',
+  desc='Ayak tırnağında sararma, beyaz lekeler, siyah ya da mor renk ve çizgiler: olası nedenleri, evde dikkat edilecekler ve hekime ne zaman başvurulması gerektiği.',
+  lead='Tırnak rengindeki değişimlerin olası nedenleri ve hangi durumlarda beklemeden hekime gidilmesi gerektiği.',
+  body='''<p>Ayak tırnağının rengi ya da yüzeyi değiştiğinde çoğu kişi önce "mantar mı oldu?" diye düşünür. Oysa renk değişimi birçok farklı nedenle ortaya çıkabilir ve bazıları zararsızdır. Bu yazıda sık görülen durumları ve hangilerinde beklemeden hekime başvurulması gerektiğini anlattık. Podolog teşhis koymaz; aşağıdakiler genel bilgidir.</p>
+<h2>Sararmış ve kalınlaşmış tırnak</h2>
+<p>Tırnaklar yaşla birlikte sararabilir ve kalınlaşabilir. Uzun süre dar ayakkabı giymek, tekrarlayan küçük baskılar ve bazı oje ya da ürünlerin lekesi de sarı bir görünüm yaratabilir. Öte yandan tırnak mantarı da sarı, kırılgan ve kalın bir tırnak olarak başlayabilir. Bu ikisini gözle kesin olarak ayırmak mümkün olmaz; kesin tanı için hekim değerlendirmesi gerekir. Daha fazla bilgi için <a href="/yazilar/tirnak-mantari-belirtileri/">tırnak mantarı belirtileri</a> ve <a href="/yazilar/yasla-kalinlasan-tirnaklar/">yaşla kalınlaşan tırnaklar</a> yazılarımıza bakabilirsiniz.</p>
+<h2>Beyaz nokta ve lekeler</h2>
+<p>Tırnakta küçük beyaz noktalar çoğunlukla tırnağın köküne gelen küçük darbelerden kaynaklanır ve tırnak uzadıkça ilerleyip kesilerek gider. Tırnak yüzeyinin tebeşir gibi beyaz, pütürlü ya da dağılan bir görünüm alması ise farklı bir durum olabilir; bu durumda hekime görünmek daha doğrudur.</p>
+<h2>Siyah, mor ya da koyu kırmızı tırnak</h2>
+<p>Ayakkabıya sürten, kapıya çarpan ya da üzerine bir şey düşen tırnağın altında kan birikebilir ve tırnak siyaha ya da mora dönebilir. Koşu ve futbol gibi sporlarda sık görülür; ayrıntıları <a href="/yazilar/sporcularda-ayak-sorunlari/">sporcularda ayak ve tırnak sorunları</a> yazımızda bulabilirsiniz. Böyle bir renk genellikle tırnakla birlikte yavaş yavaş ilerler.</p>
+<p>Şu durumlarda beklemeyin ve hekime başvurun:</p>
+<ul><li>Darbe ya da baskı hatırlamıyorsanız ve tırnakta koyu bir renk belirdiyse.</li>
+<li>Tırnakta baştan sona uzanan koyu bir çizgi varsa ya da bu çizgi genişliyorsa.</li>
+<li>Renk, tırnağın çevresindeki deriye taşıyorsa.</li>
+<li>Şiddetli ağrı, şişlik, akıntı ya da kötü koku eşlik ediyorsa.</li></ul>
+<h2>Yeşilimsi ya da kahverengi renk</h2>
+<p>Tırnak altında nem ve kir birikmesi, tırnak ile tırnak yatağı arasında boşluk oluşması bu tür renk değişimlerine yol açabilir. Tırnak çevresinde kızarıklık, ağrı, sıcaklık ya da akıntı varsa enfeksiyon ihtimali nedeniyle hekime başvurmanız gerekir.</p>
+<h2>Çizgiler ve çukurlar</h2>
+<p>Tırnak yüzeyinde boydan boya uzanan ince çizgiler yaşla birlikte oldukça sık görülür. Tırnağı enine kesen çukurlar ya da çizgiler ise geçirilmiş bir hastalık, yoğun bir stres dönemi ya da tırnağın kök bölgesine gelen bir darbeden sonra ortaya çıkabilir. Birden fazla tırnakta aynı anda belirdiyse hekime danışmak iyi olur.</p>
+<h2>Evde nelere dikkat edilmeli?</h2>
+<ul><li>Rengi değişmiş tırnağı oje ya da kapatıcı ürünlerle örtmeyin; değişimi izlemenizi zorlaştırır.</li>
+<li>Tırnağın altını sivri bir aletle kazımayın, ayrışmış kısmı kendiniz koparmayın.</li>
+<li>Ayakkabınızın parmak ucunu sıkmadığından emin olun; çorabınızı her gün değiştirin ve ayaklarınızı iyice kurulayın.</li>
+<li>Değişimi fark ettiğiniz tarihte bir fotoğraf çekin; birkaç hafta sonra karşılaştırmak hem sizin hem de hekim için faydalı olur.</li></ul>
+<h2>Podolog ne yapabilir?</h2>
+<p>Podolog renk değişiminin nedenini tanılamaz ve ilaç yazmaz. Kalınlaşmış tırnağın inceltilmesi, tırnak kenarlarının düzeltilmesi ve günlük bakım önerileri gibi konularda yardımcı olabilir; hekim değerlendirmesi gerektiren bir bulgu görürse sizi bilgilendirir ve yönlendirir. Tırnak ve ayak bakımı için neler yaptığımızı <a href="/hizmetler/">hizmetler sayfamızda</a> görebilirsiniz.</p>
+<p>Randevu için <a href="/panel/randevu">online randevu sayfamızı</a> kullanabilir, WhatsApp’tan yazabilir ya da 0538 742 85 95 numarasını arayabilirsiniz. Çalışma saatlerimiz Pazartesi–Cumartesi 10:00–18:00’dir, Pazar günü kapalıyız.</p>'''),
  dict(slug='ilk-podolog-randevusunda-neler-olur', img='podolog', date='2026-12-15',
   title='Podolog Randevusunda İlk Ziyarette Neler Olur?',
   short='İlk Randevuda Neler Olur',
