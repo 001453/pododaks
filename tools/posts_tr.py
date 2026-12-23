@@ -1,6 +1,41 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='tirnak-teli-acitir-mi-ne-kadar-kalir', img='tel-uygulamasi', date='2026-12-23',
+  title='Tırnak Teli Acıtır mı? Ne Kadar Takılı Kalır?',
+  short='Tırnak Teli Acıtır mı?',
+  desc="Tırnak teli uygulaması acıtır mı, ne kadar takılı kalır, günlük hayatı etkiler mi? Beylikdüzü'nden merak edilen soruların yanıtları.",
+  lead='Uygulama ağrılı mı, süreç ne kadar sürer ve tel takılıyken nelere dikkat edilir?',
+  body='''<p>Tırnak teli, batık veya belirgin kıvrımlı tırnakta tırnak çekilmeden uygulanan bir yöntemdir. İşlem çoğunlukla ağrısız ve kısadır. Telin ne kadar kalacağı ise tırnağın yapısına göre değişir.</p>
+<h2>Tırnak teli nedir?</h2>
+<p>Tel, tırnağın üzerine yerleştirilen ince bir yaylı parçadır. Uçları tırnağın iki kenarına tutturulur ve ortasından gerilir. Amaç, tırnak uzarken kıvrımını yavaş yavaş düzeltmeye yardımcı olmaktır. Biz uygulamalarımızda <a href="/yazilar/vho-tel-uygulamasi-nedir/">VHO tel sistemini</a> kullanıyoruz.</p>
+<h2>Uygulama sırasında ağrı olur mu?</h2>
+<p>Uygulama için iğne, uyuşturma veya kesi gerekmez. Kişiler işlemi çoğunlukla ağrısız bulur. Tırnak kenarı hassassa, hazırlık sırasında hafif bir rahatsızlık hissedilebilir. Böyle bir durumda bize hemen söylemeniz yeterlidir.</p>
+<h2>Tırnak teli ne kadar takılı kalır?</h2>
+<p>Herkes için geçerli tek bir süre yoktur. Süreyi en çok şunlar etkiler:</p>
+<ul><li>Tırnağın kıvrım derecesi</li>
+<li>Tırnağın kalınlığı</li>
+<li>Tırnağın uzama hızı</li>
+<li>Sorunun ne zamandır sürdüğü</li></ul>
+<p>Ayak tırnağı yavaş uzadığı için süreç haftalarla değil, çoğu zaman aylarla düşünülmelidir. İlk değerlendirmeden sonra size tahmini bir plan anlatırız.</p>
+<h2>Kontroller neden önemli?</h2>
+<p>Tırnak uzadıkça telin gerginliği ve konumu değişir. Kontrolde teli inceler, gerekirse yeniden gerer veya yenileriz. Ağrınız geçmiş olsa bile kontrolü atlamamanızı öneririz.</p>
+<h2>Günlük hayatı etkiler mi?</h2>
+<p>Uygulamadan sonra aynı gün günlük hayatınıza dönebilirsiniz. Bu dönemde şunlara dikkat edin:</p>
+<ul><li>Parmak ucu geniş, tırnağa baskı yapmayan ayakkabı giyin.</li>
+<li>Çorap giyerken telin takılmamasına özen gösterin.</li>
+<li>Teli kendiniz çıkarmayın, bükmeyin veya kesmeyin.</li>
+<li>Ağrı, kızarıklık veya akıntı artarsa bize ulaşın.</li></ul>
+<h2>Önce doktora başvurulması gereken durumlar</h2>
+<p>Tırnak çevresinde akıntı, yayılan kızarıklık, şiddetli ağrı, ateş veya et fazlalığı varsa önce bir hekime başvurun. Diyabeti veya dolaşım sorunu olanlar uygulamadan önce hekim görüşü almalıdır.</p>
+<h2>Sık sorulan sorular</h2>
+<p><strong>Tırnak teli varken duş alabilir miyim?</strong> Evet, günlük duş alabilirsiniz. Sonrasında parmak aralarını ve tırnak çevresini iyice kurulayın.</p>
+<p><strong>Tel varken spor yapılır mı?</strong> Çoğu kişi yapabilir. Parmak ucunu sıkıştırmayan bir spor ayakkabı seçmek önemlidir.</p>
+<p><strong>Tel düşerse ne yapmalıyım?</strong> Yerine takmaya çalışmayın. Bizimle iletişime geçin, kontrol edelim.</p>
+<p><strong>Tel çıktıktan sonra batma tekrarlar mı?</strong> Tekrarlayabilir. Tırnağı <a href="/yazilar/ayak-tirnagi-nasil-kesilir/">doğru şekilde kesmek</a> ve dar ayakkabıdan kaçınmak riski azaltmaya yardımcı olur.</p>
+<h2>Beylikdüzü'nde tırnak teli değerlendirmesi</h2>
+<p>Telin size uygun olup olmadığı, tırnak görülerek anlaşılır. Ekinoks Rezidans E1 Blok'ta, Pazartesi–Cumartesi 10:00–18:00 arasında hizmet veriyoruz. Ayrıntı için <a href="/hizmetler/tirnak-batmasi/">tırnak batması</a> sayfamıza da bakabilirsiniz.</p>'''),
+
  dict(slug='ayak-tirnagi-renk-degisimi', img='podolog', date='2026-12-21',
   title='Ayak Tırnağında Renk Değişimi: Sarı, Beyaz ve Siyah Tırnak Ne Anlama Gelebilir?',
   short='Tırnakta Renk Değişimi',
