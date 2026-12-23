@@ -16,6 +16,7 @@ LANG_SHORT = {'tr': 'TR', 'en': 'EN', 'de': 'DE', 'ru': 'RU', 'ar': 'AR'}
 OG_LOCALE = {'tr': 'tr_TR', 'en': 'en_US', 'de': 'de_DE', 'ru': 'ru_RU', 'ar': 'ar_AR'}
 
 PATHS = {
+ '/yazilar/tirnak-teli-acitir-mi-ne-kadar-kalir/': '/articles/does-a-nail-brace-hurt/',
  '/': '/', '/hakkimizda/': '/about/', '/hizmetler/': '/services/', '/iletisim/': '/contact/', '/kvkk/': '/privacy/', '/yazilar/': '/articles/',
  '/hizmetler/koruyucu-ayak-bakimi/': '/services/preventive-foot-care/',
  '/hizmetler/diyabetik-ayak-bakimi/': '/services/diabetic-foot-care/',
