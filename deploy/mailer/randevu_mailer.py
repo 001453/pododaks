@@ -23,13 +23,16 @@ def one_line(s, n):
 
 def send(name, phone, email, lang, body, to=''):
     m = EmailMessage()
-    m['Subject'] = f'Web randevu talebi - {name} ({lang.upper()})'
+    gizem = to == 'gizem'
+    site = 'podologizemkurnaz.com' if gizem else 'podologdidemaksoy.com'
+    m['Subject'] = f"Web randevu talebi{' (Gizem Kurnaz)' if gizem else ''} - {name} ({lang.upper()})"
     m['From'] = formataddr(('Web sitesi randevu formu', SMTP_USER))
-    m['To'] = MAIL_TO_GIZEM if (to == 'gizem' and MAIL_TO_GIZEM) else MAIL_TO
+    # Gizem'in talebi hem kendisine hem ana adrese gider
+    m['To'] = ', '.join(dict.fromkeys([MAIL_TO_GIZEM, MAIL_TO])) if (gizem and MAIL_TO_GIZEM) else MAIL_TO
     m['Date'] = formatdate(localtime=True)
     m['Message-ID'] = make_msgid(domain=SMTP_USER.split('@')[-1] or None)
     if email: m['Reply-To'] = email
-    m.set_content(body + '\n\n--\nBu mesaj podologdidemaksoy.com randevu formundan gonderildi.'
+    m.set_content(body + f'\n\n--\nBu mesaj {site} randevu formundan gonderildi.'
                   + (f'\nYanitla dediginizde {email} adresine gider.' if email else f'\nHasta telefonu: {phone}'))
     if DRY:
         print(m.as_string(), flush=True); return
