@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS log(id INTEGER PRIMARY KEY, at TEXT, who TEXT, what T
 CREATE TABLE IF NOT EXISTS notlar(id INTEGER PRIMARY KEY, txt TEXT, due TEXT, saat TEXT, who TEXT, created TEXT, done TEXT, done_by TEXT);
 CREATE TABLE IF NOT EXISTS talepler(id INTEGER PRIMARY KEY, name TEXT, phone TEXT, at TEXT, status TEXT DEFAULT 'bekliyor', created TEXT);
 """
-# Alt kullanici: yalniz kendi hastalarini, taleplerini, notlarini ve islemlerini gorur.
+# Randevu ve hasta kayitlarini herkes gorur. Alt kullanici yalniz kendi taleplerini, notlarini ve islemlerini gorur.
 # Listede olmayanlar (didem, FussMedikal) her seyi gorur.
 KISITLI = ('gizem',)
 def kisitli():
@@ -53,10 +53,7 @@ def kisitli():
 
 def _gorunum(u):
     # u KISITLI listesinden gelir (sabit deger), SQL'e gomulmesi guvenlidir
-    a = "lower(trim(ifnull(viewers,'')))='%s'" % u
-    return {'appts': 'SELECT * FROM main.appts WHERE ' + a,
-            'patients': 'SELECT * FROM main.patients WHERE id IN (SELECT patient_id FROM main.appts WHERE %s)' % a,
-            'talepler': "SELECT * FROM main.talepler WHERE lower(ifnull(sahip,''))='%s'" % u,
+    return {'talepler': "SELECT * FROM main.talepler WHERE lower(ifnull(sahip,''))='%s'" % u,
             'notlar': "SELECT * FROM main.notlar WHERE lower(ifnull(who,''))='%s'" % u,
             'log': "SELECT * FROM main.log WHERE lower(ifnull(who,''))='%s'" % u}
 
@@ -216,7 +213,6 @@ def legend():
 app.jinja_env.globals.update(renk=renk, acik=acik, rk=rk, rka=rka, legend=legend, sure=sure, sure_yaz=sure_yaz, bitis=lambda a: _bit(a).strftime('%H:%M'))
 
 def _sahip(d, ad, varsayilan):
-    if kisitli(): ad = varsayilan = session['u']
     m = {r['name'].lower(): r['name'] for r in d.execute('SELECT name FROM users').fetchall()}
     return m.get((ad or '').strip().lower(), varsayilan)
 
@@ -416,6 +412,8 @@ SLOT0, SLOT1 = 9, 19  # takvim gun gorunumu saat araligi
 GUNAD = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']
 AYAD = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 
+def _taraf(a): return 1 if (a['viewers'] or '').strip().lower().startswith('gizem') else 0
+
 def _gun_html(d0, taban, aylik_link=False):
     import math
     from flask import render_template_string as r
@@ -440,26 +438,32 @@ def _gun_html(d0, taban, aylik_link=False):
         n = 1 if x['status'] in ('iptal', 'gelmedi') else max(1, math.ceil((_bit(x) - starts[i]).total_seconds() / 1800))
         blocks.append({'a': x, 'i': i, 'n': min(n, N - i), 'lane': 0})
     blocks.sort(key=lambda b: (b['i'], -b['n']))
-    lane_end = []
+    L2 = []; covered = []
+    for g_ in (0, 1):   # 0 = sol (Didem, FussMedikal), 1 = sag (Gizem)
+        lane_end = []; cov = [False] * N
+        for b in blocks:
+            if _taraf(b['a']) != g_: continue
+            for l, e in enumerate(lane_end):
+                if e <= b['i']: b['lane'] = l; lane_end[l] = b['i'] + b['n']; break
+            else: b['lane'] = len(lane_end); lane_end.append(b['i'] + b['n'])
+            for k in range(b['i'], b['i'] + b['n']): cov[k] = True
+        L2.append(max(1, len(lane_end))); covered.append(cov)
     for b in blocks:
-        for l, e in enumerate(lane_end):
-            if e <= b['i']: b['lane'] = l; lane_end[l] = b['i'] + b['n']; break
-        else: b['lane'] = len(lane_end); lane_end.append(b['i'] + b['n'])
-    L = max(1, len(lane_end)); covered = [False] * N
-    for b in blocks:
-        for k in range(b['i'], b['i'] + b['n']): covered[k] = True
+        if _taraf(b['a']): b['lane'] += L2[0]
+    L = L2[0] + L2[1]
+    diger.sort(key=lambda x: (_taraf(x), x['at']))
     return Markup(r(MINI_HTML + """<div class=c><div class=row><a class="b x" href="{{taban}}?gun={{(d0-td(1)).isoformat()}}">&larr;</a><b style=text-align:center>{{d0.strftime('%d.%m.%Y')}} · {{gunad[d0.weekday()]}}{% if d0==today %} (bugün){% endif %}</b><a class="b x" href="{{taban}}?gun={{(d0+td(1)).isoformat()}}">&rarr;</a></div>
 <div class=row style=margin-top:8px>{% if aylik_link %}<a class="b x" href="/panel/takvim?ay={{d0.strftime('%Y-%m')}}">Aylık görünüm</a>{% endif %}<a class="b g" href="/panel/yeni?at={{d0.isoformat()}}T10:00">+ Randevu ekle</a></div></div>
 <div class=c style="background:#fffbe6"><div class=row style="justify-content:space-between"><b>Notlar / ajanda</b><a class="b x" style="padding:4px 12px;min-height:34px;font-size:14px;flex:0 0 auto" href="/panel/notlar?tarih={{d0.isoformat()}}">+ Not ekle</a></div>{% for n in notlar_gun %}<div class=row style="gap:6px;margin-top:6px;align-items:center"><div style="flex:1;min-width:0;word-break:break-word;{% if n.done %}text-decoration:line-through;color:#888{% endif %}">{% if n.saat %}<b>{{n.saat}}</b> {% endif %}{{n.txt}} <small style="color:{{renk(n.who)}}">{{n.who}}</small></div>{% if not n.done %}<form method=post action=/panel/not/{{n.id}}/tamam style="flex:0 0 auto"><input type=hidden name=t value={{csrf()}}><input type=hidden name=geri value="{{taban}}?gun={{d0.isoformat()}}"><button class=g style="padding:4px 12px;min-height:34px;font-size:14px">Tamam</button></form>{% endif %}</div>{% else %}<small style="color:#888">Bu güne not yok.</small>{% endfor %}</div>
 {% if bad %}<div class=c style="background:#fff3e0;color:#8a5200"><b>Bilgi:</b> aynı saate denk gelen randevular yan yana gösterilir. Sorun değil, sadece hatırlatma.</div>{% endif %}
 {% if aktif %}<details class=c><summary><b>Toplu işlem</b> <small>({{aktif}} planlı randevu)</small></summary><div class=row style="margin-top:8px"><form method=post action=/panel/gun/{{d0.isoformat()}}/ertele style=flex:1><input type=hidden name=t value={{csrf()}}><button class=x style="width:100%">Hepsini ertesi güne kaydır</button></form><form method=post action=/panel/gun/{{d0.isoformat()}}/gelmedi style=flex:1><input type=hidden name=t value={{csrf()}}><button class=d style="width:100%">Hepsi gelmedi</button></form></div><small>Ertesi güne kaydırırken saatler aynı kalır, hastalara yeni onay mesajı gönderilebilir. "Hepsi gelmedi": planlı tüm randevular mor "Gelmeyenler" listesine gider. İşlemden önce gelenleri "Geldi" yapın.</small></details>{% endif %}
-<div class=c><div style="display:grid;grid-template-columns:50px repeat({{L}},minmax(0,1fr)) 26px;column-gap:6px;grid-auto-rows:minmax(38px,auto)">
-{% for lab in labs %}{% set ri = loop.index %}<div style="grid-row:{{ri}};grid-column:1/-1;border-bottom:1px solid #eee"></div><div style="grid-row:{{ri}};grid-column:1;align-self:center"><b>{{lab}}</b></div>{% if not covered[loop.index0] %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" style="grid-row:{{ri}};grid-column:2/-1;align-self:center;color:#25a244;text-decoration:none">+ boş</a>{% else %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" title="Bu saate yine de randevu ver" style="grid-row:{{ri}};grid-column:{{L+2}};align-self:center;text-align:center;color:#999;text-decoration:none;font-size:20px">+</a>{% endif %}{% endfor %}
+{% set kolon = '50px repeat(%d,minmax(0,%.3ffr)) repeat(%d,minmax(0,%.3ffr)) 26px' % (L2[0], 1/L2[0], L2[1], 1/L2[1]) %}<div class=c><div style="display:grid;grid-template-columns:{{kolon}};column-gap:6px;margin-bottom:4px;text-align:center;font-weight:800"><div style="grid-column:2/span {{L2[0]}};color:{{renk('didem')}}">Didem</div><div style="grid-column:{{2+L2[0]}}/span {{L2[1]}};color:{{renk('gizem')}}">Gizem</div></div><div style="display:grid;grid-template-columns:{{kolon}};column-gap:6px;grid-auto-rows:minmax(38px,auto)">
+{% for lab in labs %}{% set ri = loop.index %}{% set k = loop.index0 %}<div style="grid-row:{{ri}};grid-column:1/-1;border-bottom:1px solid #eee"></div><div style="grid-row:{{ri}};grid-column:1;align-self:center"><b>{{lab}}</b></div>{% for ad, bas in [('didem',2),('gizem',2+L2[0])] %}{% if not covered[loop.index0][k] %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}&sahip={{ad}}" style="grid-row:{{ri}};grid-column:{{bas}}/span {{L2[loop.index0]}};align-self:center;text-align:center;color:#25a244;text-decoration:none">+ boş</a>{% endif %}{% endfor %}{% if covered[0][k] or covered[1][k] %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" title="Bu saate yine de randevu ver" style="grid-row:{{ri}};grid-column:{{L+2}};align-self:center;text-align:center;color:#999;text-decoration:none;font-size:20px">+</a>{% endif %}{% endfor %}
 {% for b in blocks %}{% set r = b.a %}<a href=/panel/tasi/{{r.id}} style="display:block;grid-row:{{b.i+1}} / span {{b.n}};grid-column:{{b.lane+2}};align-self:stretch;margin:3px 0;padding:6px 10px;border-radius:6px;box-sizing:border-box;min-width:0;text-decoration:none;color:#222;border-left:6px solid {{rk(r)}};background:{% if r.status=='iptal' %}#eee{% else %}{{rka(r)}}{% endif %}"><b style="font-size:17px">{{r.name}}</b><br><small>{% if r.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{r.at.replace('T',' ')[11:16]}}{% if sure(r)>30 %}–{{bitis(r)}}{% endif %} · <b>{{sure_yaz(sure(r))}}</b>{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · <b style="color:{{rk(r)}}">{{r.viewers}}</b>{% endif %}</small></a>{% endfor %}
 </div></div>
 {% if gelmedi_n or iptal_n %}<div class=c style="padding:8px 12px"><small>Bu günden kalkanlar: {% if gelmedi_n %}<a href=/panel/gelmeyenler style="color:#8e44ad"><b>{{gelmedi_n}} gelmedi</b></a>{% endif %}{% if gelmedi_n and iptal_n %} · {% endif %}{% if iptal_n %}<a href=/panel/iptaller style="color:#666"><b>{{iptal_n}} iptal</b></a>{% endif %} (listelerinde duruyor)</small></div>{% endif %}
 {% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(r)}};background:{{rka(r)}}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}} · {{r.viewers}}</small></div>{% endfor %}</div>{% endif %}""",
-        d0=d0, gelmedi_n=gelmedi_n, iptal_n=iptal_n, notlar_gun=notlar_gun, labs=labs, blocks=blocks, covered=covered, L=L, diger=diger, bad=bad, aktif=sum(1 for x in rows if x['status']=='planlandi'), td=lambda n: dt.timedelta(days=n), gunad=GUNAD, taban=taban, today=dt.date.today(), aylik_link=aylik_link))
+        d0=d0, gelmedi_n=gelmedi_n, iptal_n=iptal_n, notlar_gun=notlar_gun, labs=labs, blocks=blocks, covered=covered, L=L, diger=diger, bad=bad, L2=L2, aktif=sum(1 for x in rows if x['status']=='planlandi'), td=lambda n: dt.timedelta(days=n), gunad=GUNAD, taban=taban, today=dt.date.today(), aylik_link=aylik_link))
 
 def _ay_html(y, m, secili, taban):
     import calendar
@@ -603,7 +607,7 @@ def yeni_form(v=None, err=''):
     busy = [[r['at'].replace(' ', 'T')[:16], r['name'], renk(r['viewers']), (r['viewers'] or '').split(',')[0], sure(r)] for r in d.execute("SELECT a.at,p.name,a.viewers,a.sure FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status NOT IN ('iptal','gelmedi') AND substr(a.at,1,10)>=? ORDER BY a.at", (today.isoformat(),)).fetchall()]
     sec = str(v.get('pid') or request.args.get('pid') or '')
     kisiler = [r['name'] for r in d.execute('SELECT name FROM users ORDER BY name').fetchall()]
-    sahip = v.get('sahip') or session.get('u')
+    sahip = v.get('sahip') or next((k for k in kisiler if k.lower() == request.args.get('sahip', '').lower()), session.get('u'))
     return page("""{% if err %}<div class=c style="background:#fdecea;color:#b3261e"><b>{{err}}</b><br><small>Girdiğiniz bilgiler aşağıda duruyor, düzeltip tekrar kaydedin.</small></div>{% endif %}
 <form method=post action=/panel/yeni class=c><input type=hidden name=t value={{csrf()}}>
 <b>Hasta</b> <small>(kayıtlıysa adını veya telefonunu yazın, çıkan listeden dokunun)</small><input id=hq placeholder="Ada veya telefona göre ara" autocomplete=off><div id=sonuc></div><div id=secili></div><select name=pid id=pid><option value="">— yeni hasta —</option>{% for p in ps %}<option value={{p.id}}{% if sec==p.id|string %} selected{% endif %}>{{p.name}} · {{p.phone or 'telefon yok'}}</option>{% endfor %}</select>
