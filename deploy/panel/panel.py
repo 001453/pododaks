@@ -323,8 +323,13 @@ function secHasta(id){sel.value=id||'';var p=id?hastaBul(id):null,sc=document.ge
 if(p){sc.innerHTML='<div class=c style="background:#e8f3ed;box-shadow:none"><b>Seçilen:</b> '+esc(p[1])+' <button type=button class=x data-degistir="1" style="margin-left:8px">Değiştir</button></div>';yb.style.display='none';document.getElementById('sonuc').innerHTML='';hq.value='';hq.style.display='none'}
 else{sc.innerHTML='';yb.style.display='';hq.style.display=''}}
 function say(t){return t.replace(/\D/g,'')}
-hq.addEventListener('input',function(){var q=hq.value.toLowerCase().trim(),r=document.getElementById('sonuc');if(!q){r.innerHTML='';return}
-var qd=say(q),m=ALL.filter(function(p){return p[1].toLowerCase().indexOf(q)>-1||(qd.length>=3&&say(p[1]).indexOf(qd)>-1)}).slice(0,8);
+function duz(t){var m={'ç':'c','ğ':'g','ı':'i','ö':'o','ş':'s','ü':'u','â':'a','î':'i','û':'u'};return t.replace(/[İI]/g,'i').toLowerCase().replace(/\u0307/g,'').replace(/[çğıöşüâîû]/g,function(c){return m[c]}).replace(/\s+/g,' ').trim()}
+function fark(a,b){var o2=null,o=[],i,j;for(j=0;j<=b.length;j++)o[j]=j;for(i=1;i<=a.length;i++){var s=[i];for(j=1;j<=b.length;j++){s[j]=Math.min(o[j]+1,s[j-1]+1,o[j-1]+(a[i-1]!=b[j-1]?1:0));if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])s[j]=Math.min(s[j],o2[j-2]+1)}o2=o;o=s}return o[b.length]}
+function eslesme(q,metin){var k=duz(q),a=duz(metin.split(' · ')[0]),r=say(k);if(r.length>=3&&say(metin).indexOf(r)>-1)return 0;var ks=k.split(' '),ws=a.split(' ');
+if(ks.every(function(x){return a.indexOf(x)>-1})||a.replace(/ /g,'').indexOf(k.replace(/ /g,''))>-1)return 0;
+return ks.every(function(x){if(a.indexOf(x)>-1)return true;var izin=x.length<4?0:x.length<7?1:2;return izin>0&&ws.some(function(w){return Math.min(fark(x,w),fark(x,w.slice(0,x.length)))<=izin})})?1:null}
+hq.addEventListener('input',function(){var q=hq.value.trim(),r=document.getElementById('sonuc');if(!q){r.innerHTML='';return}
+var m=ALL.map(function(p){return [eslesme(q,p[1]),p]}).filter(function(x){return x[0]!==null}).sort(function(x,y){return x[0]-y[0]}).map(function(x){return x[1]}).slice(0,15);
 r.innerHTML=m.length?m.map(function(p){return '<button type=button class=x data-hasta="'+p[0]+'" style="display:flex;width:100%;justify-content:flex-start;margin:4px 0;padding:12px;background:#2b4a3f">'+esc(p[1])+'</button>'}).join(''):'<small>Kayıtlı hasta bulunamadı. Aşağıya yeni hasta adı ve telefonu yazın.</small>'});
 sel.style.display='none';if(sel.value)secHasta(sel.value);
 paint();
@@ -360,6 +365,36 @@ def login():
 @app.route('/panel/cikis')
 def logout(): session.clear(); return redirect('/panel/giris')
 
+# ---- hasta arama: Turkce harf / buyuk-kucuk farketmez, yakin yazilanlar da cikar
+def _duz(t):
+    t = (t or '').replace('İ', 'i').replace('I', 'i').lower()
+    return ' '.join(t.translate(str.maketrans('çğıöşüâîû', 'cgiosuaiu')).replace('\u0307', '').split())
+
+def _fark(a, b):
+    """Harf hatasi sayisi (eksik, fazla, yanlis, yer degistirmis)."""
+    once2, once = None, list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        simdi = [i] + [0] * len(b)
+        for j in range(1, len(b) + 1):
+            simdi[j] = min(once[j] + 1, simdi[j - 1] + 1, once[j - 1] + (a[i - 1] != b[j - 1]))
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]: simdi[j] = min(simdi[j], once2[j - 2] + 1)
+        once2, once = once, simdi
+    return once[-1]
+
+def _eslesme(q, ad, tel):
+    """0 = birebir, 1 = yakin, None = ilgisiz."""
+    import re
+    k, a = _duz(q), _duz(ad)
+    if not k: return 0
+    rk_ = re.sub(r'\D', '', k)
+    if len(rk_) >= 3 and rk_ in re.sub(r'\D', '', tel or ''): return 0
+    if all(x in a for x in k.split()) or k.replace(' ', '') in a.replace(' ', ''): return 0
+    for x in k.split():
+        if x in a: continue
+        izin = 0 if len(x) < 4 else 1 if len(x) < 7 else 2
+        if not izin or not any(min(_fark(x, w), _fark(x, w[:len(x)])) <= izin for w in a.split()): return None
+    return 1
+
 @app.route('/panel/liste')
 @login_required
 def liste():
@@ -370,7 +405,9 @@ def liste():
     cond = {'yaklasan': 'substr(a.at,1,10)>=?', 'gecmis': 'substr(a.at,1,10)<?', 'hepsi': '?=?'}[sek]
     prm = [today] if sek != 'hepsi' else [today, today]
     sql = "SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE " + cond
-    if ara_q: sql += " AND (p.name LIKE ? OR p.phone LIKE ?)"; prm += ['%' + ara_q + '%'] * 2
+    if ara_q:
+        ids = [r['id'] for r in db().execute('SELECT id,name,phone FROM patients').fetchall() if _eslesme(ara_q, r['name'], r['phone']) is not None]
+        sql += " AND p.id IN (%s)" % (','.join(map(str, ids)) or '0')
     sql += " ORDER BY a.at " + ('ASC' if sek == 'yaklasan' else 'DESC') + " LIMIT 200"
     rows = db().execute(sql, prm).fetchall()
     rows = [dict(r, step=step(r)) for r in rows]
@@ -877,16 +914,19 @@ Eski şifre<input type=password name=eski required autocomplete=current-password
 @app.route('/panel/hastalar')
 @login_required
 def hastalar():
-    q = '%' + request.args.get('q', '') + '%'
+    q = request.args.get('q', '').strip()[:40]
     rows = db().execute("""SELECT p.*,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='geldi') g,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='gelmedi') gm,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='iptal') ip,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='planlandi') pl,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id) n
-      FROM patients p WHERE p.name LIKE ? OR p.phone LIKE ? ORDER BY p.name LIMIT 200""", (q, q)).fetchall()
-    return page("""<div class=c><a class="b g" href=/panel/hasta-toplu>+ Toplu hasta ekle</a></div><form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' or session.u=='didem' %}<a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar</a><a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a>{% endif %}</form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi<th>İptal<th>Planlı</tr>
-{% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone or 'telefon yok'}}</td><td>{{r.g}}</td><td{% if r.gm %} style="color:#8e44ad;font-weight:bold"{% endif %}>{{r.gm}}</td><td>{{r.ip}}</td><td>{{r.pl}}</td></tr>{% endfor %}</table></div>""", rows=rows)
+      FROM patients p""").fetchall()
+    bulunan = [(_eslesme(q, r['name'], r['phone']), _duz(r['name']), r['id'], r) for r in rows]
+    bulunan = sorted((x for x in bulunan if x[0] is not None), key=lambda x: x[:3])
+    rows = [x[3] for x in bulunan]; yakin = sum(x[0] for x in bulunan)
+    return page("""<div class=c><a class="b g" href=/panel/hasta-toplu>+ Toplu hasta ekle</a></div><form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' or session.u=='didem' %}<a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar</a><a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a>{% endif %}</form><div class=c><small>{{rows|length}} kişi{% if yakin %} ({{yakin}} tanesi yakın yazılış, altta){% endif %}</small><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi<th>İptal<th>Planlı</tr>
+{% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone or 'telefon yok'}}</td><td>{{r.g}}</td><td{% if r.gm %} style="color:#8e44ad;font-weight:bold"{% endif %}>{{r.gm}}</td><td>{{r.ip}}</td><td>{{r.pl}}</td></tr>{% endfor %}</table></div>""", rows=rows, yakin=yakin)
 
 
 def _ad_anahtar(ad): return ' '.join(ad.replace('I', 'ı').replace('İ', 'i').lower().split())
