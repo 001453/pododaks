@@ -278,6 +278,8 @@ def page(tpl, **k):
 APPJS = r"""(function(){
 function pad(n){return(n<10?'0':'')+n}
 document.addEventListener('submit',function(e){var g=e.target.getAttribute('data-sonra');if(g!==null){setTimeout(function(){if(g)location.href=g;else location.reload()},1500)}});
+var ha=document.getElementById('hara');
+if(ha&&!ha.value){var sat=[].slice.call(document.querySelectorAll('#hliste .hs'));ha.addEventListener('input',function(){var q=ha.value.trim(),n=0;sat.forEach(function(s){var g=!q||eslesme(q,s.getAttribute('data-ara'))!==null;s.hidden=!g;if(g)n++});document.querySelectorAll('#hliste .harf').forEach(function(h){h.hidden=!!q});document.getElementById('hsayi').textContent=n+' kişi gösteriliyor'})}
 var vd=document.getElementById('veri');if(!vd)return;
 var D=JSON.parse(vd.textContent),BUSY=D.busy,ALL=D.ps,NOTES=D.notes||{};
 var at=document.getElementById('at'),sel=document.getElementById('pid'),hq=document.getElementById('hq'),mini=document.getElementById('mini');
@@ -911,6 +913,18 @@ def sifre():
 Eski şifre<input type=password name=eski required autocomplete=current-password>Yeni şifre (en az 10 karakter)<input type=password name=yeni required autocomplete=new-password>Yeni şifre (tekrar)<input type=password name=yeni2 required autocomplete=new-password>
 <button>Değiştir</button><p>{{msg}}</p></form>""", msg=msg)
 
+_ABC = 'abcçdefgğhıijklmnoöpqrsştuüvwxyz'
+
+def _trsira(ad):
+    """Turkce alfabe sirasi."""
+    t = (ad or '').replace('I', 'ı').replace('İ', 'i').lower().strip()
+    return [_ABC.index(c) + 1 if c in _ABC else 0 for c in t]
+
+def _basharf(ad):
+    c = (ad or '').strip()[:1]
+    if not c.isalpha(): return '#'
+    return {'i': 'İ', 'ı': 'I'}.get(c, c.upper())
+
 @app.route('/panel/hastalar')
 @login_required
 def hastalar():
@@ -919,14 +933,31 @@ def hastalar():
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='geldi') g,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='gelmedi') gm,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='iptal') ip,
-      (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='planlandi') pl,
-      (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id) n
+      (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='planlandi') pl
       FROM patients p""").fetchall()
-    bulunan = [(_eslesme(q, r['name'], r['phone']), _duz(r['name']), r['id'], r) for r in rows]
-    bulunan = sorted((x for x in bulunan if x[0] is not None), key=lambda x: x[:3])
-    rows = [x[3] for x in bulunan]; yakin = sum(x[0] for x in bulunan)
-    return page("""<div class=c><a class="b g" href=/panel/hasta-toplu>+ Toplu hasta ekle</a></div><form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' or session.u=='didem' %}<a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar</a><a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a>{% endif %}</form><div class=c><small>{{rows|length}} kişi{% if yakin %} ({{yakin}} tanesi yakın yazılış, altta){% endif %}</small><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi<th>İptal<th>Planlı</tr>
-{% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone or 'telefon yok'}}</td><td>{{r.g}}</td><td{% if r.gm %} style="color:#8e44ad;font-weight:bold"{% endif %}>{{r.gm}}</td><td>{{r.ip}}</td><td>{{r.pl}}</td></tr>{% endfor %}</table></div>""", rows=rows, yakin=yakin)
+    hepsi = sorted(rows, key=lambda r: (_trsira(r['name']), r['id']))
+    liste = [dict(r, no=no, harf=_basharf(r['name']), y=_eslesme(q, r['name'], r['phone'])) for no, r in enumerate(hepsi, 1)]
+    liste = [r for r in liste if r['y'] is not None]
+    if q: liste.sort(key=lambda r: (r['y'], r['no']))
+    telsiz = sum(1 for r in rows if not r['phone'])
+    return page("""<style>.hs{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eee}.hs .no{flex:none;width:34px;text-align:right;color:#888;font-size:13px;font-variant-numeric:tabular-nums}
+.hs .ad{flex:1;min-width:0;text-decoration:none;color:#222}.hs .ad b{display:block;overflow-wrap:anywhere}.hs .b{flex:none;min-height:38px;padding:6px 12px;font-size:14px}
+.harf{position:sticky;top:0;background:#e8f3ed;color:#2b4a3f;font-weight:bold;padding:4px 10px;border-radius:6px;margin-top:8px}.roz{font-size:12px;border-radius:6px;padding:1px 7px;margin-right:4px;background:#eef2ef}[hidden]{display:none!important}</style>
+<div class=c><div class=row style="justify-content:space-between"><b style="flex:1;font-size:19px">Hastalar ({{toplam}})</b><a class="b g" style="flex:0 0 auto" href=/panel/hasta-toplu>+ Toplu ekle</a></div>
+<form style="margin-top:8px"><input name=q id=hara placeholder="Ara: ad veya telefon" value="{{q}}" autocomplete=off></form>
+<small id=hsayi>{{liste|length}} kişi gösteriliyor{% if telsiz %} · {{telsiz}} kişinin telefonu yok{% endif %}</small></div>
+<div class=c style="overflow:visible" id=hliste>{% set son = namespace(h=None) %}{% for r in liste %}{% if not q and r.harf != son.h %}{% set son.h = r.harf %}<div class=harf>{{r.harf}}</div>{% endif %}
+<div class=hs data-ara="{{r.name}} · {{r.phone or ''}}"><span class=no>{{r.no}}</span><a class=ad href=/panel/hasta/{{r.id}}><b>{{r.name}}</b><small>{{r.phone or 'telefon yok'}}</small>{% if r.pl or r.g or r.gm or r.ip %}<br>{% if r.pl %}<span class=roz style="background:#e8f0fc">Planlı {{r.pl}}</span>{% endif %}{% if r.g %}<span class=roz style="background:#e6f4ea">Geldi {{r.g}}</span>{% endif %}{% if r.gm %}<span class=roz style="background:#f1e6f7">Gelmedi {{r.gm}}</span>{% endif %}{% if r.ip %}<span class=roz>İptal {{r.ip}}</span>{% endif %}{% endif %}</a>{% if r.phone %}<a class="b x" href="tel:{{r.phone}}">Ara</a>{% endif %}<a class="b g" href="/panel/yeni?pid={{r.id}}">Randevu</a></div>{% else %}<div>Kayıt bulunamadı.</div>{% endfor %}</div>
+{% if session.role=='yonetici' or session.u=='didem' %}<div class=c><a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar</a> <a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a></div>{% endif %}""", liste=liste, q=q, toplam=len(rows), telsiz=telsiz)
+
+@app.route('/panel/hasta/<int:i>/sil', methods=['POST'])
+@login_required
+def hasta_sil(i):
+    d = db(); p = d.execute('SELECT * FROM patients WHERE id=?', (i,)).fetchone() or abort(404)
+    if d.execute('SELECT COUNT(*) FROM appts WHERE patient_id=?', (i,)).fetchone()[0]:
+        return hata('Randevu kaydı olan hasta silinemez.')
+    d.execute('DELETE FROM patients WHERE id=?', (i,)); d.commit()
+    log('hasta kaydi silindi: %s' % p['name']); return redirect('/panel/hastalar')
 
 
 def _ad_anahtar(ad): return ' '.join(ad.replace('I', 'ı').replace('İ', 'i').lower().split())
@@ -1125,6 +1156,7 @@ def hasta(i):
 <div class=row style="margin-top:10px">{% if p.phone %}<a class="b g" href="tel:{{p.phone}}">Ara</a>{% endif %}<a class="b g" href="/panel/mesaj/{{p.id}}">Mesaj</a><a class="b g" href="/panel/yeni?pid={{p.id}}">Yeni randevu</a><a class="b x" href="/panel/hastaduzenle/{{p.id}}">Düzenle</a></div></div>
 <details class=c open><summary><b>Randevular ({{rows|length}})</b></summary><table style=margin-top:8px>{% for a in rows %}<tr style="border-left:6px solid {{rk(a)}}"><td>{{a.at.replace('T',' ')[:16]}}{% if a.kontrol=='1' %} <b style="background:#e0a800;border-radius:4px;padding:0 5px">KONTROL</b>{% endif %}<br><small style="color:{{rk(a)}}">{{a.viewers}}</small></td><td>{{a.status}}</td><td><small>{{a.note or ''}}{% if a.followup %} (kontrol: {{a.followup}}){% endif %}</small></td><td><a href=/panel/duzenle/{{a.id}}>düzenle</a></td></tr>{% else %}<tr><td>Henüz randevu yok.</td></tr>{% endfor %}</table></details>
 <details class=c><summary><b>İşlem geçmişi ({{gecmis|length}})</b></summary><small>Bu hastayla ilgili son kayıtlar: kim, ne zaman, ne yaptı.</small>{% for g in gecmis %}<div style="padding:4px 0;border-bottom:1px solid #eee"><small>{{g.at}} · <b>{{g.who}}</b><br>{{g.what}}</small></div>{% else %}<div><small>Kayıt yok.</small></div>{% endfor %}</details>
+{% if not rows %}<details class=c><summary><b>Kaydı sil</b></summary><p><small>Yalnız hiç randevusu olmayan kayıt silinebilir (ör. çift açılmış kayıt). Geri alınamaz.</small></p><form method=post action=/panel/hasta/{{p.id}}/sil><input type=hidden name=t value={{csrf()}}><button class=d>Evet, {{p.name}} kaydını sil</button></form></details>{% endif %}
 <details class=c><summary><b>Mesaj izni</b></summary><small>Hatırlatma mesajı onayı: <b>{{'var' if p.consent else 'işaretli değil'}}</b></small>
 <form method=post action=/panel/onay/{{p.id}} style=margin-top:8px><input type=hidden name=t value={{csrf()}}><button class=x>Onay durumunu değiştir</button></form>
 <p><small>Bu panele sağlık bilgisi, TC kimlik no ya da ödeme bilgisi yazılmaz. Sadece ad, telefon ve randevu tutulur.</small></p></details>""", p=p, rows=rows, oz=ozet, gecmis=gecmis, sahip=sahip, ilk=ilk, renk=renk)
