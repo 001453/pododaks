@@ -885,8 +885,42 @@ def hastalar():
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id AND a.status='planlandi') pl,
       (SELECT COUNT(*) FROM appts a WHERE a.patient_id=p.id) n
       FROM patients p WHERE p.name LIKE ? OR p.phone LIKE ? ORDER BY p.name LIMIT 200""", (q, q)).fetchall()
-    return page("""<form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' or session.u=='didem' %}<a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar</a><a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a>{% endif %}</form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi<th>İptal<th>Planlı</tr>
+    return page("""<div class=c><a class="b g" href=/panel/hasta-toplu>+ Toplu hasta ekle</a></div><form class=c><input name=q placeholder="Ara (ad / telefon)" value="{{request.args.q}}">{% if session.role=='yonetici' or session.u=='didem' %}<a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar</a><a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a>{% endif %}</form><div class=c><table><tr><th>Hasta<th>Telefon<th>Geldi<th>Gelmedi<th>İptal<th>Planlı</tr>
 {% for r in rows %}<tr><td><a href=/panel/hasta/{{r.id}}>{{r.name}}</a></td><td>{{r.phone or 'telefon yok'}}</td><td>{{r.g}}</td><td{% if r.gm %} style="color:#8e44ad;font-weight:bold"{% endif %}>{{r.gm}}</td><td>{{r.ip}}</td><td>{{r.pl}}</td></tr>{% endfor %}</table></div>""", rows=rows)
+
+
+def _ad_anahtar(ad): return ' '.join(ad.replace('I', 'ı').replace('İ', 'i').lower().split())
+
+def _satirlar(metin):
+    """Her satir: Ad Soyad [, telefon]. Ayni ad listede bir kez alinir."""
+    import re
+    out = []; gorulen = set()
+    for l in (metin or '').splitlines()[:1000]:
+        m = re.match(r'^(.*?)[\s,;]+(\+?[\d ()-]{10,})\s*$', l.strip())
+        ad, tel = (m.group(1), m.group(2).strip()) if m else (l, '')
+        ad = ad.strip(' ,;\t')[:60]
+        if ad and _ad_anahtar(ad) not in gorulen: gorulen.add(_ad_anahtar(ad)); out.append((ad, tel if phone_ok(tel) else ''))
+    return out
+
+@app.route('/panel/hasta-toplu', methods=['GET', 'POST'])
+@login_required
+def hasta_toplu():
+    d = db()
+    var = {_ad_anahtar(r['name']) for r in d.execute('SELECT name FROM patients').fetchall()}
+    if request.method == 'POST' and request.form.get('kaydet'):
+        n = 0
+        for x in request.form.getlist('sec'):
+            for ad, tel in _satirlar(x):
+                if _ad_anahtar(ad) in var: continue
+                d.execute('INSERT INTO patients(name,phone,consent,created) VALUES(?,?,0,?)', (ad, tel, now())); var.add(_ad_anahtar(ad)); n += 1
+        d.commit(); log('toplu hasta eklendi: %d kisi' % n)
+        return page("""<div class=c><b>{{n}} hasta kaydedildi.</b><br><a class="b g" href=/panel/hastalar>Hasta listesine git</a></div>""", n=n)
+    if request.method == 'POST':
+        rows = _satirlar(request.form.get('liste'))
+        yeni = [(ad, tel) for ad, tel in rows if _ad_anahtar(ad) not in var]
+        return page("""<div class=c><b>{{yeni|length}} yeni kişi.</b> {% if atla %}<small>{{atla}} kişi zaten kayıtlı, atlandı.</small>{% endif %}<br>Hasta <b>olmayanların</b> işaretini kaldırın, sonra en alttan kaydedin.</div>
+<form method=post class=c><input type=hidden name=t value={{csrf()}}><input type=hidden name=kaydet value=1>{% for ad, tel in yeni %}<label style="display:block;padding:8px 0;border-bottom:1px solid #eee"><input type=checkbox name=sec value="{{ad}}{% if tel %}, {{tel}}{% endif %}" checked style="width:auto"> {{ad}} <small>{{tel}}</small></label>{% endfor %}<br><button style="width:100%">İşaretlileri hasta olarak kaydet</button></form>""", yeni=yeni, atla=len(rows) - len(yeni))
+    return page("""<form method=post class=c><input type=hidden name=t value={{csrf()}}><b>Toplu hasta ekle</b><br><small>Her satıra bir kişi: Ad Soyad. Telefon varsa virgülden sonra yazın. Bir sonraki ekranda seçip kaydedeceksiniz.</small><textarea name=liste rows=14 style="width:100%;box-sizing:border-box"></textarea><br><br><button style="width:100%">Listeyi kontrol et</button></form>""")
 
 
 # ---------------- Herkese acik randevu talebi ----------------
