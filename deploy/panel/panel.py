@@ -139,7 +139,8 @@ def wa_link(p, text):
 def imza():
     from flask import has_request_context
     u = (session.get('u') or '').lower() if has_request_context() else ''
-    kim = IMZA.get(u, CLINIC)
+    # FussMedikal hattindan gonderimde imza kurum adi degil, hastanin sahibi olan podologdur
+    kim = CLINIC if u == 'fussmedikal' else IMZA.get(u, CLINIC)
     return IMZA['gizem'] if kim == CLINIC and _gizemin() else kim
 def _gizemin():
     from flask import has_app_context
