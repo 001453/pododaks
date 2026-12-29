@@ -1380,6 +1380,16 @@ def kasa():
                 gl = sum(_pay(r, k) for r in ayin if r['tur'] == 'gelir'); gd = sum(_pay(r, k) for r in ayin if r['tur'] == 'gider')
                 h.append(dict(kim=k, gelir=gl, gider=gd, kalan=gl - gd, bos=not (gl or gd)))
             aylar.append(dict(ad=ad_, t='%d-%02d-01' % (gun.year, no), h=h))
+    yillar = []
+    if tip == 'yil':
+        hepsi = db().execute("SELECT * FROM kasa WHERE durum='odendi' AND iptal IS NULL").fetchall()
+        for y in sorted({r['tarih'][:4] for r in hepsi} | {str(dt.date.today().year)}, reverse=True):
+            yilin = [r for r in hepsi if r['tarih'][:4] == y]
+            h = []
+            for k, _a in kisiler:
+                gl = sum(_pay(r, k) for r in yilin if r['tur'] == 'gelir'); gd = sum(_pay(r, k) for r in yilin if r['tur'] == 'gider')
+                h.append(dict(kim=k, gelir=gl, gider=gd, kalan=gl - gd, bos=not (gl or gd)))
+            yillar.append(dict(ad=y, t=y + '-01-01', h=h))
     def sutunlar(liste): return [(k, [r for r in liste if r['sahip'] in (k, 'ortak')]) for k, _a in kisiler]
     gunler = [] if tip == 'yil' else [(t, sutunlar([r for r in rows if r['tarih'] == t])) for t in sorted({r['tarih'] for r in rows}, reverse=True)]
     u = (session.get('u') or '').lower()
@@ -1401,12 +1411,14 @@ def kasa():
 {% macro baslik_satiri() %}<div class=iki>{% for k,ad in kisiler %}<div style="text-align:center;font-weight:bold;color:#fff;background:{{renk(k)}};border-radius:6px;padding:4px">{{ad}}</div>{% endfor %}</div>{% endmacro %}
 {% macro sutun(cols, bek) %}<div class=iki>{% for k,l in cols %}<div>{% for r in l %}{{ satir(r, k, bek) }}{% else %}<div class=kh style="color:#aaa;text-align:center">–</div>{% endfor %}</div>{% endfor %}</div>{% endmacro %}
 {% if bekleyen %}<div class=c><b>Bekleyenler</b>{{ baslik_satiri() }}{{ sutun(sutunlar(bekleyen), True) }}</div>{% endif %}
-{% if tip=='yil' %}<div class=c><b>Ay ay {{baslik}}</b><br><small>Aya dokununca hareketleri açılır.</small>{{ baslik_satiri() }}{% for m in aylar %}<a href="?tip=ay&t={{m.t}}&kim={{kimf}}" style="display:block;color:#222;text-decoration:none"><div class=gn>{{m.ad}}</div><div class=iki>{% for h in m.h %}<div style="padding:4px 2px;text-align:center">{% if h.bos %}<span style=color:#aaa>–</span>{% else %}<small style=color:#1e7d36>Gelir {{tl(h.gelir)}}</small><br><small style=color:#b3261e>Gider {{tl(h.gider)}}</small><br><b>{{tl(h.kalan)}}</b>{% endif %}</div>{% endfor %}</div></a>{% endfor %}</div>
+{% macro tablo(satirlar, gorunum) %}{% for m in satirlar %}<a href="?tip={{gorunum}}&t={{m.t}}&kim={{kimf}}" style="display:block;color:#222;text-decoration:none"><div class=gn>{{m.ad}}</div><div class=iki>{% for h in m.h %}<div style="padding:4px 2px;text-align:center">{% if h.bos %}<span style=color:#aaa>–</span>{% else %}<small style=color:#1e7d36>Gelir {{tl(h.gelir)}}</small><br><small style=color:#b3261e>Gider {{tl(h.gider)}}</small><br><b>{{tl(h.kalan)}}</b>{% endif %}</div>{% endfor %}</div></a>{% endfor %}{% endmacro %}
+{% if tip=='yil' %}<div class=c><b>Yıl yıl</b><br><small>Yıla dokununca ayları açılır.</small>{{ baslik_satiri() }}{{ tablo(yillar, 'yil') }}</div>
+<div class=c><b>Ay ay {{baslik}}</b><br><small>Aya dokununca hareketleri açılır.</small>{{ baslik_satiri() }}{{ tablo(aylar, 'ay') }}</div>
 {% else %}<div class=c><b>Hareketler</b>{% if gunler %}{{ baslik_satiri() }}{% for t,cols in gunler %}<div class=gn>{{t[8:]}} {{aylar_ad[t[5:7]|int - 1]}}</div>{{ sutun(cols, False) }}{% endfor %}{% else %}<div><small>Bu dönemde kayıt yok.</small></div>{% endif %}</div>{% endif %}
 {% if session.role=='yonetici' or session.u=='didem' %}<div class=c><a class="b x" href="/panel/kasa/indir?tip={{tip}}&t={{gun}}">Excel (CSV): bu dönem</a> <a class="b x" href=/panel/indir>Tüm kayıtlar + kasa</a></div>{% endif %}
 <div class=c><small>İç takip içindir; makbuz veya fatura yerine geçmez. Kayıt silinmez, iptal edilir. "Ortak" gider iki kişiye yarı yarıya yazılır.</small></div>""",
         tip=tip, gun=gun.isoformat(), once=once.isoformat(), sonra=sonra.isoformat(), baslik=baslik, kimf=kimf, ozet=ozet, rows=rows, bekleyen=bekleyen, yontem=YONTEM, dict=dict, iptal_edebilir=iptal_edebilir,
-        kisiler=kisiler, aylar=aylar, gunler=gunler, sutunlar=sutunlar, pay=_pay, aylar_ad=KASA_AY)
+        kisiler=kisiler, aylar=aylar, yillar=yillar, gunler=gunler, sutunlar=sutunlar, pay=_pay, aylar_ad=KASA_AY)
 
 @app.route('/panel/kasa/yeni', methods=['GET', 'POST'])
 @login_required
