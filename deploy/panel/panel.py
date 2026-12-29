@@ -1331,14 +1331,18 @@ def _pay(r, kim):
     if r['sahip'] == 'ortak': return r['tutar'] - r['tutar'] // 2 if kim == 'didem' else r['tutar'] // 2
     return 0
 
+KASA_AY = ('Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık')
+
 def _donem(tip, gun):
+    if tip == 'yil':
+        a, b = dt.date(gun.year, 1, 1), dt.date(gun.year, 12, 31)
+        return a, b, dt.date(gun.year - 1, 1, 1), dt.date(gun.year + 1, 1, 1), str(gun.year)
     if tip == 'gun': return gun, gun, gun - dt.timedelta(days=1), gun + dt.timedelta(days=1), gun.strftime('%d.%m.%Y')
     if tip == 'hafta':
         a = gun - dt.timedelta(days=gun.weekday()); b = a + dt.timedelta(days=6)
         return a, b, a - dt.timedelta(days=7), a + dt.timedelta(days=7), '%s - %s' % (a.strftime('%d.%m'), b.strftime('%d.%m.%Y'))
     a = gun.replace(day=1); s = (a + dt.timedelta(days=32)).replace(day=1); b = s - dt.timedelta(days=1)
-    ay = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'][a.month - 1]
-    return a, b, (a - dt.timedelta(days=1)).replace(day=1), s, '%s %d' % (ay, a.year)
+    return a, b, (a - dt.timedelta(days=1)).replace(day=1), s, '%s %d' % (KASA_AY[a.month - 1], a.year)
 
 _KASA_SEC = 'SELECT k.*, p.name hasta FROM kasa k LEFT JOIN patients p ON p.id=k.patient_id '
 
@@ -1346,7 +1350,7 @@ _KASA_SEC = 'SELECT k.*, p.name hasta FROM kasa k LEFT JOIN patients p ON p.id=k
 @login_required
 def kasa():
     tip = request.args.get('tip', 'gun')
-    if tip not in ('gun', 'hafta', 'ay'): tip = 'gun'
+    if tip not in ('gun', 'hafta', 'ay', 'yil'): tip = 'gun'
     try: gun = dt.date.fromisoformat(request.args.get('t', ''))
     except ValueError: gun = dt.date.today()
     kimf = request.args.get('kim', '')
@@ -1366,27 +1370,43 @@ def kasa():
     if kimf:
         rows = [r for r in rows if r['sahip'] in (kimf, 'ortak')]
         bekleyen = [r for r in bekleyen if r['sahip'] in (kimf, 'ortak')]
+    kisiler = [(k, a_) for k, a_ in KASA_KIM if not kimf or k == kimf]
+    aylar = []
+    if tip == 'yil':
+        for no, ad_ in enumerate(KASA_AY, 1):
+            ayin = [r for r in rows if not r['iptal'] and int(r['tarih'][5:7]) == no]
+            h = []
+            for k, _a in kisiler:
+                gl = sum(_pay(r, k) for r in ayin if r['tur'] == 'gelir'); gd = sum(_pay(r, k) for r in ayin if r['tur'] == 'gider')
+                h.append(dict(kim=k, gelir=gl, gider=gd, kalan=gl - gd, bos=not (gl or gd)))
+            aylar.append(dict(ad=ad_, t='%d-%02d-01' % (gun.year, no), h=h))
+    def sutunlar(liste): return [(k, [r for r in liste if r['sahip'] in (k, 'ortak')]) for k, _a in kisiler]
+    gunler = [] if tip == 'yil' else [(t, sutunlar([r for r in rows if r['tarih'] == t])) for t in sorted({r['tarih'] for r in rows}, reverse=True)]
     u = (session.get('u') or '').lower()
     def iptal_edebilir(r): return session.get('role') == 'yonetici' or u in (r['sahip'], (r['who'] or '').lower())
-    return page("""<style>.ks{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.kr{display:flex;gap:10px;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}.kr>div:first-child{min-width:0;overflow-wrap:anywhere}.sil{opacity:.55;text-decoration:line-through}.kk{display:flex;gap:6px;flex-wrap:wrap}.kk .b,.kk button{flex:1;padding:8px}</style>
-<div class=c><div class=kk>{% for k,l in [('gun','Gün'),('hafta','Hafta'),('ay','Ay')] %}<a class="b {{'g' if tip==k else 'x'}}" href="?tip={{k}}&t={{gun}}&kim={{kimf}}">{{l}}</a>{% endfor %}</div>
+    return page("""<style>.ks{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.kr{display:flex;gap:10px;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}.kr>div:first-child{min-width:0;overflow-wrap:anywhere}.sil{opacity:.55;text-decoration:line-through}.iki{display:grid;grid-template-columns:repeat({{kisiler|length}},minmax(0,1fr));gap:8px;align-items:start}.iki>div{min-width:0}.kh{padding:8px 0;border-bottom:1px solid #eee;overflow-wrap:anywhere}.gn{background:#e8f3ed;color:#2b4a3f;font-weight:bold;padding:4px 10px;border-radius:6px;margin-top:10px}.kk{display:flex;gap:6px;flex-wrap:wrap}.kk .b,.kk button{flex:1;padding:8px}</style>
+<div class=c><div class=kk>{% for k,l in [('gun','Gün'),('hafta','Hafta'),('ay','Ay'),('yil','Yıl')] %}<a class="b {{'g' if tip==k else 'x'}}" href="?tip={{k}}&t={{gun}}&kim={{kimf}}">{{l}}</a>{% endfor %}</div>
 <div class=kk style="margin-top:8px;align-items:center"><a class="b x" style="flex:0 0 52px" href="?tip={{tip}}&t={{once}}&kim={{kimf}}">&larr;</a><b style="flex:1;text-align:center">{{baslik}}</b><a class="b x" style="flex:0 0 52px" href="?tip={{tip}}&t={{sonra}}&kim={{kimf}}">&rarr;</a></div>
 <div class=kk style=margin-top:8px><a class="b g" href="/panel/kasa/yeni?tur=gelir">+ Ödeme al</a><a class="b d" href="/panel/kasa/yeni?tur=gider">+ Gider</a></div></div>
-{% for o in ozet %}<div class=c style="border-left:8px solid {{renk(o.kim)}}"><b>{{o.ad}}</b>
+<div class=iki style="grid-template-columns:repeat(2,minmax(0,1fr))">{% for o in ozet %}<div class=c style="border-top:6px solid {{renk(o.kim)}};padding:10px"><b>{{o.ad}}</b>
 <div class=ks><span>Gelir</span><b style="color:#1e7d36">{{tl(o.gelir)}}</b></div><div class=ks><span>Gider</span><b style="color:#b3261e">{{tl(o.gider)}}</b></div>
-<div class=ks style="border-top:1px solid #eee"><span>Kalan</span><b style="font-size:20px">{{tl(o.kalan)}}</b></div>
-<small>{% for e,v in o.yont %}{{e}} {{tl(v)}}{% if not loop.last %} · {% endif %}{% endfor %}{% if o.alacak %}<br>Bekleyen alacak: <b>{{tl(o.alacak)}}</b>{% endif %}{% if o.borc %}<br>Ödenecek gider: <b>{{tl(o.borc)}}</b>{% endif %}</small></div>{% endfor %}
+<div class=ks style="border-top:1px solid #eee"><span>Kalan</span><b style="font-size:17px;white-space:nowrap">{{tl(o.kalan)}}</b></div>
+<small>{% for e,v in o.yont %}{{e}} {{tl(v)}}{% if not loop.last %} · {% endif %}{% endfor %}{% if o.alacak %}<br>Bekleyen alacak: <b>{{tl(o.alacak)}}</b>{% endif %}{% if o.borc %}<br>Ödenecek gider: <b>{{tl(o.borc)}}</b>{% endif %}</small></div>{% endfor %}</div>
 <div class=c><div class=kk>{% for k,l in [('','İkisi'),('didem','Didem'),('gizem','Gizem')] %}<a class="b {{'g' if kimf==k else 'x'}}" href="?tip={{tip}}&t={{gun}}&kim={{k}}">{{l}}</a>{% endfor %}</div></div>
-{% macro satir(r, bek) %}<div class=kr><div class="{{'sil' if r.iptal else ''}}"><b>{{r.hasta or r.kategori or ('Ödeme' if r.tur=='gelir' else 'Gider')}}</b><br>
-{% if r.aciklama %}{{r.aciklama}}<br>{% endif %}<small><span style="color:{{renk(r.sahip)}}">{{r.sahip|capitalize}}</span> · {{r.tarih[8:]}}.{{r.tarih[5:7]}} · {{dict(yontem).get(r.yontem, 'yöntem yok')}}<br>giren: {{r.who}} {{r.created[11:]}}{% if r.iptal %} · iptal: {{r.iptal_who}}{% endif %}</small></div>
-<div style="text-align:right;flex:none"><b class="{{'sil' if r.iptal else ''}}" style="color:{{'#1e7d36' if r.tur=='gelir' else '#b3261e'}}">{{'+' if r.tur=='gelir' else '-'}}{{tl(r.tutar)}}</b>
+{% macro satir(r, k, bek) %}<div class=kh><div class="{{'sil' if r.iptal else ''}}"><b style="font-size:17px;color:{{'#1e7d36' if r.tur=='gelir' else '#b3261e'}}">{{'+' if r.tur=='gelir' else '-'}}{{tl(pay(r, k))}}</b><br>
+<b>{{r.hasta or r.kategori or ('Ödeme' if r.tur=='gelir' else 'Gider')}}</b><br>{% if r.aciklama %}{{r.aciklama}}<br>{% endif %}
+<small>{% if r.sahip=='ortak' %}Ortak {{tl(r.tutar)}} yarısı · {% endif %}{% if bek %}{{r.tarih[8:]}}.{{r.tarih[5:7]}} · {% endif %}{{dict(yontem).get(r.yontem, 'yöntem yok')}} · giren: {{r.who}} {{r.created[11:]}}{% if r.iptal %} · iptal: {{r.iptal_who}}{% endif %}</small></div>
 {% if bek %}<form method=post action=/panel/kasa/{{r.id}}/odendi><input type=hidden name=t value={{csrf()}}><select name=yontem required style="min-height:34px;padding:4px;margin:4px 0"><option value="">Nasıl?</option>{% for y,e in yontem %}<option value={{y}}>{{e}}</option>{% endfor %}</select><button class=g style="min-height:34px;padding:4px 10px;font-size:14px">Ödendi</button></form>{% endif %}
-{% if not r.iptal and iptal_edebilir(r) %}<form method=post action=/panel/kasa/{{r.id}}/iptal onsubmit="return confirm('Bu kayıt iptal edilsin mi?')"><input type=hidden name=t value={{csrf()}}><button class=x style="min-height:30px;padding:2px 10px;font-size:13px;margin-top:4px">İptal et</button></form>{% endif %}</div></div>{% endmacro %}
-{% if bekleyen %}<div class=c><b>Bekleyenler</b>{% for r in bekleyen %}{{ satir(r, True) }}{% endfor %}</div>{% endif %}
-<div class=c><b>Hareketler</b>{% for r in rows %}{{ satir(r, False) }}{% else %}<div><small>Bu dönemde kayıt yok.</small></div>{% endfor %}</div>
+{% if not r.iptal and iptal_edebilir(r) %}<form method=post action=/panel/kasa/{{r.id}}/iptal onsubmit="return confirm('Bu kayıt iptal edilsin mi?')"><input type=hidden name=t value={{csrf()}}><button class=x style="min-height:30px;padding:2px 10px;font-size:13px;margin-top:4px">İptal et</button></form>{% endif %}</div>{% endmacro %}
+{% macro baslik_satiri() %}<div class=iki>{% for k,ad in kisiler %}<div style="text-align:center;font-weight:bold;color:#fff;background:{{renk(k)}};border-radius:6px;padding:4px">{{ad}}</div>{% endfor %}</div>{% endmacro %}
+{% macro sutun(cols, bek) %}<div class=iki>{% for k,l in cols %}<div>{% for r in l %}{{ satir(r, k, bek) }}{% else %}<div class=kh style="color:#aaa;text-align:center">–</div>{% endfor %}</div>{% endfor %}</div>{% endmacro %}
+{% if bekleyen %}<div class=c><b>Bekleyenler</b>{{ baslik_satiri() }}{{ sutun(sutunlar(bekleyen), True) }}</div>{% endif %}
+{% if tip=='yil' %}<div class=c><b>Ay ay {{baslik}}</b><br><small>Aya dokununca hareketleri açılır.</small>{{ baslik_satiri() }}{% for m in aylar %}<a href="?tip=ay&t={{m.t}}&kim={{kimf}}" style="display:block;color:#222;text-decoration:none"><div class=gn>{{m.ad}}</div><div class=iki>{% for h in m.h %}<div style="padding:4px 2px;text-align:center">{% if h.bos %}<span style=color:#aaa>–</span>{% else %}<small style=color:#1e7d36>Gelir {{tl(h.gelir)}}</small><br><small style=color:#b3261e>Gider {{tl(h.gider)}}</small><br><b>{{tl(h.kalan)}}</b>{% endif %}</div>{% endfor %}</div></a>{% endfor %}</div>
+{% else %}<div class=c><b>Hareketler</b>{% if gunler %}{{ baslik_satiri() }}{% for t,cols in gunler %}<div class=gn>{{t[8:]}} {{aylar_ad[t[5:7]|int - 1]}}</div>{{ sutun(cols, False) }}{% endfor %}{% else %}<div><small>Bu dönemde kayıt yok.</small></div>{% endif %}</div>{% endif %}
 {% if session.role=='yonetici' or session.u=='didem' %}<div class=c><a class="b x" href="/panel/kasa/indir?tip={{tip}}&t={{gun}}">Excel (CSV): bu dönem</a> <a class="b x" href=/panel/indir>Tüm kayıtlar + kasa</a></div>{% endif %}
 <div class=c><small>İç takip içindir; makbuz veya fatura yerine geçmez. Kayıt silinmez, iptal edilir. "Ortak" gider iki kişiye yarı yarıya yazılır.</small></div>""",
-        tip=tip, gun=gun.isoformat(), once=once.isoformat(), sonra=sonra.isoformat(), baslik=baslik, kimf=kimf, ozet=ozet, rows=rows, bekleyen=bekleyen, yontem=YONTEM, dict=dict, iptal_edebilir=iptal_edebilir)
+        tip=tip, gun=gun.isoformat(), once=once.isoformat(), sonra=sonra.isoformat(), baslik=baslik, kimf=kimf, ozet=ozet, rows=rows, bekleyen=bekleyen, yontem=YONTEM, dict=dict, iptal_edebilir=iptal_edebilir,
+        kisiler=kisiler, aylar=aylar, gunler=gunler, sutunlar=sutunlar, pay=_pay, aylar_ad=KASA_AY)
 
 @app.route('/panel/kasa/yeni', methods=['GET', 'POST'])
 @login_required
@@ -1486,7 +1506,7 @@ def kasa_indir():
     if session.get('role') != 'yonetici' and session.get('u') != 'didem': abort(403)
     import io, csv
     tip = request.args.get('tip', 'ay')
-    if tip not in ('gun', 'hafta', 'ay'): tip = 'ay'
+    if tip not in ('gun', 'hafta', 'ay', 'yil'): tip = 'ay'
     try: gun = dt.date.fromisoformat(request.args.get('t', ''))
     except ValueError: gun = dt.date.today()
     a, b = _donem(tip, gun)[:2]
