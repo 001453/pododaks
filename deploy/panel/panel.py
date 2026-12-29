@@ -283,6 +283,20 @@ function pad(n){return(n<10?'0':'')+n}
 document.addEventListener('submit',function(e){var g=e.target.getAttribute('data-sonra');if(g!==null){setTimeout(function(){if(g)location.href=g;else location.reload()},1500)}});
 var ha=document.getElementById('hara');
 if(ha&&!ha.value){var sat=[].slice.call(document.querySelectorAll('#hliste .hs'));ha.addEventListener('input',function(){var q=ha.value.trim(),n=0;sat.forEach(function(s){var g=!q||eslesme(q,s.getAttribute('data-ara'))!==null;s.hidden=!g;if(g)n++});document.querySelectorAll('#hliste .harf').forEach(function(h){h.hidden=!!q});document.getElementById('hsayi').textContent=n+' kişi gösteriliyor'})}
+var kv=document.getElementById('kveri');
+if(kv){var KL=JSON.parse(kv.textContent),kh=document.getElementById('khara'),ks=document.getElementById('ksonuc'),kp=document.getElementById('kpid'),ko=document.getElementById('kodeme'),kc=document.getElementById('ksecili'),kb=document.getElementById('kbos'),ksh=document.querySelector('select[name=sahip]'),ilk=ksh.value;
+var kac=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+var kdurum=function(acik){ko.disabled=!acik;ko.style.opacity=acik?1:.4};
+var ksec=function(h){kp.value=h?h[0]:'';ksh.value=(h&&h[3])||ilk;kh.hidden=true;ks.innerHTML='';kb.hidden=true;
+kc.innerHTML='<div class=c style="background:#e8f3ed;box-shadow:none"><b>'+(h?kac(h[1]):'Hasta seçilmedi')+'</b> <button type=button class=x id=kdeg style="margin-left:8px">Değiştir</button></div>';kdurum(true);
+document.getElementById('kdeg').addEventListener('click',function(){kp.value='';ksh.value=ilk;kc.innerHTML='';kh.hidden=false;kb.hidden=false;kh.value='';kdurum(false);kh.focus()})};
+kh.addEventListener('input',function(){var q=kh.value.trim();if(!q){ks.innerHTML='';return}
+var m=KL.map(function(h){return [eslesme(q,h[1]+' · '+h[2]),h]}).filter(function(x){return x[0]!==null}).sort(function(a,b){return a[0]-b[0]}).map(function(x){return x[1]}).slice(0,8);
+ks.innerHTML=m.length?m.map(function(h){return '<button type=button data-kh="'+h[0]+'" style="display:block;width:100%;text-align:left;margin:4px 0;padding:12px;background:#2b4a3f">'+kac(h[1])+(h[2]?' <small style=color:#cfe3da>'+kac(h[2])+'</small>':'')+'</button>'}).join(''):'<small>Kayıtlı hasta bulunamadı.</small>'});
+kh.addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault()});
+ks.addEventListener('click',function(e){var b=e.target.closest('[data-kh]');if(b)ksec(KL.filter(function(h){return h[0]==b.getAttribute('data-kh')})[0])});
+kb.addEventListener('click',function(){ksec(null)});
+if(!ko.hasAttribute('data-acik'))kdurum(false);else ksec(null)}
 var vd=document.getElementById('veri');if(!vd)return;
 var D=JSON.parse(vd.textContent),BUSY=D.busy,ALL=D.ps,NOTES=D.notes||{};
 var at=document.getElementById('at'),sel=document.getElementById('pid'),hq=document.getElementById('hq'),mini=document.getElementById('mini');
@@ -1412,10 +1426,18 @@ def kasa_yeni():
             # islem gecmisine hasta adi yazilmaz: tutar bilgisi yalniz kasada durur
             log('kasa: %s eklendi (%s, %s)' % (tur, sahip, tl(tutar)))
             return redirect('/panel/kasa?tip=gun&t=' + tarih)
-    hastalar = [] if p or tur == 'gider' else sorted(db().execute('SELECT id,name FROM patients').fetchall(), key=lambda r: _trsira(r['name']))
+    hastalar = []
+    if not p and tur == 'gelir':
+        rows = db().execute("""SELECT p.id, p.name, p.phone, (SELECT viewers FROM appts a WHERE a.patient_id=p.id ORDER BY at DESC LIMIT 1) v FROM patients p""").fetchall()
+        for r in sorted(rows, key=lambda r: _trsira(r['name'])):
+            v = (r['v'] or '').split(',')[0].strip().lower()
+            hastalar.append([r['id'], r['name'], r['phone'] or '', v if v in ('didem', 'gizem') else ''])
     return page("""<form method=post class=c><input type=hidden name=t value={{csrf()}}><input type=hidden name=tur value={{tur}}>
 <b style=font-size:19px>{{'Ödeme al' if tur=='gelir' else 'Gider ekle'}}</b>{% if err %}<p style=color:#b3261e>{{err}}</p>{% endif %}
-{% if p %}<p><b>{{p.name}}</b><input type=hidden name=pid value={{p.id}}></p>{% elif tur=='gelir' %}<p>Hasta (boş bırakılabilir)<select name=pid><option value="">Seçilmedi</option>{% for h in hastalar %}<option value={{h.id}}>{{h.name}}</option>{% endfor %}</select>{% endif %}
+{% if p %}<p><b>{{p.name}}</b><input type=hidden name=pid value={{p.id}}> <a href=/panel/kasa/yeni style=margin-left:8px>Başka hasta</a></p>{% elif tur=='gelir' %}<input type=hidden name=pid id=kpid>
+<div style=margin-top:10px><input id=khara placeholder="Hasta ara: ad veya telefon" autocomplete=off><div id=ksonuc></div><div id=ksecili></div><button type=button class=x id=kbos style=margin-top:6px>Hasta seçmeden devam</button></div>
+<script type="application/json" id=kveri>{{ hastalar|tojson }}</script>{% endif %}
+<fieldset id=kodeme {{'data-acik=1'|safe if gonderildi else ''}} style="border:0;padding:0;margin:0;min-width:0">
 <p>Kimin kasası<select name=sahip required><option value="">Seçin</option>{% for k,l in kim %}<option value={{k}} {{'selected' if sahip==k else ''}}>{{l}}</option>{% endfor %}{% if tur=='gider' %}<option value=ortak {{'selected' if sahip=='ortak' else ''}}>Ortak (yarı yarıya)</option>{% endif %}</select>
 <p>Tutar (TL)<input name=tutar inputmode=decimal value="{{v.get('tutar','')}}" required>
 {% if tur=='gider' %}<p>Ne gideri?<select name=kategori required><option value="">Seçin</option>{% for k in kategori %}<option {{'selected' if v.get('kategori')==k else ''}}>{{k}}</option>{% endfor %}</select>{% endif %}
@@ -1425,8 +1447,8 @@ def kasa_yeni():
 <p>Durum<select name=durum><option value=odendi>Ödendi</option><option value=bekliyor {{'selected' if v.get('durum')=='bekliyor' else ''}}>Bekliyor</option></select>
 {% if tur=='gelir' %}<p>Kalan borç (kısmi ödemede)<input name=kalan inputmode=decimal value="{{v.get('kalan','')}}">{% endif %}
 <p>Tarih<input type=date name=tarih value="{{v.get('tarih') or bugun}}" required>
-<div class=row style=margin-top:8px><button class=g>Kaydet</button><a class="b x" href=/panel/kasa>Vazgeç</a></div></form>""",
-        tur=tur, p=p, hastalar=hastalar, sahip=sahip, err=err, v=f, kim=KASA_KIM, yontem=YONTEM, kategori=KATEGORI, bugun=dt.date.today().isoformat())
+<div class=row style=margin-top:8px><button class=g>Kaydet</button></div></fieldset><p><a class="b x" href=/panel/kasa>Vazgeç</a></p></form>""",
+        tur=tur, p=p, hastalar=hastalar, sahip=sahip, err=err, v=f, kim=KASA_KIM, yontem=YONTEM, kategori=KATEGORI, bugun=dt.date.today().isoformat(), gonderildi=request.method == 'POST')
 
 @app.route('/panel/kasa/<int:i>/<islem>', methods=['POST'])
 @login_required
