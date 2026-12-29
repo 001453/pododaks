@@ -951,7 +951,7 @@ def hastalar():
 <small id=hsayi>{{liste|length}} kişi gösteriliyor{% if telsiz %} · {{telsiz}} kişinin telefonu yok{% endif %}</small></div>
 <div class=c style="overflow:visible" id=hliste>{% set son = namespace(h=None) %}{% for r in liste %}{% if not q and r.harf != son.h %}{% set son.h = r.harf %}<div class=harf>{{r.harf}}</div>{% endif %}
 <div class=hs data-ara="{{r.name}} · {{r.phone or ''}}"><span class=no>{{r.no}}</span><a class=ad href=/panel/hasta/{{r.id}}><b>{{r.name}}</b><small>{{r.phone or 'telefon yok'}}</small>{% if r.pl or r.g or r.gm or r.ip %}<br>{% if r.pl %}<span class=roz style="background:#e8f0fc">Planlı {{r.pl}}</span>{% endif %}{% if r.g %}<span class=roz style="background:#e6f4ea">Geldi {{r.g}}</span>{% endif %}{% if r.gm %}<span class=roz style="background:#f1e6f7">Gelmedi {{r.gm}}</span>{% endif %}{% if r.ip %}<span class=roz>İptal {{r.ip}}</span>{% endif %}{% endif %}</a>{% if r.phone %}<a class="b x" href="tel:{{r.phone}}">Ara</a>{% endif %}<a class="b g" href="/panel/yeni?pid={{r.id}}">Randevu</a></div>{% else %}<div>Kayıt bulunamadı.</div>{% endfor %}</div>
-{% if session.role=='yonetici' or session.u=='didem' %}<div class=c><a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar</a> <a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a></div>{% endif %}""", liste=liste, q=q, toplam=len(rows), telsiz=telsiz)
+{% if session.role=='yonetici' or session.u=='didem' %}<div class=c><a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar + kasa</a> <a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a></div>{% endif %}""", liste=liste, q=q, toplam=len(rows), telsiz=telsiz)
 
 @app.route('/panel/hasta/<int:i>/sil', methods=['POST'])
 @login_required
@@ -1278,7 +1278,9 @@ def indir():
           FROM patients p LEFT JOIN appts a ON a.patient_id=p.id ORDER BY p.name, a.at DESC""").fetchall()
         w.writerow(['Hasta no', 'Hasta', 'Telefon', 'Hatirlatma onayi', 'Hasta eklendi', 'Randevu', 'Durum', 'Takip tarihi', 'Not', 'Randevuyu ekleyen', 'Hatirlatma yapildi', 'Gelmeyene yazildi'])
         for r in rows: w.writerow([_csv_cell('evet' if r[k] else 'hayir') if k == 'consent' else _csv_cell(r[k]) for k in r.keys()])
-        ad = 'randevular'
+        w.writerow([]); w.writerow(['KASA DEFTERI'])
+        _kasa_csv(w)
+        ad = 'tum-kayitlar'
     log('csv indirdi: ' + tur)
     return Response('\ufeff' + o.getvalue(), mimetype='text/csv; charset=utf-8',
         headers={'Content-Disposition': 'attachment; filename=%s-%s.csv' % (ad, dt.date.today().isoformat())})
@@ -1292,7 +1294,7 @@ def kayit():
 # ---- KASA: her podologun geliri ve gideri ayri tutulur, ikisi de ikisini gorur
 KASA_KIM = (('didem', 'Didem'), ('gizem', 'Gizem'))
 YONTEM = (('nakit', 'Nakit'), ('kart', 'Kart'), ('havale', 'Havale'))
-KATEGORI = ('Kira', 'Malzeme', 'Fatura', 'Vergi / muhasebe', 'Diğer')
+KATEGORI = ('Kira', 'Aidat', 'Malzeme', 'Fatura', 'Vergi / muhasebe', 'Maaş', 'Diğer')
 
 def _kurus(t):
     """'1.500,50' / '1500,5' / '1.500' / '1500' -> kurus; gecersizse None"""
@@ -1362,13 +1364,13 @@ def kasa():
 <small>{% for e,v in o.yont %}{{e}} {{tl(v)}}{% if not loop.last %} · {% endif %}{% endfor %}{% if o.alacak %}<br>Bekleyen alacak: <b>{{tl(o.alacak)}}</b>{% endif %}{% if o.borc %}<br>Ödenecek gider: <b>{{tl(o.borc)}}</b>{% endif %}</small></div>{% endfor %}
 <div class=c><div class=kk>{% for k,l in [('','İkisi'),('didem','Didem'),('gizem','Gizem')] %}<a class="b {{'g' if kimf==k else 'x'}}" href="?tip={{tip}}&t={{gun}}&kim={{k}}">{{l}}</a>{% endfor %}</div></div>
 {% macro satir(r, bek) %}<div class=kr><div class="{{'sil' if r.iptal else ''}}"><b>{{r.hasta or r.kategori or ('Ödeme' if r.tur=='gelir' else 'Gider')}}</b><br>
-<small><span style="color:{{renk(r.sahip)}}">{{r.sahip|capitalize}}</span> · {{r.tarih[8:]}}.{{r.tarih[5:7]}} · {{dict(yontem).get(r.yontem, 'yöntem yok')}}{% if r.aciklama %} · {{r.aciklama}}{% endif %}<br>giren: {{r.who}} {{r.created[11:]}}{% if r.iptal %} · iptal: {{r.iptal_who}}{% endif %}</small></div>
+{% if r.aciklama %}{{r.aciklama}}<br>{% endif %}<small><span style="color:{{renk(r.sahip)}}">{{r.sahip|capitalize}}</span> · {{r.tarih[8:]}}.{{r.tarih[5:7]}} · {{dict(yontem).get(r.yontem, 'yöntem yok')}}<br>giren: {{r.who}} {{r.created[11:]}}{% if r.iptal %} · iptal: {{r.iptal_who}}{% endif %}</small></div>
 <div style="text-align:right;flex:none"><b class="{{'sil' if r.iptal else ''}}" style="color:{{'#1e7d36' if r.tur=='gelir' else '#b3261e'}}">{{'+' if r.tur=='gelir' else '-'}}{{tl(r.tutar)}}</b>
 {% if bek %}<form method=post action=/panel/kasa/{{r.id}}/odendi><input type=hidden name=t value={{csrf()}}><select name=yontem required style="min-height:34px;padding:4px;margin:4px 0"><option value="">Nasıl?</option>{% for y,e in yontem %}<option value={{y}}>{{e}}</option>{% endfor %}</select><button class=g style="min-height:34px;padding:4px 10px;font-size:14px">Ödendi</button></form>{% endif %}
 {% if not r.iptal and iptal_edebilir(r) %}<form method=post action=/panel/kasa/{{r.id}}/iptal onsubmit="return confirm('Bu kayıt iptal edilsin mi?')"><input type=hidden name=t value={{csrf()}}><button class=x style="min-height:30px;padding:2px 10px;font-size:13px;margin-top:4px">İptal et</button></form>{% endif %}</div></div>{% endmacro %}
 {% if bekleyen %}<div class=c><b>Bekleyenler</b>{% for r in bekleyen %}{{ satir(r, True) }}{% endfor %}</div>{% endif %}
 <div class=c><b>Hareketler</b>{% for r in rows %}{{ satir(r, False) }}{% else %}<div><small>Bu dönemde kayıt yok.</small></div>{% endfor %}</div>
-{% if session.role=='yonetici' or session.u=='didem' %}<div class=c><a class="b x" href="/panel/kasa/indir?tip={{tip}}&t={{gun}}">Excel (CSV): bu dönem</a></div>{% endif %}
+{% if session.role=='yonetici' or session.u=='didem' %}<div class=c><a class="b x" href="/panel/kasa/indir?tip={{tip}}&t={{gun}}">Excel (CSV): bu dönem</a> <a class="b x" href=/panel/indir>Tüm kayıtlar + kasa</a></div>{% endif %}
 <div class=c><small>İç takip içindir; makbuz veya fatura yerine geçmez. Kayıt silinmez, iptal edilir. "Ortak" gider iki kişiye yarı yarıya yazılır.</small></div>""",
         tip=tip, gun=gun.isoformat(), once=once.isoformat(), sonra=sonra.isoformat(), baslik=baslik, kimf=kimf, ozet=ozet, rows=rows, bekleyen=bekleyen, yontem=YONTEM, dict=dict, iptal_edebilir=iptal_edebilir)
 
@@ -1397,6 +1399,7 @@ def kasa_yeni():
         elif sahip not in izinli: err = 'Kimin kasası olduğunu seçin.'
         elif not bekliyor and yontem not in dict(YONTEM): err = 'Ödeme şeklini seçin: nakit, kart ya da havale.'
         elif not tarih: err = 'Tarihi seçin.'
+        elif tur == 'gider' and f.get('kategori') not in KATEGORI: err = 'Giderin ne olduğunu seçin (kira, malzeme...).'
         else:
             kategori = f.get('kategori') if tur == 'gider' and f.get('kategori') in KATEGORI else None
             aciklama = f.get('aciklama', '').strip()[:300]
@@ -1415,12 +1418,13 @@ def kasa_yeni():
 {% if p %}<p><b>{{p.name}}</b><input type=hidden name=pid value={{p.id}}></p>{% elif tur=='gelir' %}<p>Hasta (boş bırakılabilir)<select name=pid><option value="">Seçilmedi</option>{% for h in hastalar %}<option value={{h.id}}>{{h.name}}</option>{% endfor %}</select>{% endif %}
 <p>Kimin kasası<select name=sahip required><option value="">Seçin</option>{% for k,l in kim %}<option value={{k}} {{'selected' if sahip==k else ''}}>{{l}}</option>{% endfor %}{% if tur=='gider' %}<option value=ortak {{'selected' if sahip=='ortak' else ''}}>Ortak (yarı yarıya)</option>{% endif %}</select>
 <p>Tutar (TL)<input name=tutar inputmode=decimal value="{{v.get('tutar','')}}" required>
+{% if tur=='gider' %}<p>Ne gideri?<select name=kategori required><option value="">Seçin</option>{% for k in kategori %}<option {{'selected' if v.get('kategori')==k else ''}}>{{k}}</option>{% endfor %}</select>{% endif %}
+<p>Açıklama<textarea name=aciklama maxlength=300 rows=2 placeholder="{{'Ne için alındı, not' if tur=='gelir' else 'Örnek: Ocak kirası, eldiven alımı'}}">{{v.get('aciklama','')}}</textarea>
+{% if tur=='gelir' %}<small>Sağlık bilgisi yazmayın.</small>{% endif %}
 <p>Ödeme şekli<select name=yontem><option value="">Seçin</option>{% for y,e in yontem %}<option value={{y}} {{'selected' if v.get('yontem')==y else ''}}>{{e}}</option>{% endfor %}</select>
 <p>Durum<select name=durum><option value=odendi>Ödendi</option><option value=bekliyor {{'selected' if v.get('durum')=='bekliyor' else ''}}>Bekliyor</option></select>
-{% if tur=='gelir' %}<p>Kalan borç (kısmi ödemede)<input name=kalan inputmode=decimal value="{{v.get('kalan','')}}">{% else %}<p>Kategori<select name=kategori>{% for k in kategori %}<option {{'selected' if v.get('kategori')==k else ''}}>{{k}}</option>{% endfor %}</select>{% endif %}
+{% if tur=='gelir' %}<p>Kalan borç (kısmi ödemede)<input name=kalan inputmode=decimal value="{{v.get('kalan','')}}">{% endif %}
 <p>Tarih<input type=date name=tarih value="{{v.get('tarih') or bugun}}" required>
-<p>Açıklama / not<textarea name=aciklama maxlength=300 rows=2>{{v.get('aciklama','')}}</textarea>
-<small>Sağlık bilgisi yazmayın.</small>
 <div class=row style=margin-top:8px><button class=g>Kaydet</button><a class="b x" href=/panel/kasa>Vazgeç</a></div></form>""",
         tur=tur, p=p, hastalar=hastalar, sahip=sahip, err=err, v=f, kim=KASA_KIM, yontem=YONTEM, kategori=KATEGORI, bugun=dt.date.today().isoformat())
 
@@ -1440,6 +1444,20 @@ def kasa_islem(i, islem):
     db().commit(); log('kasa: kayit %d %s (%s, %s)' % (i, islem, r['sahip'], tl(r['tutar'])))
     return redirect('/panel/kasa')
 
+def _kasa_csv(w, kosul='', deger=()):
+    """Kasa satirlari, altinda kisiye gore toplam (iptaller toplama girmez)."""
+    para = lambda k: ('%.2f' % (k / 100)).replace('.', ',')
+    rows = db().execute(_KASA_SEC + kosul + 'ORDER BY k.tarih, k.id', deger).fetchall()
+    w.writerow(['Tarih', 'Tur', 'Kimin', 'Tutar', 'Odeme sekli', 'Durum', 'Hasta', 'Kategori', 'Aciklama', 'Giren', 'Kayit zamani', 'Iptal'])
+    for r in rows:
+        w.writerow([_csv_cell(x) for x in (r['tarih'], r['tur'], r['sahip'])] + [para(r['tutar'])]
+                   + [_csv_cell(x) for x in (r['yontem'], r['durum'], r['hasta'], r['kategori'], r['aciklama'], r['who'], r['created'], r['iptal'])])
+    w.writerow([]); w.writerow(['Toplam', 'Gelir', 'Gider', 'Kalan', 'Bekleyen alacak', 'Odenecek gider'])
+    for kim, ad in KASA_KIM:
+        t = lambda tur, durum: sum(_pay(r, kim) for r in rows if not r['iptal'] and r['tur'] == tur and r['durum'] == durum)
+        gelir, gider = t('gelir', 'odendi'), t('gider', 'odendi')
+        w.writerow([ad] + [para(x) for x in (gelir, gider, gelir - gider, t('gelir', 'bekliyor'), t('gider', 'bekliyor'))])
+
 @app.route('/panel/kasa/indir')
 @login_required
 def kasa_indir():
@@ -1451,10 +1469,7 @@ def kasa_indir():
     except ValueError: gun = dt.date.today()
     a, b = _donem(tip, gun)[:2]
     o = io.StringIO(); w = csv.writer(o, delimiter=';')
-    w.writerow(['Tarih', 'Tur', 'Kimin', 'Tutar', 'Odeme sekli', 'Durum', 'Hasta', 'Kategori', 'Aciklama', 'Giren', 'Iptal'])
-    for r in db().execute(_KASA_SEC + 'WHERE k.tarih BETWEEN ? AND ? ORDER BY k.tarih, k.id', (a.isoformat(), b.isoformat())).fetchall():
-        w.writerow([_csv_cell(x) for x in (r['tarih'], r['tur'], r['sahip'])] + [('%.2f' % (r['tutar'] / 100)).replace('.', ',')]
-                   + [_csv_cell(x) for x in (r['yontem'], r['durum'], r['hasta'], r['kategori'], r['aciklama'], r['who'], r['iptal'])])
+    _kasa_csv(w, 'WHERE k.tarih BETWEEN ? AND ? ', (a.isoformat(), b.isoformat()))
     log('csv indirdi: kasa')
     return Response('\ufeff' + o.getvalue(), mimetype='text/csv; charset=utf-8',
         headers={'Content-Disposition': 'attachment; filename=kasa-%s-%s.csv' % (a.isoformat(), b.isoformat())})
