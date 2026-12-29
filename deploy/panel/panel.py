@@ -40,6 +40,8 @@ CREATE TABLE IF NOT EXISTS appts(id INTEGER PRIMARY KEY, patient_id INTEGER, at 
   shared INTEGER DEFAULT 1, note TEXT, followup TEXT, reminded TEXT, created TEXT);
 CREATE TABLE IF NOT EXISTS log(id INTEGER PRIMARY KEY, at TEXT, who TEXT, what TEXT);
 CREATE TABLE IF NOT EXISTS notlar(id INTEGER PRIMARY KEY, txt TEXT, due TEXT, saat TEXT, who TEXT, created TEXT, done TEXT, done_by TEXT);
+CREATE TABLE IF NOT EXISTS kasa(id INTEGER PRIMARY KEY, tur TEXT, sahip TEXT, tutar INTEGER, yontem TEXT, durum TEXT, patient_id INTEGER,
+  kategori TEXT, aciklama TEXT, tarih TEXT, who TEXT, created TEXT, odeyen_who TEXT, iptal TEXT, iptal_who TEXT);
 CREATE TABLE IF NOT EXISTS talepler(id INTEGER PRIMARY KEY, name TEXT, phone TEXT, at TEXT, status TEXT DEFAULT 'bekliyor', created TEXT);
 """
 # Randevu ve hasta kayitlarini herkes gorur. Alt kullanici yalniz kendi taleplerini, notlarini ve islemlerini gorur.
@@ -270,7 +272,7 @@ nav.tab .menu a{display:block;padding:13px 18px;color:#222;text-decoration:none;
 @media(min-width:700px){nav.tab{max-width:520px;left:50%;right:auto;transform:translateX(-50%);border-radius:14px 14px 0 0;width:100%}}</style>
 <header><b>Randevu Paneli</b>{% if session.u %}<span class=r>{{session.u}}</span>{% endif %}</header><main>{{body|safe}}</main><script src=/panel/betik defer></script>
 {% if session.u %}<nav class=tab><a href=/panel/><b>&#9776;</b>Bugün</a><a href=/panel/takvim><b>&#128197;</b>Takvim</a><a href=/panel/yeni><b>&#10133;</b>Yeni</a><a href=/panel/hastalar><b>&#128100;</b>Hastalar</a>
-<details><summary><b>&#8943;</b>Daha fazla</summary><div class=menu><a href=/panel/sirayla>Hatırlatmalar (sırayla)</a><a href=/panel/notlar>Notlar / Ajanda</a><a href=/panel/gelmeyenler>Gelmeyenler</a><a href=/panel/iptaller>İptaller</a><a href=/panel/ara>Aranacaklar</a><a href=/panel/kayit>Kim ne yaptı</a><a href=/panel/sifre>Şifre değiştir</a><a href=/panel/cikis>Çıkış</a></div></details></nav>{% endif %}</html>"""
+<details><summary><b>&#8943;</b>Daha fazla</summary><div class=menu><a href=/panel/kasa>Kasa defteri</a><a href=/panel/sirayla>Hatırlatmalar (sırayla)</a><a href=/panel/notlar>Notlar / Ajanda</a><a href=/panel/gelmeyenler>Gelmeyenler</a><a href=/panel/iptaller>İptaller</a><a href=/panel/ara>Aranacaklar</a><a href=/panel/kayit>Kim ne yaptı</a><a href=/panel/sifre>Şifre değiştir</a><a href=/panel/cikis>Çıkış</a></div></details></nav>{% endif %}</html>"""
 def page(tpl, **k):
     from flask import render_template_string as r
     return r(BASE, body=r(tpl, **k))
@@ -555,7 +557,7 @@ def home():
         ara=q("SELECT COUNT(*) FROM appts WHERE followup IS NOT NULL AND followup<=? AND status!='iptal'", (today.isoformat(),)))
     return page("""{% if gb %}<div class=c style=background:#fff8e1><form method=post action=/panel/geri/{{gb.id}} class=row><input type=hidden name=t value={{csrf()}}><input type=hidden name=sonra value=/panel/><span><b>{{gb.name}}</b>: {{gb.status}} olarak işaretlendi.</span><button class=x>Geri al</button></form></div>{% endif %}
 <div class=c style="padding:8px"><div class=row style="gap:6px">{% for h, l, c in [('/panel/talepler','Talep',sayi.tal),('/panel/notlar','Not',sayi.nt),('/panel/sirayla','Hatırlatma',sayi.hat),('/panel/gelmeyenler','Gelmeyen',sayi.gel),('/panel/ara','Aranacak',sayi.ara)] %}<a class="b {{'g' if c else 'x'}}" href="{{h}}" style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">{{l}} {{c}}</a>{% endfor %}
-<a class="b x" href=/panel/liste style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Tüm liste</a><a class="b x" href=/panel/kayit style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Son işlemler</a></div></div>
+<a class="b g" href=/panel/kasa style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Kasa</a><a class="b x" href=/panel/liste style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Tüm liste</a><a class="b x" href=/panel/kayit style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Son işlemler</a></div></div>
 {{ ay }}{{ legend() }}{{ gun }}""", gb=geri_banner(), sayi=sayi, ay=_ay_html(y, m, d0, '/panel/'), gun=_gun_html(d0, '/panel/'))
 
 @app.route('/panel/durum/<int:i>', methods=['POST'])
@@ -599,7 +601,7 @@ def followup_text(name):
 @login_required
 def sonraki(i):
     a = db().execute('SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.id=?', (i,)).fetchone() or abort(404)
-    return page("""{% if gb %}<div class=c style=background:#fff8e1><form method=post action=/panel/geri/{{gb.id}} class=row><input type=hidden name=t value={{csrf()}}><input type=hidden name=sonra value=/panel/><span>Yanlışlıkla mı bastınız?</span><button class=x>Geri al</button></form></div>{% endif %}<div class=c><b>{{a.name}}</b> geldi olarak işaretlendi.<br>Takip (kontrol) için ne zaman aransın / yazılsın?</div>
+    return page("""{% if gb %}<div class=c style=background:#fff8e1><form method=post action=/panel/geri/{{gb.id}} class=row><input type=hidden name=t value={{csrf()}}><input type=hidden name=sonra value=/panel/><span>Yanlışlıkla mı bastınız?</span><button class=x>Geri al</button></form></div>{% endif %}<div class=c><b>{{a.name}}</b> geldi olarak işaretlendi.<br><a class="b g" style="margin:8px 0" href="/panel/kasa/yeni?pid={{a.patient_id}}">Ödeme al</a><br>Takip (kontrol) için ne zaman aransın / yazılsın?</div>
 <form method=post action=/panel/takip/{{a.id}} class=c><input type=hidden name=t value={{csrf()}}>
 <div class=row><button name=gun value=3>3 gün sonra</button><button name=gun value=7>1 hafta sonra</button><button name=gun value=14>2 hafta sonra</button><button name=gun value=30>1 ay sonra</button></div>
 <div class=row style=margin-top:8px><span>Başka tarih<input type=date name=tarih></span><button name=gun value=ozel>Kaydet</button></div>
@@ -957,6 +959,8 @@ def hasta_sil(i):
     d = db(); p = d.execute('SELECT * FROM patients WHERE id=?', (i,)).fetchone() or abort(404)
     if d.execute('SELECT COUNT(*) FROM appts WHERE patient_id=?', (i,)).fetchone()[0]:
         return hata('Randevu kaydı olan hasta silinemez.')
+    if d.execute('SELECT COUNT(*) FROM kasa WHERE patient_id=?', (i,)).fetchone()[0]:
+        return hata('Ödeme kaydı olan hasta silinemez.')
     d.execute('DELETE FROM patients WHERE id=?', (i,)); d.commit()
     log('hasta kaydi silindi: %s' % p['name']); return redirect('/panel/hastalar')
 
@@ -1154,13 +1158,13 @@ def hasta(i):
     return page("""<div class=c><div class=row style="justify-content:flex-start;gap:12px"><div style="flex:none;width:54px;height:54px;border-radius:50%;background:{{renk}};color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold">{{ilk}}</div>
 <div><b style="font-size:19px">{{p.name}}</b><br><small>{{p.phone or 'telefon yok'}}{% if sahip %} · hastası: <b style="color:{{renk}}">{{sahip}}</b>{% endif %}</small><br><small>Hasta no: #{{p.id}} · kayıt: {{(p.created or '')[:10]}}</small></div></div>
 <div class=row style="margin-top:10px;gap:6px;justify-content:flex-start"><span style="background:#e6f4ea;border-radius:8px;padding:4px 10px">Geldi <b>{{oz.geldi}}</b></span><span style="background:#f1e6f7;border-radius:8px;padding:4px 10px">Gelmedi <b>{{oz.gelmedi}}</b></span><span style="background:#eee;border-radius:8px;padding:4px 10px">İptal <b>{{oz.iptal}}</b></span><span style="background:#eef2ef;border-radius:8px;padding:4px 10px">Son ziyaret <b>{{oz.son or '-'}}</b></span><span style="background:#e8f0fc;border-radius:8px;padding:4px 10px">Sıradaki <b>{{oz.siradaki or '-'}}</b></span></div>
-<div class=row style="margin-top:10px">{% if p.phone %}<a class="b g" href="tel:{{p.phone}}">Ara</a>{% endif %}<a class="b g" href="/panel/mesaj/{{p.id}}">Mesaj</a><a class="b g" href="/panel/yeni?pid={{p.id}}">Yeni randevu</a><a class="b x" href="/panel/hastaduzenle/{{p.id}}">Düzenle</a></div></div>
+<div class=row style="margin-top:10px">{% if p.phone %}<a class="b g" href="tel:{{p.phone}}">Ara</a>{% endif %}<a class="b g" href="/panel/mesaj/{{p.id}}">Mesaj</a><a class="b g" href="/panel/yeni?pid={{p.id}}">Yeni randevu</a><a class="b g" href="/panel/kasa/yeni?pid={{p.id}}">Ödeme al</a><a class="b x" href="/panel/hastaduzenle/{{p.id}}">Düzenle</a></div></div>
 <details class=c open><summary><b>Randevular ({{rows|length}})</b></summary><table style=margin-top:8px>{% for a in rows %}<tr style="border-left:6px solid {{rk(a)}}"><td>{{a.at.replace('T',' ')[:16]}}{% if a.kontrol=='1' %} <b style="background:#e0a800;border-radius:4px;padding:0 5px">KONTROL</b>{% endif %}<br><small style="color:{{rk(a)}}">{{a.viewers}}</small></td><td>{{a.status}}</td><td><small>{{a.note or ''}}{% if a.followup %} (kontrol: {{a.followup}}){% endif %}</small></td><td><a href=/panel/duzenle/{{a.id}}>düzenle</a></td></tr>{% else %}<tr><td>Henüz randevu yok.</td></tr>{% endfor %}</table></details>
 <details class=c><summary><b>İşlem geçmişi ({{gecmis|length}})</b></summary><small>Bu hastayla ilgili son kayıtlar: kim, ne zaman, ne yaptı.</small>{% for g in gecmis %}<div style="padding:4px 0;border-bottom:1px solid #eee"><small>{{g.at}} · <b>{{g.who}}</b><br>{{g.what}}</small></div>{% else %}<div><small>Kayıt yok.</small></div>{% endfor %}</details>
 {% if not rows %}<details class=c><summary><b>Kaydı sil</b></summary><p><small>Yalnız hiç randevusu olmayan kayıt silinebilir (ör. çift açılmış kayıt). Geri alınamaz.</small></p><form method=post action=/panel/hasta/{{p.id}}/sil><input type=hidden name=t value={{csrf()}}><button class=d>Evet, {{p.name}} kaydını sil</button></form></details>{% endif %}
 <details class=c><summary><b>Mesaj izni</b></summary><small>Hatırlatma mesajı onayı: <b>{{'var' if p.consent else 'işaretli değil'}}</b></small>
 <form method=post action=/panel/onay/{{p.id}} style=margin-top:8px><input type=hidden name=t value={{csrf()}}><button class=x>Onay durumunu değiştir</button></form>
-<p><small>Bu panele sağlık bilgisi, TC kimlik no ya da ödeme bilgisi yazılmaz. Sadece ad, telefon ve randevu tutulur.</small></p></details>""", p=p, rows=rows, oz=ozet, gecmis=gecmis, sahip=sahip, ilk=ilk, renk=renk)
+<p><small>Bu panele sağlık bilgisi, TC kimlik no ya da kart numarası yazılmaz.</small></p></details>""", p=p, rows=rows, oz=ozet, gecmis=gecmis, sahip=sahip, ilk=ilk, renk=renk)
 
 @app.route('/panel/onay/<int:i>', methods=['POST'])
 @login_required
@@ -1284,6 +1288,176 @@ def indir():
 def kayit():
     rows = db().execute('SELECT * FROM log ORDER BY id DESC LIMIT 150').fetchall()
     return page("<div class=c><b>Son işlemler (herkes görür)</b><table>{% for r in rows %}<tr><td>{{r.at}}</td><td>{{r.who}}</td><td>{{r.what}}</td></tr>{% endfor %}</table></div>", rows=rows)
+
+# ---- KASA: her podologun geliri ve gideri ayri tutulur, ikisi de ikisini gorur
+KASA_KIM = (('didem', 'Didem'), ('gizem', 'Gizem'))
+YONTEM = (('nakit', 'Nakit'), ('kart', 'Kart'), ('havale', 'Havale'))
+KATEGORI = ('Kira', 'Malzeme', 'Fatura', 'Vergi / muhasebe', 'Diğer')
+
+def _kurus(t):
+    """'1.500,50' / '1500,5' / '1.500' / '1500' -> kurus; gecersizse None"""
+    import re
+    s = (t or '').replace('TL', '').replace('₺', '').replace(' ', '').strip()
+    if ',' in s: s = s.replace('.', '').replace(',', '.')
+    elif re.fullmatch(r'[0-9]{1,3}([.][0-9]{3})+', s): s = s.replace('.', '')
+    if not re.fullmatch(r'[0-9]{1,8}([.][0-9]{1,2})?', s): return None
+    k = int(round(float(s) * 100))
+    return k if k > 0 else None
+
+def tl(k):
+    s = '{:,.2f}'.format(abs(k) / 100).replace(',', '_').replace('.', ',').replace('_', '.')
+    return ('-' if k < 0 else '') + (s[:-3] if s.endswith(',00') else s) + ' TL'
+app.jinja_env.globals['tl'] = tl
+
+def _pay(r, kim):
+    """Kaydin bu podologa dusen tutari; 'ortak' gider yari yariya (kurus artani Didem'e)."""
+    if r['sahip'] == kim: return r['tutar']
+    if r['sahip'] == 'ortak': return r['tutar'] - r['tutar'] // 2 if kim == 'didem' else r['tutar'] // 2
+    return 0
+
+def _donem(tip, gun):
+    if tip == 'gun': return gun, gun, gun - dt.timedelta(days=1), gun + dt.timedelta(days=1), gun.strftime('%d.%m.%Y')
+    if tip == 'hafta':
+        a = gun - dt.timedelta(days=gun.weekday()); b = a + dt.timedelta(days=6)
+        return a, b, a - dt.timedelta(days=7), a + dt.timedelta(days=7), '%s - %s' % (a.strftime('%d.%m'), b.strftime('%d.%m.%Y'))
+    a = gun.replace(day=1); s = (a + dt.timedelta(days=32)).replace(day=1); b = s - dt.timedelta(days=1)
+    ay = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'][a.month - 1]
+    return a, b, (a - dt.timedelta(days=1)).replace(day=1), s, '%s %d' % (ay, a.year)
+
+_KASA_SEC = 'SELECT k.*, p.name hasta FROM kasa k LEFT JOIN patients p ON p.id=k.patient_id '
+
+@app.route('/panel/kasa')
+@login_required
+def kasa():
+    tip = request.args.get('tip', 'gun')
+    if tip not in ('gun', 'hafta', 'ay'): tip = 'gun'
+    try: gun = dt.date.fromisoformat(request.args.get('t', ''))
+    except ValueError: gun = dt.date.today()
+    kimf = request.args.get('kim', '')
+    if kimf not in ('didem', 'gizem'): kimf = ''
+    a, b, once, sonra, baslik = _donem(tip, gun)
+    rows = db().execute(_KASA_SEC + "WHERE k.tarih BETWEEN ? AND ? AND k.durum='odendi' ORDER BY k.tarih DESC, k.id DESC", (a.isoformat(), b.isoformat())).fetchall()
+    bekleyen = db().execute(_KASA_SEC + "WHERE k.durum='bekliyor' AND k.iptal IS NULL ORDER BY k.tarih, k.id").fetchall()
+    ozet = []
+    for kim, ad in KASA_KIM:
+        canli = [r for r in rows if not r['iptal']]
+        gelir = sum(_pay(r, kim) for r in canli if r['tur'] == 'gelir')
+        gider = sum(_pay(r, kim) for r in canli if r['tur'] == 'gider')
+        yont = [(e, sum(_pay(r, kim) for r in canli if r['tur'] == 'gelir' and r['yontem'] == y)) for y, e in YONTEM]
+        ozet.append(dict(kim=kim, ad=ad, gelir=gelir, gider=gider, kalan=gelir - gider, yont=yont,
+                         alacak=sum(_pay(r, kim) for r in bekleyen if r['tur'] == 'gelir'),
+                         borc=sum(_pay(r, kim) for r in bekleyen if r['tur'] == 'gider')))
+    if kimf:
+        rows = [r for r in rows if r['sahip'] in (kimf, 'ortak')]
+        bekleyen = [r for r in bekleyen if r['sahip'] in (kimf, 'ortak')]
+    u = (session.get('u') or '').lower()
+    def iptal_edebilir(r): return session.get('role') == 'yonetici' or u in (r['sahip'], (r['who'] or '').lower())
+    return page("""<style>.ks{display:flex;justify-content:space-between;gap:8px;padding:3px 0}.kr{display:flex;gap:10px;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}.kr>div:first-child{min-width:0;overflow-wrap:anywhere}.sil{opacity:.55;text-decoration:line-through}.kk{display:flex;gap:6px;flex-wrap:wrap}.kk .b,.kk button{flex:1;padding:8px}</style>
+<div class=c><div class=kk>{% for k,l in [('gun','Gün'),('hafta','Hafta'),('ay','Ay')] %}<a class="b {{'g' if tip==k else 'x'}}" href="?tip={{k}}&t={{gun}}&kim={{kimf}}">{{l}}</a>{% endfor %}</div>
+<div class=kk style="margin-top:8px;align-items:center"><a class="b x" style="flex:0 0 52px" href="?tip={{tip}}&t={{once}}&kim={{kimf}}">&larr;</a><b style="flex:1;text-align:center">{{baslik}}</b><a class="b x" style="flex:0 0 52px" href="?tip={{tip}}&t={{sonra}}&kim={{kimf}}">&rarr;</a></div>
+<div class=kk style=margin-top:8px><a class="b g" href="/panel/kasa/yeni?tur=gelir">+ Ödeme al</a><a class="b d" href="/panel/kasa/yeni?tur=gider">+ Gider</a></div></div>
+{% for o in ozet %}<div class=c style="border-left:8px solid {{renk(o.kim)}}"><b>{{o.ad}}</b>
+<div class=ks><span>Gelir</span><b style="color:#1e7d36">{{tl(o.gelir)}}</b></div><div class=ks><span>Gider</span><b style="color:#b3261e">{{tl(o.gider)}}</b></div>
+<div class=ks style="border-top:1px solid #eee"><span>Kalan</span><b style="font-size:20px">{{tl(o.kalan)}}</b></div>
+<small>{% for e,v in o.yont %}{{e}} {{tl(v)}}{% if not loop.last %} · {% endif %}{% endfor %}{% if o.alacak %}<br>Bekleyen alacak: <b>{{tl(o.alacak)}}</b>{% endif %}{% if o.borc %}<br>Ödenecek gider: <b>{{tl(o.borc)}}</b>{% endif %}</small></div>{% endfor %}
+<div class=c><div class=kk>{% for k,l in [('','İkisi'),('didem','Didem'),('gizem','Gizem')] %}<a class="b {{'g' if kimf==k else 'x'}}" href="?tip={{tip}}&t={{gun}}&kim={{k}}">{{l}}</a>{% endfor %}</div></div>
+{% macro satir(r, bek) %}<div class=kr><div class="{{'sil' if r.iptal else ''}}"><b>{{r.hasta or r.kategori or ('Ödeme' if r.tur=='gelir' else 'Gider')}}</b><br>
+<small><span style="color:{{renk(r.sahip)}}">{{r.sahip|capitalize}}</span> · {{r.tarih[8:]}}.{{r.tarih[5:7]}} · {{dict(yontem).get(r.yontem, 'yöntem yok')}}{% if r.aciklama %} · {{r.aciklama}}{% endif %}<br>giren: {{r.who}} {{r.created[11:]}}{% if r.iptal %} · iptal: {{r.iptal_who}}{% endif %}</small></div>
+<div style="text-align:right;flex:none"><b class="{{'sil' if r.iptal else ''}}" style="color:{{'#1e7d36' if r.tur=='gelir' else '#b3261e'}}">{{'+' if r.tur=='gelir' else '-'}}{{tl(r.tutar)}}</b>
+{% if bek %}<form method=post action=/panel/kasa/{{r.id}}/odendi><input type=hidden name=t value={{csrf()}}><select name=yontem required style="min-height:34px;padding:4px;margin:4px 0"><option value="">Nasıl?</option>{% for y,e in yontem %}<option value={{y}}>{{e}}</option>{% endfor %}</select><button class=g style="min-height:34px;padding:4px 10px;font-size:14px">Ödendi</button></form>{% endif %}
+{% if not r.iptal and iptal_edebilir(r) %}<form method=post action=/panel/kasa/{{r.id}}/iptal onsubmit="return confirm('Bu kayıt iptal edilsin mi?')"><input type=hidden name=t value={{csrf()}}><button class=x style="min-height:30px;padding:2px 10px;font-size:13px;margin-top:4px">İptal et</button></form>{% endif %}</div></div>{% endmacro %}
+{% if bekleyen %}<div class=c><b>Bekleyenler</b>{% for r in bekleyen %}{{ satir(r, True) }}{% endfor %}</div>{% endif %}
+<div class=c><b>Hareketler</b>{% for r in rows %}{{ satir(r, False) }}{% else %}<div><small>Bu dönemde kayıt yok.</small></div>{% endfor %}</div>
+{% if session.role=='yonetici' or session.u=='didem' %}<div class=c><a class="b x" href="/panel/kasa/indir?tip={{tip}}&t={{gun}}">Excel (CSV): bu dönem</a></div>{% endif %}
+<div class=c><small>İç takip içindir; makbuz veya fatura yerine geçmez. Kayıt silinmez, iptal edilir. "Ortak" gider iki kişiye yarı yarıya yazılır.</small></div>""",
+        tip=tip, gun=gun.isoformat(), once=once.isoformat(), sonra=sonra.isoformat(), baslik=baslik, kimf=kimf, ozet=ozet, rows=rows, bekleyen=bekleyen, yontem=YONTEM, dict=dict, iptal_edebilir=iptal_edebilir)
+
+@app.route('/panel/kasa/yeni', methods=['GET', 'POST'])
+@login_required
+def kasa_yeni():
+    f = request.form if request.method == 'POST' else request.args
+    tur = 'gider' if f.get('tur') == 'gider' else 'gelir'
+    pid = f.get('pid', '')
+    p = db().execute('SELECT * FROM patients WHERE id=?', (pid,)).fetchone() if pid.isdigit() else None
+    u = (session.get('u') or '').lower()
+    sahip = f.get('sahip') or (u if u in ('didem', 'gizem') else '')
+    if p and not f.get('sahip'):
+        r = db().execute("SELECT viewers FROM appts WHERE patient_id=? ORDER BY at DESC LIMIT 1", (p['id'],)).fetchone()
+        v = (r['viewers'] or '').split(',')[0].strip().lower() if r else ''
+        if v in ('didem', 'gizem'): sahip = v
+    err = ''
+    if request.method == 'POST':
+        tutar = _kurus(f.get('tutar')); kalan_t = (f.get('kalan') or '').strip(); kalan = _kurus(kalan_t) if kalan_t not in ('', '0') else None
+        yontem = f.get('yontem', ''); bekliyor = f.get('durum') == 'bekliyor'
+        try: tarih = dt.date.fromisoformat(f.get('tarih', '')).isoformat()
+        except ValueError: tarih = ''
+        izinli = ('didem', 'gizem') + (('ortak',) if tur == 'gider' else ())
+        if not tutar: err = 'Tutarı yazın (örnek: 1500 ya da 1.500,50).'
+        elif kalan_t not in ('', '0') and not kalan: err = 'Kalan borç tutarı anlaşılamadı.'
+        elif sahip not in izinli: err = 'Kimin kasası olduğunu seçin.'
+        elif not bekliyor and yontem not in dict(YONTEM): err = 'Ödeme şeklini seçin: nakit, kart ya da havale.'
+        elif not tarih: err = 'Tarihi seçin.'
+        else:
+            kategori = f.get('kategori') if tur == 'gider' and f.get('kategori') in KATEGORI else None
+            aciklama = f.get('aciklama', '').strip()[:300]
+            def ekle(t, durum, y):
+                db().execute('INSERT INTO kasa(tur,sahip,tutar,yontem,durum,patient_id,kategori,aciklama,tarih,who,created) VALUES(?,?,?,?,?,?,?,?,?,?,?)',
+                             (tur, sahip, t, y, durum, p['id'] if p and tur == 'gelir' else None, kategori, aciklama, tarih, session['u'], now()))
+            ekle(tutar, 'bekliyor' if bekliyor else 'odendi', None if bekliyor else yontem)
+            if kalan and tur == 'gelir' and not bekliyor: ekle(kalan, 'bekliyor', None)
+            db().commit()
+            # islem gecmisine hasta adi yazilmaz: tutar bilgisi yalniz kasada durur
+            log('kasa: %s eklendi (%s, %s)' % (tur, sahip, tl(tutar)))
+            return redirect('/panel/kasa?tip=gun&t=' + tarih)
+    hastalar = [] if p or tur == 'gider' else sorted(db().execute('SELECT id,name FROM patients').fetchall(), key=lambda r: _trsira(r['name']))
+    return page("""<form method=post class=c><input type=hidden name=t value={{csrf()}}><input type=hidden name=tur value={{tur}}>
+<b style=font-size:19px>{{'Ödeme al' if tur=='gelir' else 'Gider ekle'}}</b>{% if err %}<p style=color:#b3261e>{{err}}</p>{% endif %}
+{% if p %}<p><b>{{p.name}}</b><input type=hidden name=pid value={{p.id}}></p>{% elif tur=='gelir' %}<p>Hasta (boş bırakılabilir)<select name=pid><option value="">Seçilmedi</option>{% for h in hastalar %}<option value={{h.id}}>{{h.name}}</option>{% endfor %}</select>{% endif %}
+<p>Kimin kasası<select name=sahip required><option value="">Seçin</option>{% for k,l in kim %}<option value={{k}} {{'selected' if sahip==k else ''}}>{{l}}</option>{% endfor %}{% if tur=='gider' %}<option value=ortak {{'selected' if sahip=='ortak' else ''}}>Ortak (yarı yarıya)</option>{% endif %}</select>
+<p>Tutar (TL)<input name=tutar inputmode=decimal value="{{v.get('tutar','')}}" required>
+<p>Ödeme şekli<select name=yontem><option value="">Seçin</option>{% for y,e in yontem %}<option value={{y}} {{'selected' if v.get('yontem')==y else ''}}>{{e}}</option>{% endfor %}</select>
+<p>Durum<select name=durum><option value=odendi>Ödendi</option><option value=bekliyor {{'selected' if v.get('durum')=='bekliyor' else ''}}>Bekliyor</option></select>
+{% if tur=='gelir' %}<p>Kalan borç (kısmi ödemede)<input name=kalan inputmode=decimal value="{{v.get('kalan','')}}">{% else %}<p>Kategori<select name=kategori>{% for k in kategori %}<option {{'selected' if v.get('kategori')==k else ''}}>{{k}}</option>{% endfor %}</select>{% endif %}
+<p>Tarih<input type=date name=tarih value="{{v.get('tarih') or bugun}}" required>
+<p>Açıklama / not<textarea name=aciklama maxlength=300 rows=2>{{v.get('aciklama','')}}</textarea>
+<small>Sağlık bilgisi yazmayın.</small>
+<div class=row style=margin-top:8px><button class=g>Kaydet</button><a class="b x" href=/panel/kasa>Vazgeç</a></div></form>""",
+        tur=tur, p=p, hastalar=hastalar, sahip=sahip, err=err, v=f, kim=KASA_KIM, yontem=YONTEM, kategori=KATEGORI, bugun=dt.date.today().isoformat())
+
+@app.route('/panel/kasa/<int:i>/<islem>', methods=['POST'])
+@login_required
+def kasa_islem(i, islem):
+    r = db().execute('SELECT * FROM kasa WHERE id=? AND iptal IS NULL', (i,)).fetchone() or abort(404)
+    u = (session.get('u') or '').lower()
+    if islem == 'odendi':
+        y = request.form.get('yontem', '')
+        if y not in dict(YONTEM) or r['durum'] != 'bekliyor': abort(400)
+        db().execute("UPDATE kasa SET durum='odendi', yontem=?, tarih=?, odeyen_who=? WHERE id=?", (y, dt.date.today().isoformat(), session['u'], i))
+    elif islem == 'iptal':
+        if session.get('role') != 'yonetici' and u not in (r['sahip'], (r['who'] or '').lower()): abort(403)
+        db().execute('UPDATE kasa SET iptal=?, iptal_who=? WHERE id=?', (now(), session['u'], i))
+    else: abort(404)
+    db().commit(); log('kasa: kayit %d %s (%s, %s)' % (i, islem, r['sahip'], tl(r['tutar'])))
+    return redirect('/panel/kasa')
+
+@app.route('/panel/kasa/indir')
+@login_required
+def kasa_indir():
+    if session.get('role') != 'yonetici' and session.get('u') != 'didem': abort(403)
+    import io, csv
+    tip = request.args.get('tip', 'ay')
+    if tip not in ('gun', 'hafta', 'ay'): tip = 'ay'
+    try: gun = dt.date.fromisoformat(request.args.get('t', ''))
+    except ValueError: gun = dt.date.today()
+    a, b = _donem(tip, gun)[:2]
+    o = io.StringIO(); w = csv.writer(o, delimiter=';')
+    w.writerow(['Tarih', 'Tur', 'Kimin', 'Tutar', 'Odeme sekli', 'Durum', 'Hasta', 'Kategori', 'Aciklama', 'Giren', 'Iptal'])
+    for r in db().execute(_KASA_SEC + 'WHERE k.tarih BETWEEN ? AND ? ORDER BY k.tarih, k.id', (a.isoformat(), b.isoformat())).fetchall():
+        w.writerow([_csv_cell(x) for x in (r['tarih'], r['tur'], r['sahip'])] + [('%.2f' % (r['tutar'] / 100)).replace('.', ',')]
+                   + [_csv_cell(x) for x in (r['yontem'], r['durum'], r['hasta'], r['kategori'], r['aciklama'], r['who'], r['iptal'])])
+    log('csv indirdi: kasa')
+    return Response('\ufeff' + o.getvalue(), mimetype='text/csv; charset=utf-8',
+        headers={'Content-Disposition': 'attachment; filename=kasa-%s-%s.csv' % (a.isoformat(), b.isoformat())})
 
 def http_get(url, params):
     import urllib.request
