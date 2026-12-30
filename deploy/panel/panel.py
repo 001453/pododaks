@@ -17,8 +17,8 @@ KEY = os.environ.get('PANEL_SECRET_FILE', '/var/lib/podolog-panel/secret')
 CLINIC = os.environ.get('CLINIC_NAME', 'Podolog E. Didem Aksoy')
 SITE = os.environ.get('SITE_URL', 'https://podologdidemaksoy.com').rstrip('/')
 ADRES = os.environ.get('CLINIC_ADRES', 'Büyükşehir Mah. Cumhuriyet Cad. Ekinoks Rezidans E1 Blok Kat: 3 Daire: 107, Beylikdüzü / İstanbul')
-HARITA = os.environ.get('CLINIC_HARITA', 'https://www.google.com/maps/search/?api=1&query=Podolog%20E.%20Didem%20Aksoy%20Ekinoks%20Beylikd%C3%BCz%C3%BC')
-HARITA_GIZEM = os.environ.get('CLINIC_HARITA_GIZEM', 'https://www.google.com/maps/search/?api=1&query=Podolog%20Gizem%20Kurnaz%20Ekinoks%20Beylikd%C3%BCz%C3%BC')
+HARITA = os.environ.get('CLINIC_HARITA', 'https://www.google.com/maps/search/?api=1&query=Podolog%20E.%20Didem%20Aksoy&query_place_id=ChIJh4eOJwpftRQR_I1aaGof8Kk')
+HARITA_GIZEM = os.environ.get('CLINIC_HARITA_GIZEM', 'https://www.google.com/maps/search/?api=1&query=Podolog%20Gizem%20Kurnaz&query_place_id=ChIJ3enncWNftRQR7uS8DJUU1JA')
 # WhatsApp/SMS mesajlarinin altina giren imza: mesaji hazirlayan kullanici
 IMZA = {'fussmedikal': 'FussMedikal', 'didem': 'Podolog E. Didem Aksoy', 'gizem': 'Podolog Gizem Kurnaz'}
 app = Flask(__name__)
