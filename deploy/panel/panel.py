@@ -463,7 +463,7 @@ def _active_conflicts(rows):
             if sa < eb and sb < ea: bad.update((a, b))
     return bad
 
-SLOT0, SLOT1 = 9, 19  # takvim gun gorunumu saat araligi
+SLOT0, SLOT1 = 9, 22  # takvim gun gorunumu saat araligi (aksam istisna randevulari icin 22:00)
 
 GUNAD = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']
 AYAD = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
