@@ -1,6 +1,33 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='beylikduzu-tirnak-batmasi-podolog', img='batma', date='2026-12-30',
+  title='Beylikdüzü\'nde Tırnak Batması: Podolog Randevusunda Neler Yapılır?',
+  short='Beylikdüzü\'nde Tırnak Batması',
+  desc="Beylikdüzü'nde tırnak batması için podolog randevusu: ne zaman gidilir, randevuda neler yapılır, hangi durumda önce hekime başvurulur?",
+  lead='Randevuda ne olur, nasıl hazırlanılır ve hangi belirtilerde önce hekime gidilir?',
+  body='''<p>Tırnağın kenarı deriye baskı yapmaya başladığında yürümek ve ayakkabı giymek zorlaşabilir. Bu yazıda, tırnak batmasıyla bir podoloğa gittiğinizde sizi neyin beklediğini anlatıyoruz.</p>
+<h2>Ne zaman bir podoloğa gidilmeli?</h2>
+<ul><li>Tırnak kenarında ayakkabıyla artan ağrı veya hassasiyet varsa</li>
+<li>Batma aynı parmakta tekrar ediyorsa</li>
+<li>Tırnak belirgin şekilde kıvrılıyor ya da kalınlaşıyorsa</li>
+<li>Tırnağınızı kendiniz rahatça kesemiyorsanız</li></ul>
+<h2>Önce hekime başvurulması gereken durumlar</h2>
+<p>Akıntı, yayılan kızarıklık, şiddetli ağrı, ateş veya et fazlalığı varsa önce bir hekime başvurun. Diyabeti ya da dolaşım sorunu olanlar uygulamadan önce hekim görüşü almalıdır.</p>
+<h2>Randevuda neler yapılır?</h2>
+<ul><li><strong>Dinleme:</strong> Şikâyetin ne zamandır sürdüğü, ayakkabı alışkanlığınız ve sağlık durumunuz sorulur.</li>
+<li><strong>Değerlendirme:</strong> Tırnağın şekli, kalınlığı ve çevresindeki deri incelenir.</li>
+<li><strong>Bakım:</strong> Steril aletlerle tırnak kenarı temizlenir ve baskı azaltılır.</li>
+<li><strong>Tel uygulaması:</strong> Tırnağın yapısı uygunsa <a href="/yazilar/vho-tel-uygulamasi-nedir/">VHO tel sistemi</a> anlatılır. <a href="/yazilar/tirnak-teli-acitir-mi-ne-kadar-kalir/">Tel acıtır mı, ne kadar kalır</a> yazımıza da bakabilirsiniz.</li></ul>
+<h2>Randevuya nasıl hazırlanılır?</h2>
+<ul><li>Mümkünse tırnaktaki ojeyi çıkarın.</li>
+<li>Sık giydiğiniz ayakkabıyı tercih edin; baskı noktası daha kolay anlaşılır.</li>
+<li>Kullandığınız ilaçları ve varsa hekim notunuzu yanınıza alın.</li></ul>
+<h2>Randevuya kadar</h2>
+<p>Evde siz müdahale etmeyin ve hekim tavsiyesi olmadan, dışarıdan aldığınız önerilerle herhangi bir ilaç kullanmayın. Parmak ucunu sıkıştırmayan bir ayakkabı giyin.</p>
+<h2>Adres ve çalışma saatleri</h2>
+<p>Muayenehanemiz Beylikdüzü Cumhuriyet Mahallesi'nde, Ekinoks Rezidans E1 Blok'tadır. Esenyurt, Büyükçekmece ve Avcılar'a yakındır. Pazartesi–Cumartesi 10:00–18:00 arasında açığız. Yol tarifi için <a href="/iletisim/#ulasim">iletişim sayfasına</a> bakabilirsiniz.</p>'''),
+
  dict(slug='tirnak-teli-acitir-mi-ne-kadar-kalir', img='tel-uygulamasi', date='2026-12-23',
   title='Tırnak Teli Acıtır mı? Ne Kadar Takılı Kalır?',
   short='Tırnak Teli Acıtır mı?',
