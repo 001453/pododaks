@@ -5,7 +5,7 @@ Kullanim:  python3 panel.py adduser <kullanici> <yonetici|personel>   (sifreyi s
 """
 import os, sys, sqlite3, secrets, getpass, urllib.parse, datetime as dt
 from functools import wraps
-from flask import Flask, g, request, session, redirect, url_for, render_template_string, abort, Response
+from flask import Flask, g, request, session, redirect, url_for, render_template_string, abort, Response, has_request_context
 from werkzeug.security import generate_password_hash, check_password_hash
 import time
 os.environ['TZ'] = 'Europe/Istanbul'  # sunucu UTC olsa bile randevu saatleri Turkiye saati
@@ -137,7 +137,14 @@ def phone_wa(p):
     return d
 def wa_link(p, text):
     # telefon kayitli degilse numara yazilmaz: WhatsApp kisi secme ekrani acilir, mesaj hazir gelir
-    return 'https://wa.me/%s?text=%s' % (phone_wa(p), urllib.parse.quote(text))
+    q = urllib.parse.quote(text)
+    # telefonda yalniz WhatsApp Business acilir (sirket hatti ona bagli); wa.me kisisel WhatsApp'i acabiliyor
+    d = phone_wa(p)
+    hedef = 'send?%stext=%s' % ('phone=%s&' % d if d else '', q)
+    ua = request.headers.get('User-Agent', '') if has_request_context() else ''
+    if 'iPhone' in ua: return 'whatsapp-smb://' + hedef
+    if 'Android' in ua: return 'intent://%s#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end' % hedef
+    return 'https://wa.me/%s?text=%s' % (d, q)
 def imza():
     from flask import has_request_context
     u = (session.get('u') or '').lower() if has_request_context() else ''
