@@ -78,7 +78,7 @@ def db():
                 g.db.execute('ALTER TABLE talepler ADD COLUMN sahip TEXT'); g.db.commit()
             if 'dil' not in [r[1] for r in g.db.execute('PRAGMA table_info(%s)' % tb)]:
                 g.db.execute("ALTER TABLE %s ADD COLUMN dil TEXT" % tb); g.db.commit()
-        for col in ('kaynak', 'kaynak_at'):
+        for col in ('kaynak', 'kaynak_at', 'kaynak_not'):
             if col not in [r[1] for r in g.db.execute('PRAGMA table_info(patients)')]:
                 g.db.execute("ALTER TABLE patients ADD COLUMN %s TEXT" % col); g.db.commit()
         for col in ('missed', 'onay_gon', 'prev', 'prev_at', 'kontrol_ok', 'yorum', 'kontrol', 'sure', 'son_isl'):
@@ -1193,24 +1193,28 @@ def hasta(i):
 <p><small>Bu panele sağlık bilgisi, TC kimlik no ya da kart numarası yazılmaz.</small></p></details>""", p=p, rows=rows, oz=ozet, gecmis=gecmis, sahip=sahip, ilk=ilk, renk=renk, kutu=kaynak_kutu(p, '/panel/hasta/%d' % i))
 
 # Hasta bizi nereden buldu (ileride istatistik icin)
-KAYNAKLAR = ['Google arama', 'Google Harita', 'Instagram', 'Web sitesi', 'Tanıdık tavsiyesi', 'Doktor yönlendirmesi', 'Tabela / yoldan geçerken', 'Eski hastamız', 'Diğer']
+KAYNAKLAR = ['Google arama', 'Google Harita', 'Instagram', 'Web sitesi', 'Tanıdık tavsiyesi', 'Doktor yönlendirmesi', 'Tabela / yoldan geçerken', 'Eski hastamız']   # listede olmayan: aciklama kutusuna yazilir, 'Diğer' olarak saklanir
 
 def kaynak_kutu(p, geri):
     from flask import render_template_string as r
     from markupsafe import Markup
-    return Markup(r("""<form method=post action=/panel/kaynak/{{p.id}} class=c><input type=hidden name=t value={{csrf()}}><input type=hidden name=geri value="{{geri}}">
+    return Markup(r("""<form method=post action=/panel/kaynak/{{p.id}} class=c><input type=hidden name=t value={{csrf()}}><input type=hidden name=geri value="{{geri}}"><button name=k value=yaz tabindex=-1 aria-hidden=true style="position:absolute;left:-9999px">kaydet</button>
 <b>Bizi nereden buldunuz?</b> <small>{% if p.kaynak %}seçili: <b>{{p.kaynak}}</b> (değiştirmek için başkasına dokunun){% else %}hastaya sorup dokunun{% endif %}</small>
-<div class=row style="gap:6px;margin-top:8px;justify-content:flex-start">{% for k in liste %}<button name=k value="{{k}}" class="{{'g' if p.kaynak==k else 'x'}}" style="flex:0 0 auto">{% if p.kaynak==k %}&#10003; {% endif %}{{k}}</button>{% endfor %}</div></form>""", p=p, geri=geri, liste=KAYNAKLAR))
+<div class=row style="gap:6px;margin-top:8px;justify-content:flex-start">{% for k in liste %}<button name=k value="{{k}}" class="{{'g' if p.kaynak==k else 'x'}}" style="flex:0 0 auto">{% if p.kaynak==k %}&#10003; {% endif %}{{k}}</button>{% endfor %}</div>
+<div style="margin-top:8px"><small>Açıklama (listede yoksa buraya yazın)</small><div class=row style="gap:6px"><input name=aciklama maxlength=120 value="{{p.kaynak_not or ''}}" placeholder="ör. komşusu söylemiş, broşür" autocomplete=off><button name=k value=yaz style="flex:0 0 auto">Kaydet</button></div></div></form>""", p=p, geri=geri, liste=KAYNAKLAR))
 
 @app.route('/panel/kaynak/<int:i>', methods=['POST'])
 @login_required
 def kaynak(i):
     d = db(); p = d.execute('SELECT * FROM patients WHERE id=?', (i,)).fetchone() or abort(404)
     k = request.form.get('k', '')
-    if k not in KAYNAKLAR: abort(400)
-    if k != p['kaynak']:
-        d.execute('UPDATE patients SET kaynak=?,kaynak_at=? WHERE id=?', (k, now(), i)); d.commit()
-        log('nereden buldu: %s - %s' % (k, p['name']))
+    if k != 'yaz' and k not in KAYNAKLAR: abort(400)
+    ac = request.form.get('aciklama', p['kaynak_not'] or '').strip()[:120]
+    if k == 'yaz': k = p['kaynak'] or ('Diğer' if ac else None)
+    if k == 'Diğer' and not ac: k = None
+    if k != p['kaynak'] or ac != (p['kaynak_not'] or ''):
+        d.execute('UPDATE patients SET kaynak=?,kaynak_at=?,kaynak_not=? WHERE id=?', (k, now() if k else None, ac or None, i)); d.commit()
+        log('nereden buldu: %s%s - %s' % (k or 'silindi', ' (%s)' % ac if ac else '', p['name']))
     geri = request.form.get('geri', '')
     if geri.startswith('/panel/') and '//' not in geri and '\\' not in geri and len(geri) < 120: return redirect(geri)
     return redirect('/panel/hasta/%d' % i)
@@ -1323,9 +1327,9 @@ def indir():
         for r in db().execute('SELECT at,who,what FROM log ORDER BY id DESC').fetchall(): w.writerow([_csv_cell(x) for x in r])
         ad = 'kayit'
     else:
-        rows = db().execute("""SELECT p.id, p.name, p.phone, p.consent, p.created, a.at, a.status, a.followup, a.note, a.viewers, a.reminded, a.missed, p.kaynak
+        rows = db().execute("""SELECT p.id, p.name, p.phone, p.consent, p.created, a.at, a.status, a.followup, a.note, a.viewers, a.reminded, a.missed, p.kaynak, p.kaynak_not
           FROM patients p LEFT JOIN appts a ON a.patient_id=p.id ORDER BY p.name, a.at DESC""").fetchall()
-        w.writerow(['Hasta no', 'Hasta', 'Telefon', 'Hatirlatma onayi', 'Hasta eklendi', 'Randevu', 'Durum', 'Takip tarihi', 'Not', 'Randevuyu ekleyen', 'Hatirlatma yapildi', 'Gelmeyene yazildi', 'Bizi nereden buldu'])
+        w.writerow(['Hasta no', 'Hasta', 'Telefon', 'Hatirlatma onayi', 'Hasta eklendi', 'Randevu', 'Durum', 'Takip tarihi', 'Not', 'Randevuyu ekleyen', 'Hatirlatma yapildi', 'Gelmeyene yazildi', 'Bizi nereden buldu', 'Nereden buldu aciklama'])
         for r in rows: w.writerow([_csv_cell('evet' if r[k] else 'hayir') if k == 'consent' else _csv_cell(r[k]) for k in r.keys()])
         w.writerow([]); w.writerow(['KASA DEFTERI'])
         _kasa_csv(w)
