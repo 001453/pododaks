@@ -32,6 +32,7 @@ def secret():
         fd = os.open(KEY, os.O_WRONLY | os.O_CREAT, 0o600); os.write(fd, secrets.token_hex(32).encode()); os.close(fd)
     return open(KEY).read()
 app.secret_key = secret()
+import json
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT UNIQUE, role TEXT, pw TEXT);
@@ -42,6 +43,7 @@ CREATE TABLE IF NOT EXISTS log(id INTEGER PRIMARY KEY, at TEXT, who TEXT, what T
 CREATE TABLE IF NOT EXISTS notlar(id INTEGER PRIMARY KEY, txt TEXT, due TEXT, saat TEXT, who TEXT, created TEXT, done TEXT, done_by TEXT);
 CREATE TABLE IF NOT EXISTS kasa(id INTEGER PRIMARY KEY, tur TEXT, sahip TEXT, tutar INTEGER, yontem TEXT, durum TEXT, patient_id INTEGER,
   kategori TEXT, aciklama TEXT, tarih TEXT, who TEXT, created TEXT, odeyen_who TEXT, iptal TEXT, iptal_who TEXT);
+CREATE TABLE IF NOT EXISTS silinen(id INTEGER PRIMARY KEY, at TEXT, who TEXT, veri TEXT);
 CREATE TABLE IF NOT EXISTS talepler(id INTEGER PRIMARY KEY, name TEXT, phone TEXT, at TEXT, status TEXT DEFAULT 'bekliyor', created TEXT);
 """
 # Randevu ve hasta kayitlarini herkes gorur. Alt kullanici yalniz kendi taleplerini, notlarini ve islemlerini gorur.
@@ -293,6 +295,12 @@ function pad(n){return(n<10?'0':'')+n}
 document.addEventListener('submit',function(e){var g=e.target.getAttribute('data-sonra');if(g!==null){setTimeout(function(){if(g)location.href=g;else location.reload()},1500)}});
 var ha=document.getElementById('hara');
 if(ha&&!ha.value){var sat=[].slice.call(document.querySelectorAll('#hliste .hs'));ha.addEventListener('input',function(){var q=ha.value.trim(),n=0;sat.forEach(function(s){var g=!q||eslesme(q,s.getAttribute('data-ara'))!==null;s.hidden=!g;if(g)n++});document.querySelectorAll('#hliste .harf').forEach(function(h){h.hidden=!!q});document.getElementById('hsayi').textContent=n+' kişi gösteriliyor'})}
+var hl=document.getElementById('hliste');
+if(hl){var x0=null,y0=0;
+var ac=function(s){var m=s.querySelector('.islem'),kapali=m.hidden;hl.querySelectorAll('.islem').forEach(function(x){x.hidden=true});m.hidden=!kapali};
+hl.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+hl.addEventListener('touchend',function(e){var s=e.target.closest('.hs');if(!s||x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dy)<40)ac(s)},{passive:true});
+hl.addEventListener('click',function(e){var b=e.target.closest('.uc');if(b)ac(b.closest('.hs'))})}
 var kv=document.getElementById('kveri');
 if(kv){var KL=JSON.parse(kv.textContent),kh=document.getElementById('khara'),ks=document.getElementById('ksonuc'),kp=document.getElementById('kpid'),ko=document.getElementById('kodeme'),kc=document.getElementById('ksecili'),kb=document.getElementById('kbos'),ksh=document.querySelector('select[name=sahip]'),ilk=ksh.value;
 var kac=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
@@ -969,26 +977,34 @@ def hastalar():
     if q: liste.sort(key=lambda r: (r['y'], r['no']))
     telsiz = sum(1 for r in rows if not r['phone'])
     return page("""<style>.hs{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eee}.hs .no{flex:none;width:34px;text-align:right;color:#888;font-size:13px;font-variant-numeric:tabular-nums}
-.hs .ad{flex:1;min-width:0;text-decoration:none;color:#222}.hs .ad b{display:block;overflow-wrap:anywhere}.hs .b{flex:none;min-height:38px;padding:6px 12px;font-size:14px}
+.hs .ad{flex:1;min-width:0;text-decoration:none;color:#222}.hs .ad b{display:block;overflow-wrap:anywhere}.hs .b{flex:none;min-height:38px;padding:6px 12px;font-size:14px}.hs{flex-wrap:wrap;touch-action:pan-y}.hs .uc{flex:none;min-height:38px;min-width:30px;padding:0;background:transparent;color:#555;font-size:22px}
+.hs .islem{flex-basis:100%;display:flex;gap:8px;justify-content:flex-end}
 .harf{position:sticky;top:0;background:#e8f3ed;color:#2b4a3f;font-weight:bold;padding:4px 10px;border-radius:6px;margin-top:8px}.roz{font-size:12px;border-radius:6px;padding:1px 7px;margin-right:4px;background:#eef2ef}[hidden]{display:none!important}</style>
 <div class=c><div class=row style="justify-content:space-between"><b style="flex:1;font-size:19px">Hastalar ({{toplam}})</b><a class="b g" style="flex:0 0 auto" href=/panel/hasta-toplu>+ Toplu ekle</a></div>
 <form style="margin-top:8px"><input name=q id=hara placeholder="Ara: ad veya telefon" value="{{q}}" autocomplete=off></form>
-<small id=hsayi>{{liste|length}} kişi gösteriliyor{% if telsiz %} · {{telsiz}} kişinin telefonu yok{% endif %}</small></div>
+<small id=hsayi>{{liste|length}} kişi gösteriliyor{% if telsiz %} · {{telsiz}} kişinin telefonu yok{% endif %}</small><br><small>Düzenlemek veya silmek için hastayı sağa kaydırın (ya da &#8942; düğmesine basın).</small></div>
 <div class=c style="overflow:visible" id=hliste>{% set son = namespace(h=None) %}{% for r in liste %}{% if not q and r.harf != son.h %}{% set son.h = r.harf %}<div class=harf>{{r.harf}}</div>{% endif %}
-<div class=hs data-ara="{{r.name}} · {{r.phone or ''}}"><span class=no>{{r.no}}</span><a class=ad href=/panel/hasta/{{r.id}}><b>{{r.name}}</b><small>{{r.phone or 'telefon yok'}}</small>{% if r.pl or r.g or r.gm or r.ip %}<br>{% if r.pl %}<span class=roz style="background:#e8f0fc">Planlı {{r.pl}}</span>{% endif %}{% if r.g %}<span class=roz style="background:#e6f4ea">Geldi {{r.g}}</span>{% endif %}{% if r.gm %}<span class=roz style="background:#f1e6f7">Gelmedi {{r.gm}}</span>{% endif %}{% if r.ip %}<span class=roz>İptal {{r.ip}}</span>{% endif %}{% endif %}</a>{% if r.phone %}<a class="b x" href="tel:{{r.phone}}">Ara</a>{% endif %}<a class="b g" href="/panel/yeni?pid={{r.id}}">Randevu</a></div>{% else %}<div>Kayıt bulunamadı.</div>{% endfor %}</div>
+<div class=hs data-ara="{{r.name}} · {{r.phone or ''}}"><span class=no>{{r.no}}</span><a class=ad href=/panel/hasta/{{r.id}}><b>{{r.name}}</b><small>{{r.phone or 'telefon yok'}}</small>{% if r.pl or r.g or r.gm or r.ip %}<br>{% if r.pl %}<span class=roz style="background:#e8f0fc">Planlı {{r.pl}}</span>{% endif %}{% if r.g %}<span class=roz style="background:#e6f4ea">Geldi {{r.g}}</span>{% endif %}{% if r.gm %}<span class=roz style="background:#f1e6f7">Gelmedi {{r.gm}}</span>{% endif %}{% if r.ip %}<span class=roz>İptal {{r.ip}}</span>{% endif %}{% endif %}</a>{% if r.phone %}<a class="b x" href="tel:{{r.phone}}">Ara</a>{% endif %}<a class="b g" href="/panel/yeni?pid={{r.id}}">Randevu</a><button type=button class=uc aria-label="Düzenle veya sil">&#8942;</button><div class=islem hidden><a class="b x" href=/panel/hastaduzenle/{{r.id}}>Düzenle</a><a class="b d" href=/panel/hasta/{{r.id}}/sil>Sil</a></div></div>{% else %}<div>Kayıt bulunamadı.</div>{% endfor %}</div>
 {% if session.role=='yonetici' or session.u=='didem' %}<div class=c><a class="b x" href=/panel/indir>Excel (CSV): tüm kayıtlar + kasa</a> <a class="b x" href="/panel/indir?tur=kayit">Excel: Kim ne yaptı</a></div>{% endif %}""", liste=liste, q=q, toplam=len(rows), telsiz=telsiz)
 
-@app.route('/panel/hasta/<int:i>/sil', methods=['POST'])
+@app.route('/panel/hasta/<int:i>/sil', methods=['GET', 'POST'])
 @login_required
 def hasta_sil(i):
     d = db(); p = d.execute('SELECT * FROM patients WHERE id=?', (i,)).fetchone() or abort(404)
-    if d.execute('SELECT COUNT(*) FROM appts WHERE patient_id=?', (i,)).fetchone()[0]:
-        return hata('Randevu kaydı olan hasta silinemez.')
-    if d.execute('SELECT COUNT(*) FROM kasa WHERE patient_id=?', (i,)).fetchone()[0]:
-        return hata('Ödeme kaydı olan hasta silinemez.')
-    d.execute('DELETE FROM patients WHERE id=?', (i,)); d.commit()
-    log('hasta kaydi silindi: %s' % p['name']); return redirect('/panel/hastalar')
-
+    rand = [dict(r) for r in d.execute('SELECT * FROM appts WHERE patient_id=?', (i,)).fetchall()]
+    odeme = [dict(r) for r in d.execute('SELECT * FROM kasa WHERE patient_id=?', (i,)).fetchall()]
+    u = kisitli()   # alt kullanici yalniz tamamen kendine ait hastayi silebilir
+    if u and any(not (x or '').strip().lower().startswith(u) for x in [r['viewers'] for r in rand] + [k['sahip'] for k in odeme]):
+        return hata('Bu hastada başkasına ait randevu veya ödeme var; silmeyi Didem ya da yönetici yapabilir.')
+    if request.method == 'POST':
+        # silinen kayit panelden kalkar; yanlislikla silinirse geri alinabilsin diye bir kopyasi saklanir
+        d.execute('INSERT INTO silinen(at,who,veri) VALUES(?,?,?)', (now(), session.get('u', ''), json.dumps({'hasta': dict(p), 'randevular': rand, 'odemeler': odeme}, ensure_ascii=False)))
+        d.execute("UPDATE kasa SET patient_id=NULL, aciklama=trim(ifnull(aciklama,'') || ?) WHERE patient_id=?", (' [%s]' % p['name'], i))
+        d.execute('DELETE FROM appts WHERE patient_id=?', (i,))
+        d.execute('DELETE FROM patients WHERE id=?', (i,)); d.commit()
+        log('hasta kaydi silindi: %s (%d randevu)' % (p['name'], len(rand))); return redirect('/panel/hastalar')
+    return page("""<div class=c><b>{{p.name}} silinsin mi?</b><p>Hasta kaydı{% if nr %} ve <b>{{nr}} randevusu</b>{% endif %} panelden kaldırılacak.{% if no %} {{no}} ödeme kaydı kasada kalır.{% endif %}</p>
+<form method=post><input type=hidden name=t value={{csrf()}}><div class=row><a class="b x" href=/panel/hasta/{{p.id}}>Vazgeç</a><button class=d>Evet, sil</button></div></form></div>""", p=p, nr=len(rand), no=len(odeme))
 
 def _ad_anahtar(ad): return ' '.join(ad.replace('I', 'ı').replace('İ', 'i').lower().split())
 
@@ -1187,7 +1203,7 @@ def hasta(i):
 {{ kutu }}
 <details class=c open><summary><b>Randevular ({{rows|length}})</b></summary><table style=margin-top:8px>{% for a in rows %}<tr style="border-left:6px solid {{rk(a)}}"><td>{{a.at.replace('T',' ')[:16]}}{% if a.kontrol=='1' %} <b style="background:#e0a800;border-radius:4px;padding:0 5px">KONTROL</b>{% endif %}<br><small style="color:{{rk(a)}}">{{a.viewers}}</small></td><td>{{a.status}}</td><td><small>{{a.note or ''}}{% if a.followup %} (kontrol: {{a.followup}}){% endif %}</small></td><td><a href=/panel/duzenle/{{a.id}}>düzenle</a></td></tr>{% else %}<tr><td>Henüz randevu yok.</td></tr>{% endfor %}</table></details>
 <details class=c><summary><b>İşlem geçmişi ({{gecmis|length}})</b></summary><small>Bu hastayla ilgili son kayıtlar: kim, ne zaman, ne yaptı.</small>{% for g in gecmis %}<div style="padding:4px 0;border-bottom:1px solid #eee"><small>{{g.at}} · <b>{{g.who}}</b><br>{{g.what}}</small></div>{% else %}<div><small>Kayıt yok.</small></div>{% endfor %}</details>
-{% if not rows %}<details class=c><summary><b>Kaydı sil</b></summary><p><small>Yalnız hiç randevusu olmayan kayıt silinebilir (ör. çift açılmış kayıt). Geri alınamaz.</small></p><form method=post action=/panel/hasta/{{p.id}}/sil><input type=hidden name=t value={{csrf()}}><button class=d>Evet, {{p.name}} kaydını sil</button></form></details>{% endif %}
+<div class=c><a class="b d" href=/panel/hasta/{{p.id}}/sil>Hastayı sil</a></div>
 <details class=c><summary><b>Mesaj izni</b></summary><small>Hatırlatma mesajı onayı: <b>{{'var' if p.consent else 'işaretli değil'}}</b></small>
 <form method=post action=/panel/onay/{{p.id}} style=margin-top:8px><input type=hidden name=t value={{csrf()}}><button class=x>Onay durumunu değiştir</button></form>
 <p><small>Bu panele sağlık bilgisi, TC kimlik no ya da kart numarası yazılmaz.</small></p></details>""", p=p, rows=rows, oz=ozet, gecmis=gecmis, sahip=sahip, ilk=ilk, renk=renk, kutu=kaynak_kutu(p, '/panel/hasta/%d' % i))
