@@ -33,7 +33,7 @@ function _t(k,d){return I18N[k]||d;}
       else{var e=q.querySelector('select,input,textarea');if(!e)return;val=e.tagName==='SELECT'?(e.value?e.options[e.selectedIndex].text:''):e.value.trim();}
       if(val)m+='\n'+k+(/[?؟]$/.test(k)?' ':': ')+val;});
     m+='\n'+_t('msg_eti','Ticari ileti onayı')+': '+(f.elements['eti'].checked?_t('yes','Evet'):_t('no','Hayır'));
-    if(via==='wa'){lead();window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(m),'_blank','noopener');}
+    if(via==='wa'){lead();window.open('https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(m+'\n(Didem Aksoy)'),'_blank','noopener');}
     else if(via==='sms'){lead();location.href='sms:'+f.dataset.tel+'?body='+encodeURIComponent(m);}
     else if(via==='mail'){
       var st=document.getElementById('form-status'),bt=f.querySelector('[data-via=mail]');
