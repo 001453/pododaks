@@ -1222,10 +1222,21 @@ def kaynak(i):
 @app.route('/panel/istatistik')
 @login_required
 def istatistik():
-    bugun = dt.date.today(); gecen = bugun.replace(day=1) - dt.timedelta(days=1)
+    bugun = dt.date.today()
     donem = request.args.get('d', 'ay')
-    if donem not in ('ay', 'gecen', 'hepsi'): donem = 'ay'
-    onek = {'ay': bugun.isoformat()[:7], 'gecen': gecen.isoformat()[:7], 'hepsi': ''}[donem]
+    if donem not in ('hafta', 'ay', 'yil', 'hepsi'): donem = 'ay'
+    try: geri = max(0, min(int(request.args.get('g', 0)), 500))   # kac donem oncesi
+    except ValueError: geri = 0
+    if donem == 'hafta':
+        bas = bugun - dt.timedelta(days=bugun.weekday() + 7 * geri); son = bas + dt.timedelta(days=6)
+        baslik = '%d %s - %d %s %d' % (bas.day, AYAD[bas.month - 1], son.day, AYAD[son.month - 1], son.year)
+    elif donem == 'ay':
+        y, m = divmod(bugun.year * 12 + bugun.month - 1 - geri, 12)
+        bas = dt.date(y, m + 1, 1); son = (bas + dt.timedelta(days=31)).replace(day=1) - dt.timedelta(days=1)
+        baslik = '%s %d' % (AYAD[m], y)
+    elif donem == 'yil':
+        y = max(bugun.year - geri, 2000); bas, son = dt.date(y, 1, 1), dt.date(y, 12, 31); baslik = str(y)
+    else: bas, son, baslik = dt.date.min, dt.date.max, 'Tüm zamanlar'
     rows = db().execute("SELECT a.patient_id pid,a.at,a.status,a.viewers,p.kaynak,p.kaynak_not,p.name FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status!='iptal' ORDER BY a.at,a.id").fetchall()
     ilk, gelen, ziyaret, yeni, kay, isim = set(), {}, {}, {}, {}, {}
     for x in rows:
@@ -1233,7 +1244,7 @@ def istatistik():
         kim = kim if kim in ('didem', 'gizem') else 'diger'
         if x['status'] == 'gelmedi' or x['at'][:10] > bugun.isoformat(): continue
         yeni_mi = x['pid'] not in ilk; ilk.add(x['pid'])   # ilk randevu, kimin adina ise onun yeni hastasi
-        if not x['at'].startswith(onek): continue
+        if not bas.isoformat() <= x['at'][:10] <= son.isoformat(): continue
         if yeni_mi or x['status'] == 'geldi':   # isim listesi: yeni veya gelen hasta
             h = isim.setdefault(kim, {}).setdefault(x['pid'], dict(pid=x['pid'], ad=x['name'], yeni=False, n=0, kaynak=x['kaynak'], ac=x['kaynak_not']))
             h['yeni'] = h['yeni'] or yeni_mi; h['n'] += x['status'] == 'geldi'
@@ -1247,14 +1258,15 @@ def istatistik():
     satirlar = [(k, [kay.get((k, u), 0) for u, _ in kimler]) for k in KAYNAKLAR + ['Diğer', 'Sorulmadı']]
     satirlar = [(k, v) for k, v in satirlar if any(v)]
     listeler = [(ad, sorted(isim.get(u, {}).values(), key=lambda h: _trsira(h['ad']))) for u, ad in kimler]
-    return page("""<div class=c><b style="font-size:19px">Hasta istatistiği</b><div class=row style="margin-top:8px;gap:6px">{% for k,l in [('ay','Bu ay'),('gecen','Geçen ay'),('hepsi','Tümü')] %}<a class="b {{'g' if donem==k else 'x'}}" href="/panel/istatistik?d={{k}}">{{l}}</a>{% endfor %}</div></div>
+    return page("""<div class=c><b style="font-size:19px">Hasta istatistiği</b><div class=row style="margin-top:8px;gap:6px">{% for k,l in [('hafta','Hafta'),('ay','Ay'),('yil','Yıl'),('hepsi','Tümü')] %}<a class="b {{'g' if donem==k else 'x'}}" href="/panel/istatistik?d={{k}}">{{l}}</a>{% endfor %}</div>
+<div class=row style="margin-top:8px;gap:6px;align-items:center">{% if donem!='hepsi' %}<a class="b x" style="flex:0 0 52px" href="/panel/istatistik?d={{donem}}&g={{geri+1}}">&larr;</a>{% endif %}<b style="text-align:center">{{baslik}}</b>{% if donem!='hepsi' %}{% if geri %}<a class="b x" style="flex:0 0 52px" href="/panel/istatistik?d={{donem}}&g={{geri-1}}">&rarr;</a>{% else %}<span style="flex:0 0 52px"></span>{% endif %}{% endif %}</div></div>
 <div class=c><table><tr><th></th>{% for u,ad in kimler %}<th>{{ad}}</th>{% endfor %}</tr>
 <tr><td><b>Yeni hasta</b></td>{% for u,ad in kimler %}<td><b>{{yeni.get(u,0)}}</b></td>{% endfor %}</tr>
 <tr><td>Gelen hasta</td>{% for u,ad in kimler %}<td>{{gelen.get(u,())|length}}</td>{% endfor %}</tr>
 <tr><td>Ziyaret sayısı</td>{% for u,ad in kimler %}<td>{{ziyaret.get(u,0)}}</td>{% endfor %}</tr></table></div>
 <div class=c><b>Yeni hastalar bizi nereden buldu?</b><table style="margin-top:8px"><tr><th></th>{% for u,ad in kimler %}<th>{{ad}}</th>{% endfor %}</tr>{% for k,v in satirlar %}<tr><td>{{k}}</td>{% for n in v %}<td>{{n}}</td>{% endfor %}</tr>{% else %}<tr><td>Bu dönemde yeni hasta yok.</td></tr>{% endfor %}</table></div>
 {% for ad, hl in listeler %}<details class=c open><summary><b>{{ad}} hastaları ({{hl|length}})</b></summary>{% for h in hl %}<div style="padding:7px 0;border-bottom:1px solid #eee"><a href=/panel/hasta/{{h.pid}} style="color:#222"><b>{{loop.index}}. {{h.ad}}</b></a><br><small>{% if h.yeni %}<b style="color:#25a244">Yeni</b> · {% endif %}{% if h.n %}{{h.n}} ziyaret{% else %}henüz "Geldi" işaretlenmedi{% endif %} · {{h.kaynak or 'nereden bulduğu sorulmadı'}}{% if h.ac %} ({{h.ac}}){% endif %}</small></div>{% else %}<div><small>Bu dönemde hasta yok.</small></div>{% endfor %}</details>{% endfor %}
-<div class=c><small><b>Yeni hasta:</b> panelde ilk randevusu bu döneme denk gelen kişi. <b>Gelen hasta / Ziyaret:</b> yalnız "Geldi" işaretlenen randevular sayılır.</small></div>""", donem=donem, kimler=kimler, yeni=yeni, gelen=gelen, ziyaret=ziyaret, satirlar=satirlar, listeler=listeler)
+<div class=c><small><b>Yeni hasta:</b> panelde ilk randevusu bu döneme denk gelen kişi. <b>Gelen hasta / Ziyaret:</b> yalnız "Geldi" işaretlenen randevular sayılır.</small></div>""", donem=donem, geri=geri, baslik=baslik, kimler=kimler, yeni=yeni, gelen=gelen, ziyaret=ziyaret, satirlar=satirlar, listeler=listeler)
 
 @app.route('/panel/onay/<int:i>', methods=['POST'])
 @login_required
