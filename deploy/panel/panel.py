@@ -1198,10 +1198,10 @@ KAYNAKLAR = ['Google arama', 'Google Harita', 'Instagram', 'Web sitesi', 'Tanıd
 def kaynak_kutu(p, geri):
     from flask import render_template_string as r
     from markupsafe import Markup
-    return Markup(r("""<form method=post action=/panel/kaynak/{{p.id}} class=c><input type=hidden name=t value={{csrf()}}><input type=hidden name=geri value="{{geri}}"><button name=k value=yaz tabindex=-1 aria-hidden=true style="position:absolute;left:-9999px">kaydet</button>
-<b>Bizi nereden buldunuz?</b> <small>{% if p.kaynak %}seçili: <b>{{p.kaynak}}</b> (değiştirmek için başkasına dokunun){% else %}hastaya sorup dokunun{% endif %}</small>
+    return Markup(r("""<details class=c><summary><b>Bizi nereden buldunuz?</b>{% if p.kaynak %} <small>&#10003; {{p.kaynak}}</small>{% endif %}</summary><form method=post action=/panel/kaynak/{{p.id}} style=margin-top:8px><input type=hidden name=t value={{csrf()}}><input type=hidden name=geri value="{{geri}}"><button name=k value=yaz tabindex=-1 aria-hidden=true style="position:absolute;left:-9999px">kaydet</button>
+<small>{% if p.kaynak %}Değiştirmek için başkasına dokunun.{% else %}Hastaya sorup dokunun.{% endif %}</small>
 <div class=row style="gap:6px;margin-top:8px;justify-content:flex-start">{% for k in liste %}<button name=k value="{{k}}" class="{{'g' if p.kaynak==k else 'x'}}" style="flex:0 0 auto">{% if p.kaynak==k %}&#10003; {% endif %}{{k}}</button>{% endfor %}</div>
-<div style="margin-top:8px"><small>Açıklama (listede yoksa buraya yazın)</small><div class=row style="gap:6px"><input name=aciklama maxlength=120 value="{{p.kaynak_not or ''}}" placeholder="ör. komşusu söylemiş, broşür" autocomplete=off><button name=k value=yaz style="flex:0 0 auto">Kaydet</button></div></div></form>""", p=p, geri=geri, liste=KAYNAKLAR))
+<div style="margin-top:8px"><small>Açıklama (listede yoksa buraya yazın)</small><div class=row style="gap:6px"><input name=aciklama maxlength=120 value="{{p.kaynak_not or ''}}" placeholder="ör. komşusu söylemiş, broşür" autocomplete=off><button name=k value=yaz style="flex:0 0 auto">Kaydet</button></div></div></form></details>""", p=p, geri=geri, liste=KAYNAKLAR))
 
 @app.route('/panel/kaynak/<int:i>', methods=['POST'])
 @login_required
