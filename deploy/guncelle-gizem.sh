@@ -37,6 +37,11 @@ if 'googletagmanager' not in s:
     open(p, 'w').write(s)
 PY
 if nginx -t; then systemctl reload nginx; else cp /root/nginx-gizem.$T $F; echo "nginx ayari geri alindi"; exit 1; fi
+# Didem sitesinin guvenlik basligi (Google Ads olcumu icin); hata olursa eskisine doner
+S=/etc/nginx/snippets/podolog-security.conf
+cp $S /root/podolog-security.$T
+install -m 644 $D/podolog-security.conf $S
+if nginx -t; then systemctl reload nginx; else cp /root/podolog-security.$T $S; echo "Didem nginx ayari geri alindi"; exit 1; fi
 sleep 2
 systemctl is-active podolog-panel podolog-mailer
 curl -s -o /dev/null -w "Gizem randevu sayfasi: %{http_code}\n" https://podologizemkurnaz.com/panel/randevu
