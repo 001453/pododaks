@@ -86,6 +86,10 @@ def db():
         for col in ('missed', 'onay_gon', 'prev', 'prev_at', 'kontrol_ok', 'yorum', 'kontrol', 'sure', 'son_isl'):
             if col not in [r[1] for r in g.db.execute('PRAGMA table_info(appts)')]:
                 g.db.execute("ALTER TABLE appts ADD COLUMN %s TEXT" % col); g.db.commit()
+        if g.db.execute('PRAGMA user_version').fetchone()[0] < 1:
+            g.db.execute("UPDATE appts SET status='geldi' WHERE status='planlandi' AND EXISTS(SELECT 1 FROM kasa k WHERE k.tur='gelir' AND k.iptal IS NULL "
+                         "AND k.patient_id=appts.patient_id AND k.tarih=substr(appts.at,1,10))")
+            g.db.execute('PRAGMA user_version=1'); g.db.commit()
     return g.db
 @app.teardown_appcontext
 def _close(e):
@@ -533,7 +537,7 @@ def _gun_html(d0, taban, aylik_link=False):
 {% if aktif %}<details class=c><summary><b>Toplu işlem</b> <small>({{aktif}} planlı randevu)</small></summary><div class=row style="margin-top:8px"><form method=post action=/panel/gun/{{d0.isoformat()}}/ertele style=flex:1><input type=hidden name=t value={{csrf()}}><button class=x style="width:100%">Hepsini ertesi güne kaydır</button></form><form method=post action=/panel/gun/{{d0.isoformat()}}/gelmedi style=flex:1><input type=hidden name=t value={{csrf()}}><button class=d style="width:100%">Hepsi gelmedi</button></form></div><small>Ertesi güne kaydırırken saatler aynı kalır, hastalara yeni onay mesajı gönderilebilir. "Hepsi gelmedi": planlı tüm randevular mor "Gelmeyenler" listesine gider. İşlemden önce gelenleri "Geldi" yapın.</small></details>{% endif %}
 {% set kolon = '50px repeat(%d,minmax(0,%.3ffr)) repeat(%d,minmax(0,%.3ffr)) 26px' % (L2[0], 1/L2[0], L2[1], 1/L2[1]) %}<div class=c><div style="display:grid;grid-template-columns:{{kolon}};column-gap:6px;margin-bottom:4px;text-align:center;font-weight:800"><div style="grid-column:2/span {{L2[0]}};color:{{renk('didem')}}">Didem</div><div style="grid-column:{{2+L2[0]}}/span {{L2[1]}};color:{{renk('gizem')}}">Gizem</div></div><div style="display:grid;grid-template-columns:{{kolon}};column-gap:6px;grid-auto-rows:minmax(38px,auto)">
 {% for lab in labs %}{% set ri = loop.index %}{% set k = loop.index0 %}<div style="grid-row:{{ri}};grid-column:1/-1;border-bottom:1px solid #eee"></div><div style="grid-row:{{ri}};grid-column:1;align-self:center"><b>{{lab}}</b></div>{% for ad, bas in [('didem',2),('gizem',2+L2[0])] %}{% if not covered[loop.index0][k] %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}&sahip={{ad}}" style="grid-row:{{ri}};grid-column:{{bas}}/span {{L2[loop.index0]}};align-self:center;text-align:center;color:#25a244;text-decoration:none">+ boş</a>{% endif %}{% endfor %}{% if covered[0][k] or covered[1][k] %}<a href="/panel/yeni?at={{d0.isoformat()}}T{{lab}}" title="Bu saate yine de randevu ver" style="grid-row:{{ri}};grid-column:{{L+2}};align-self:center;text-align:center;color:#999;text-decoration:none;font-size:20px">+</a>{% endif %}{% endfor %}
-{% for b in blocks %}{% set r = b.a %}<a href=/panel/tasi/{{r.id}} style="display:block;grid-row:{{b.i+1}} / span {{b.n}};grid-column:{{b.lane+2}};align-self:stretch;margin:3px 0;padding:6px 10px;border-radius:6px;box-sizing:border-box;min-width:0;text-decoration:none;color:#222;border-left:6px solid {{rk(r)}};background:{% if r.status=='iptal' %}#eee{% else %}{{rka(r)}}{% endif %}"><b style="font-size:17px">{{r.name}}</b><br><small>{% if r.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{r.at.replace('T',' ')[11:16]}}{% if sure(r)>30 %}–{{bitis(r)}}{% endif %} · <b>{{sure_yaz(sure(r))}}</b>{% if r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · <b style="color:{{rk(r)}}">{{r.viewers}}</b>{% endif %}</small></a>{% endfor %}
+{% for b in blocks %}{% set r = b.a %}<a href=/panel/tasi/{{r.id}} style="display:block;grid-row:{{b.i+1}} / span {{b.n}};grid-column:{{b.lane+2}};align-self:stretch;margin:3px 0;padding:6px 10px;border-radius:6px;box-sizing:border-box;min-width:0;text-decoration:none;color:#222;border-left:6px solid {{rk(r)}};background:{% if r.status=='iptal' %}#eee{% else %}{{rka(r)}}{% endif %}"><b style="font-size:17px">{{r.name}}</b><br><small>{% if r.kontrol=='1' %}<b style="background:#e0a800;color:#222;border-radius:4px;padding:0 5px">KONTROL</b> {% endif %}{{r.at.replace('T',' ')[11:16]}}{% if sure(r)>30 %}–{{bitis(r)}}{% endif %} · <b>{{sure_yaz(sure(r))}}</b>{% if r.status=='geldi' %} · <b style="background:#1e7d36;color:#fff;border-radius:4px;padding:0 5px">&#10003; GELDİ</b>{% elif r.status!='planlandi' %} · {{r.status}}{% endif %}{% if r.viewers %} · <b style="color:{{rk(r)}}">{{r.viewers}}</b>{% endif %}</small></a>{% endfor %}
 </div></div>
 {% if gelmedi_n or iptal_n %}<div class=c style="padding:8px 12px"><small>Bu günden kalkanlar: {% if gelmedi_n %}<a href=/panel/gelmeyenler style="color:#8e44ad"><b>{{gelmedi_n}} gelmedi</b></a>{% endif %}{% if gelmedi_n and iptal_n %} · {% endif %}{% if iptal_n %}<a href=/panel/iptaller style="color:#666"><b>{{iptal_n}} iptal</b></a>{% endif %} (listelerinde duruyor)</small></div>{% endif %}
 {% if diger %}<div class=c><b>Mesai dışı saatler</b>{% for r in diger %}<div style="padding:5px 8px;margin:3px 0;border-radius:6px;border-left:6px solid {{rk(r)}};background:{{rka(r)}}"><a href=/panel/duzenle/{{r.id}}><b>{{r.name}}</b></a> <small>{{r.at.replace('T',' ')[11:16]}} · {{r.viewers}}</small></div>{% endfor %}</div>{% endif %}""",
@@ -1524,6 +1528,25 @@ def kasa():
         tip=tip, gun=gun.isoformat(), once=once.isoformat(), sonra=sonra.isoformat(), baslik=baslik, kimf=kimf, ozet=ozet, rows=rows, bekleyen=bekleyen, yontem=YONTEM, dict=dict, iptal_edebilir=iptal_edebilir,
         kisiler=kisiler, aylar=aylar, yillar=yillar, gunler=gunler, sutunlar=sutunlar, pay=_pay, aylar_ad=KASA_AY)
 
+def odeme_gelisi(pid, tarih, sahip):
+    """Hastadan odeme alinan gun: randevusu 'geldi' olur, randevusu yoksa takvime 'geldi' olarak eklenir."""
+    d = db()
+    if tarih > dt.date.today().isoformat(): return
+    rows = d.execute("SELECT id,status,viewers FROM appts WHERE patient_id=? AND substr(at,1,10)=? AND status!='iptal' ORDER BY at", (pid, tarih)).fetchall()
+    if any(r['status'] == 'geldi' for r in rows): return
+    if rows:
+        kim = lambda r: (r['viewers'] or '').split(',')[0].strip().lower()
+        if kisitli(): rows = [r for r in rows if kim(r) == kisitli()]
+        if not rows: return
+        r = sorted(rows, key=lambda r: (r['status'] != 'planlandi', kim(r) != sahip))[0]
+        i = r['id']
+        d.execute("UPDATE appts SET prev=status, prev_at=?, status='geldi' WHERE id=?", (now(), i))
+    else:
+        saat = dt.datetime.now().strftime('%H:%M') if tarih == dt.date.today().isoformat() else '12:00'
+        i = d.execute("INSERT INTO appts(patient_id,at,status,viewers,note,created,sure) VALUES(?,?,'geldi',?,?,?,'30')",
+                      (pid, '%sT%s' % (tarih, saat), _sahip(d, sahip, session['u']), 'randevusuz geliş', now())).lastrowid
+    dokun(i); d.commit(); log('durum: geldi (ödeme alındı)', i)
+
 @app.route('/panel/kasa/yeni', methods=['GET', 'POST'])
 @login_required
 def kasa_yeni():
@@ -1559,6 +1582,7 @@ def kasa_yeni():
             ekle(tutar, 'bekliyor' if bekliyor else 'odendi', None if bekliyor else yontem)
             if kalan and tur == 'gelir' and not bekliyor: ekle(kalan, 'bekliyor', None)
             db().commit()
+            if p and tur == 'gelir' and f.get('geldi'): odeme_gelisi(p['id'], tarih, sahip)
             # islem gecmisine hasta adi yazilmaz: tutar bilgisi yalniz kasada durur
             log('kasa: %s eklendi (%s, %s)' % (tur, sahip, tl(tutar)))
             return redirect('/panel/kasa?tip=gun&t=' + tarih)
@@ -1583,6 +1607,7 @@ def kasa_yeni():
 <p>Durum<select name=durum><option value=odendi>Ödendi</option><option value=bekliyor {{'selected' if v.get('durum')=='bekliyor' else ''}}>Bekliyor</option></select>
 {% if tur=='gelir' %}<p>Kalan borç (kısmi ödemede)<input name=kalan inputmode=decimal value="{{v.get('kalan','')}}">{% endif %}
 <p>Tarih<input type=date name=tarih value="{{v.get('tarih') or bugun}}" required>
+{% if tur=='gelir' %}<p><label><input type=checkbox name=geldi value=1 {{'checked' if not gonderildi or v.get('geldi') else ''}} style="width:auto;margin-right:8px">Hasta geldi (takvime ve istatistiğe işlensin)</label><br><small>Eski borç ödemesiyse işareti kaldırın.</small>{% endif %}
 <div class=row style=margin-top:8px><button class=g>Kaydet</button></div></fieldset><p><a class="b x" href=/panel/kasa>Vazgeç</a></p></form>""",
         tur=tur, p=p, hastalar=hastalar, sahip=sahip, err=err, v=f, kim=KASA_KIM, yontem=YONTEM, kategori=KATEGORI, bugun=dt.date.today().isoformat(), gonderildi=request.method == 'POST')
 
