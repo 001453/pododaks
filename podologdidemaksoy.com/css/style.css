@@ -435,7 +435,7 @@ section { padding: 5rem 0; }
   .slider-ctrl { bottom: 1.5rem; }
 }
 /* fotoğraflar */
-.slide-art img, .svc-img img, .ph-art img, .art-box > img, .g-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide-art img, .svc-img img, .ph-art img, .art-box > img, .g-item img { width: 100%; height: auto; object-fit: cover; display: block; }
 .svc-img img { transition: transform .5s ease; }
 .svc-art:hover .svc-img img { transform: scale(1.06); }
 .ph-art img { aspect-ratio: 3/2; border-radius: 22px; box-shadow: var(--shadow); }
