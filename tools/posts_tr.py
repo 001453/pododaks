@@ -1,6 +1,30 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='beylikduzu-ayak-bakim-merkezi', img='koruyucu', date='2026-12-31',
+  title="Beylikdüzü'nde Ayak Bakım Merkezi Arıyorsanız: Kime, Ne Zaman Gidilir?",
+  short="Beylikdüzü'nde Ayak Bakım Merkezi",
+  desc="Beylikdüzü'nde ayak bakım merkezi arayanlar için: nasır, tırnak batması ve topuk çatlağında podoloğa ne zaman gidilir, ne zaman hekime başvurulur?",
+  lead='Randevu almadan önce neye ihtiyacınız olduğunu ve kime başvuracağınızı bilmek işinizi kolaylaştırır.',
+  body='''<p>Nasır, tırnak batması ya da topuk çatlağı canınızı sıkmaya başladığında çoğu kişi "Beylikdüzü ayak bakım merkezi" diye arama yapıyor. Aramaya başlamadan önce birkaç noktayı bilmek doğru yere başvurmanıza yardımcı olur.</p>
+<h2>Ayak bakımı ile podolojik bakım aynı şey mi?</h2>
+<p>Güzellik amaçlı bakım ve pedikür görünümle ilgilenir. Podolog ise ayak ve tırnaktaki bakım sorunlarıyla ilgilenen bir sağlık meslek mensubudur. Tanı koymak ve ilaç yazmak hekimin işidir.</p>
+<h2>Hangi durumlarda podoloğa başvurulur?</h2>
+<ul><li><a href="/hizmetler/tirnak-batmasi/">Tırnak batması ve tırnak teli uygulaması</a></li>
+<li><a href="/hizmetler/nasir-bakimi/">Nasır ve deri sertleşmesi</a></li>
+<li><a href="/hizmetler/topuk-catlagi/">Topuk çatlağı</a></li>
+<li><a href="/hizmetler/deforme-tirnak/">Kalınlaşmış tırnak</a></li>
+<li><a href="/hizmetler/tirnak-mantari/">Mantarlı tırnakta</a>, hekim tedavisine destek olan mekanik temizlik</li>
+<li>Şeker hastalarında ve yaşlılarda düzenli ayak bakımı</li></ul>
+<h2>Önce hekime gitmeniz gereken durumlar</h2>
+<p>Açık yara, akıntı, yayılan kızarıklık, ateş ya da ayakta renk değişikliği varsa beklemeden hekime başvurun. Şeker hastasıysanız küçük bir yarayı bile ertelemeyin.</p>
+<h2>Gitmeden önce neleri sormalısınız?</h2>
+<ul><li>Bakımı kim yapıyor, mesleği ne?</li>
+<li>Ruhsatı var mı?</li>
+<li>Aletler her hasta için steril paketten mi çıkıyor?</li></ul>
+<h2>Randevu</h2>
+<p>Podolog E. Didem Aksoy, Ekinoks Rezidans E1 Blok Kat 3, Beylikdüzü. Telefon: <a href="tel:+905387428595">0538 742 85 95</a>. Pazartesi–Cumartesi 10:00–18:00.</p>'''),
+
  dict(slug='beylikduzu-tirnak-batmasi-podolog', img='batma', date='2026-12-30',
   title='Beylikdüzü\'nde Tırnak Batması: Podolog Randevusunda Neler Yapılır?',
   short='Beylikdüzü\'nde Tırnak Batması',
