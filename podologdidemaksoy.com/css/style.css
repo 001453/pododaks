@@ -534,3 +534,6 @@ a[href^="mailto:"],a[href^="tel:"]{overflow-wrap:anywhere}
 @media (max-width:640px){.steps3{grid-template-columns:1fr;}.steps3 img{max-width:200px;}}
 
 .slide-art img.hero-unit{object-position:0% 65%;}
+
+.gallery.gallery-video { grid-template-columns: repeat(2, minmax(0, 320px)); justify-content: center; }
+@media (max-width: 640px) { .gallery.gallery-video { grid-template-columns: minmax(0, 320px); } }
