@@ -78,6 +78,9 @@ def db():
                 g.db.execute('ALTER TABLE talepler ADD COLUMN sahip TEXT'); g.db.commit()
             if 'dil' not in [r[1] for r in g.db.execute('PRAGMA table_info(%s)' % tb)]:
                 g.db.execute("ALTER TABLE %s ADD COLUMN dil TEXT" % tb); g.db.commit()
+        for col in ('kaynak', 'kaynak_at'):
+            if col not in [r[1] for r in g.db.execute('PRAGMA table_info(patients)')]:
+                g.db.execute("ALTER TABLE patients ADD COLUMN %s TEXT" % col); g.db.commit()
         for col in ('missed', 'onay_gon', 'prev', 'prev_at', 'kontrol_ok', 'yorum', 'kontrol', 'sure', 'son_isl'):
             if col not in [r[1] for r in g.db.execute('PRAGMA table_info(appts)')]:
                 g.db.execute("ALTER TABLE appts ADD COLUMN %s TEXT" % col); g.db.commit()
@@ -117,7 +120,7 @@ def chk():
 app.jinja_env.globals['csrf'] = csrf
 
 _KAYIT = {'appts': ('durum', 'geri', 'tasi', 'duzenle', 'sahip_degis', 'kaydedildi', 'sonraki', 'takip', 'adim', 'gonderildi', 'yazildi', 'arandi'),
-          'patients': ('hasta', 'hastaduzenle', 'mesaj', 'onay'), 'talepler': ('talep_islem',), 'notlar': ('not_islem',)}
+          'patients': ('hasta', 'hastaduzenle', 'mesaj', 'onay', 'kaynak'), 'talepler': ('talep_islem',), 'notlar': ('not_islem',)}
 @app.before_request
 def yetki():
     if not kisitli(): return
@@ -627,7 +630,7 @@ def sonraki(i):
 <div class=row><button name=gun value=3>3 gün sonra</button><button name=gun value=7>1 hafta sonra</button><button name=gun value=14>2 hafta sonra</button><button name=gun value=30>1 ay sonra</button></div>
 <div class=row style=margin-top:8px><span>Başka tarih<input type=date name=tarih></span><button name=gun value=ozel>Kaydet</button></div>
 <div class=row style=margin-top:8px><button name=gun value=yok class=x>Takip gerekmiyor</button><a class="b g" href="/panel/yeni?pid={{a.patient_id}}&kontrol=1">Kontrol randevusu ver</a></div></form>
-{% if rv %}<form method=post action=/panel/adim/{{a.id}}/yorum target=_blank class=c><input type=hidden name=t value={{csrf()}}><button class=g>Google yorum isteği gönder (WhatsApp)</button><br><small>Teşekkür mesajı; indirim veya hediye vaadi içermez.</small></form>{% endif %}""", a=a, rv=bool(REVIEW_URL) and (a['viewers'] or '').lower() != 'gizem', gb=geri_banner())
+{% if rv %}<form method=post action=/panel/adim/{{a.id}}/yorum target=_blank class=c><input type=hidden name=t value={{csrf()}}><button class=g>Google yorum isteği gönder (WhatsApp)</button><br><small>Teşekkür mesajı; indirim veya hediye vaadi içermez.</small></form>{% endif %}{{ kutu }}""", a=a, kutu=kaynak_kutu(db().execute('SELECT * FROM patients WHERE id=?', (a['patient_id'],)).fetchone(), '/panel/sonraki/%d' % i), rv=bool(REVIEW_URL) and (a['viewers'] or '').lower() != 'gizem', gb=geri_banner())
 
 @app.route('/panel/takip/<int:i>', methods=['POST'])
 @login_required
@@ -866,7 +869,8 @@ def kaydedildi(i):
     a = db().execute('SELECT a.*,p.name,p.phone FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.id=?', (i,)).fetchone() or abort(404)
     a = dict(a, step=None if a['onay_gon'] else ('wa', 'onay', 'Onay mesajı gönder (adres ile)'))
     return page(STEP_HTML + """<div class=c><b>Randevu kaydedildi</b><br>{{a.name}} · {{a.at.replace('T',' ')}}</div>
-<div class=c>{% if a.onay_gon %}<small>Onay mesajı gönderildi.</small>{% endif %}{{ adim(a) }}<div class=row style=margin-top:8px><a class="b x" href=/panel/>Şimdi değil, ana sayfa</a><a class="b x" href="/panel/takvim?gun={{a.at[:10]}}">Takvimde gör</a></div></div>""", a=a)
+<div class=c>{% if a.onay_gon %}<small>Onay mesajı gönderildi.</small>{% endif %}{{ adim(a) }}<div class=row style=margin-top:8px><a class="b x" href=/panel/>Şimdi değil, ana sayfa</a><a class="b x" href="/panel/takvim?gun={{a.at[:10]}}">Takvimde gör</a></div></div>{{ kutu }}""", a=a,
+        kutu=kaynak_kutu(db().execute('SELECT * FROM patients WHERE id=?', (a['patient_id'],)).fetchone(), '/panel/kaydedildi/%d' % i))
 
 @app.route('/panel/duzenle/<int:i>', methods=['GET', 'POST'])
 @login_required
@@ -1180,12 +1184,36 @@ def hasta(i):
 <div><b style="font-size:19px">{{p.name}}</b><br><small>{{p.phone or 'telefon yok'}}{% if sahip %} · hastası: <b style="color:{{renk}}">{{sahip}}</b>{% endif %}</small><br><small>Hasta no: #{{p.id}} · kayıt: {{(p.created or '')[:10]}}</small></div></div>
 <div class=row style="margin-top:10px;gap:6px;justify-content:flex-start"><span style="background:#e6f4ea;border-radius:8px;padding:4px 10px">Geldi <b>{{oz.geldi}}</b></span><span style="background:#f1e6f7;border-radius:8px;padding:4px 10px">Gelmedi <b>{{oz.gelmedi}}</b></span><span style="background:#eee;border-radius:8px;padding:4px 10px">İptal <b>{{oz.iptal}}</b></span><span style="background:#eef2ef;border-radius:8px;padding:4px 10px">Son ziyaret <b>{{oz.son or '-'}}</b></span><span style="background:#e8f0fc;border-radius:8px;padding:4px 10px">Sıradaki <b>{{oz.siradaki or '-'}}</b></span></div>
 <div class=row style="margin-top:10px">{% if p.phone %}<a class="b g" href="tel:{{p.phone}}">Ara</a>{% endif %}<a class="b g" href="/panel/mesaj/{{p.id}}">Mesaj</a><a class="b g" href="/panel/yeni?pid={{p.id}}">Yeni randevu</a><a class="b g" href="/panel/kasa/yeni?pid={{p.id}}">Ödeme al</a><a class="b x" href="/panel/hastaduzenle/{{p.id}}">Düzenle</a></div></div>
+{{ kutu }}
 <details class=c open><summary><b>Randevular ({{rows|length}})</b></summary><table style=margin-top:8px>{% for a in rows %}<tr style="border-left:6px solid {{rk(a)}}"><td>{{a.at.replace('T',' ')[:16]}}{% if a.kontrol=='1' %} <b style="background:#e0a800;border-radius:4px;padding:0 5px">KONTROL</b>{% endif %}<br><small style="color:{{rk(a)}}">{{a.viewers}}</small></td><td>{{a.status}}</td><td><small>{{a.note or ''}}{% if a.followup %} (kontrol: {{a.followup}}){% endif %}</small></td><td><a href=/panel/duzenle/{{a.id}}>düzenle</a></td></tr>{% else %}<tr><td>Henüz randevu yok.</td></tr>{% endfor %}</table></details>
 <details class=c><summary><b>İşlem geçmişi ({{gecmis|length}})</b></summary><small>Bu hastayla ilgili son kayıtlar: kim, ne zaman, ne yaptı.</small>{% for g in gecmis %}<div style="padding:4px 0;border-bottom:1px solid #eee"><small>{{g.at}} · <b>{{g.who}}</b><br>{{g.what}}</small></div>{% else %}<div><small>Kayıt yok.</small></div>{% endfor %}</details>
 {% if not rows %}<details class=c><summary><b>Kaydı sil</b></summary><p><small>Yalnız hiç randevusu olmayan kayıt silinebilir (ör. çift açılmış kayıt). Geri alınamaz.</small></p><form method=post action=/panel/hasta/{{p.id}}/sil><input type=hidden name=t value={{csrf()}}><button class=d>Evet, {{p.name}} kaydını sil</button></form></details>{% endif %}
 <details class=c><summary><b>Mesaj izni</b></summary><small>Hatırlatma mesajı onayı: <b>{{'var' if p.consent else 'işaretli değil'}}</b></small>
 <form method=post action=/panel/onay/{{p.id}} style=margin-top:8px><input type=hidden name=t value={{csrf()}}><button class=x>Onay durumunu değiştir</button></form>
-<p><small>Bu panele sağlık bilgisi, TC kimlik no ya da kart numarası yazılmaz.</small></p></details>""", p=p, rows=rows, oz=ozet, gecmis=gecmis, sahip=sahip, ilk=ilk, renk=renk)
+<p><small>Bu panele sağlık bilgisi, TC kimlik no ya da kart numarası yazılmaz.</small></p></details>""", p=p, rows=rows, oz=ozet, gecmis=gecmis, sahip=sahip, ilk=ilk, renk=renk, kutu=kaynak_kutu(p, '/panel/hasta/%d' % i))
+
+# Hasta bizi nereden buldu (ileride istatistik icin)
+KAYNAKLAR = ['Google arama', 'Google Harita', 'Instagram', 'Web sitesi', 'Tanıdık tavsiyesi', 'Doktor yönlendirmesi', 'Tabela / yoldan geçerken', 'Eski hastamız', 'Diğer']
+
+def kaynak_kutu(p, geri):
+    from flask import render_template_string as r
+    from markupsafe import Markup
+    return Markup(r("""<form method=post action=/panel/kaynak/{{p.id}} class=c><input type=hidden name=t value={{csrf()}}><input type=hidden name=geri value="{{geri}}">
+<b>Bizi nereden buldunuz?</b> <small>{% if p.kaynak %}seçili: <b>{{p.kaynak}}</b> (değiştirmek için başkasına dokunun){% else %}hastaya sorup dokunun{% endif %}</small>
+<div class=row style="gap:6px;margin-top:8px;justify-content:flex-start">{% for k in liste %}<button name=k value="{{k}}" class="{{'g' if p.kaynak==k else 'x'}}" style="flex:0 0 auto">{% if p.kaynak==k %}&#10003; {% endif %}{{k}}</button>{% endfor %}</div></form>""", p=p, geri=geri, liste=KAYNAKLAR))
+
+@app.route('/panel/kaynak/<int:i>', methods=['POST'])
+@login_required
+def kaynak(i):
+    d = db(); p = d.execute('SELECT * FROM patients WHERE id=?', (i,)).fetchone() or abort(404)
+    k = request.form.get('k', '')
+    if k not in KAYNAKLAR: abort(400)
+    if k != p['kaynak']:
+        d.execute('UPDATE patients SET kaynak=?,kaynak_at=? WHERE id=?', (k, now(), i)); d.commit()
+        log('nereden buldu: %s - %s' % (k, p['name']))
+    geri = request.form.get('geri', '')
+    if geri.startswith('/panel/') and '//' not in geri and '\\' not in geri and len(geri) < 120: return redirect(geri)
+    return redirect('/panel/hasta/%d' % i)
 
 @app.route('/panel/onay/<int:i>', methods=['POST'])
 @login_required
@@ -1295,9 +1323,9 @@ def indir():
         for r in db().execute('SELECT at,who,what FROM log ORDER BY id DESC').fetchall(): w.writerow([_csv_cell(x) for x in r])
         ad = 'kayit'
     else:
-        rows = db().execute("""SELECT p.id, p.name, p.phone, p.consent, p.created, a.at, a.status, a.followup, a.note, a.viewers, a.reminded, a.missed
+        rows = db().execute("""SELECT p.id, p.name, p.phone, p.consent, p.created, a.at, a.status, a.followup, a.note, a.viewers, a.reminded, a.missed, p.kaynak
           FROM patients p LEFT JOIN appts a ON a.patient_id=p.id ORDER BY p.name, a.at DESC""").fetchall()
-        w.writerow(['Hasta no', 'Hasta', 'Telefon', 'Hatirlatma onayi', 'Hasta eklendi', 'Randevu', 'Durum', 'Takip tarihi', 'Not', 'Randevuyu ekleyen', 'Hatirlatma yapildi', 'Gelmeyene yazildi'])
+        w.writerow(['Hasta no', 'Hasta', 'Telefon', 'Hatirlatma onayi', 'Hasta eklendi', 'Randevu', 'Durum', 'Takip tarihi', 'Not', 'Randevuyu ekleyen', 'Hatirlatma yapildi', 'Gelmeyene yazildi', 'Bizi nereden buldu'])
         for r in rows: w.writerow([_csv_cell('evet' if r[k] else 'hayir') if k == 'consent' else _csv_cell(r[k]) for k in r.keys()])
         w.writerow([]); w.writerow(['KASA DEFTERI'])
         _kasa_csv(w)
