@@ -282,7 +282,7 @@ nav.tab .menu a{display:block;padding:13px 18px;color:#222;text-decoration:none;
 @media(min-width:700px){nav.tab{max-width:520px;left:50%;right:auto;transform:translateX(-50%);border-radius:14px 14px 0 0;width:100%}}</style>
 <header><b>Randevu Paneli</b>{% if session.u %}<span class=r>{{session.u}}</span>{% endif %}</header><main>{{body|safe}}</main><script src=/panel/betik defer></script>
 {% if session.u %}<nav class=tab><a href=/panel/><b>&#9776;</b>Bugün</a><a href=/panel/takvim><b>&#128197;</b>Takvim</a><a href=/panel/yeni><b>&#10133;</b>Yeni</a><a href=/panel/hastalar><b>&#128100;</b>Hastalar</a>
-<details><summary><b>&#8943;</b>Daha fazla</summary><div class=menu><a href=/panel/kasa>Kasa defteri</a><a href=/panel/sirayla>Hatırlatmalar (sırayla)</a><a href=/panel/notlar>Notlar / Ajanda</a><a href=/panel/gelmeyenler>Gelmeyenler</a><a href=/panel/iptaller>İptaller</a><a href=/panel/ara>Aranacaklar</a><a href=/panel/kayit>Kim ne yaptı</a><a href=/panel/sifre>Şifre değiştir</a><a href=/panel/cikis>Çıkış</a></div></details></nav>{% endif %}</html>"""
+<details><summary><b>&#8943;</b>Daha fazla</summary><div class=menu><a href=/panel/kasa>Kasa defteri</a><a href=/panel/istatistik>İstatistik</a><a href=/panel/sirayla>Hatırlatmalar (sırayla)</a><a href=/panel/notlar>Notlar / Ajanda</a><a href=/panel/gelmeyenler>Gelmeyenler</a><a href=/panel/iptaller>İptaller</a><a href=/panel/ara>Aranacaklar</a><a href=/panel/kayit>Kim ne yaptı</a><a href=/panel/sifre>Şifre değiştir</a><a href=/panel/cikis>Çıkış</a></div></details></nav>{% endif %}</html>"""
 def page(tpl, **k):
     from flask import render_template_string as r
     return r(BASE, body=r(tpl, **k))
@@ -581,7 +581,7 @@ def home():
         ara=q("SELECT COUNT(*) FROM appts WHERE followup IS NOT NULL AND followup<=? AND status!='iptal'", (today.isoformat(),)))
     return page("""{% if gb %}<div class=c style=background:#fff8e1><form method=post action=/panel/geri/{{gb.id}} class=row><input type=hidden name=t value={{csrf()}}><input type=hidden name=sonra value=/panel/><span><b>{{gb.name}}</b>: {{gb.status}} olarak işaretlendi.</span><button class=x>Geri al</button></form></div>{% endif %}
 <div class=c style="padding:8px"><div class=row style="gap:6px">{% for h, l, c in [('/panel/talepler','Talep',sayi.tal),('/panel/notlar','Not',sayi.nt),('/panel/sirayla','Hatırlatma',sayi.hat),('/panel/gelmeyenler','Gelmeyen',sayi.gel),('/panel/ara','Aranacak',sayi.ara)] %}<a class="b {{'g' if c else 'x'}}" href="{{h}}" style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">{{l}} {{c}}</a>{% endfor %}
-<a class="b g" href=/panel/kasa style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Kasa</a><a class="b x" href=/panel/liste style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Tüm liste</a><a class="b x" href=/panel/kayit style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Son işlemler</a></div></div>
+<a class="b g" href=/panel/kasa style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Kasa</a><a class="b x" href=/panel/istatistik style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">İstatistik</a><a class="b x" href=/panel/liste style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Tüm liste</a><a class="b x" href=/panel/kayit style="padding:6px 12px;min-height:36px;font-size:14px;flex:0 0 auto">Son işlemler</a></div></div>
 {{ ay }}{{ legend() }}{{ gun }}""", gb=geri_banner(), sayi=sayi, ay=_ay_html(y, m, d0, '/panel/'), gun=_gun_html(d0, '/panel/'))
 
 @app.route('/panel/durum/<int:i>', methods=['POST'])
@@ -1218,6 +1218,38 @@ def kaynak(i):
     geri = request.form.get('geri', '')
     if geri.startswith('/panel/') and '//' not in geri and '\\' not in geri and len(geri) < 120: return redirect(geri)
     return redirect('/panel/hasta/%d' % i)
+
+@app.route('/panel/istatistik')
+@login_required
+def istatistik():
+    bugun = dt.date.today(); gecen = bugun.replace(day=1) - dt.timedelta(days=1)
+    donem = request.args.get('d', 'ay')
+    if donem not in ('ay', 'gecen', 'hepsi'): donem = 'ay'
+    onek = {'ay': bugun.isoformat()[:7], 'gecen': gecen.isoformat()[:7], 'hepsi': ''}[donem]
+    rows = db().execute("SELECT a.patient_id pid,a.at,a.status,a.viewers,p.kaynak FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status!='iptal' ORDER BY a.at,a.id").fetchall()
+    ilk, gelen, ziyaret, yeni, kay = set(), {}, {}, {}, {}
+    for x in rows:
+        kim = (x['viewers'] or '').split(',')[0].strip().lower()
+        kim = kim if kim in ('didem', 'gizem') else 'diger'
+        if x['status'] == 'gelmedi' or x['at'][:10] > bugun.isoformat(): continue
+        yeni_mi = x['pid'] not in ilk; ilk.add(x['pid'])   # ilk randevu, kimin adina ise onun yeni hastasi
+        if not x['at'].startswith(onek): continue
+        if yeni_mi:
+            yeni[kim] = yeni.get(kim, 0) + 1
+            k = x['kaynak'] or 'Sorulmadı'; kay[(k, kim)] = kay.get((k, kim), 0) + 1
+        if x['status'] == 'geldi':
+            gelen.setdefault(kim, set()).add(x['pid']); ziyaret[kim] = ziyaret.get(kim, 0) + 1
+    if kisitli(): kimler = [(kisitli(), kisitli().capitalize())]
+    else: kimler = [('didem', 'Didem'), ('gizem', 'Gizem')] + ([('diger', 'Diğer')] if 'diger' in yeni or 'diger' in ziyaret else [])
+    satirlar = [(k, [kay.get((k, u), 0) for u, _ in kimler]) for k in KAYNAKLAR + ['Diğer', 'Sorulmadı']]
+    satirlar = [(k, v) for k, v in satirlar if any(v)]
+    return page("""<div class=c><b style="font-size:19px">Hasta istatistiği</b><div class=row style="margin-top:8px;gap:6px">{% for k,l in [('ay','Bu ay'),('gecen','Geçen ay'),('hepsi','Tümü')] %}<a class="b {{'g' if donem==k else 'x'}}" href="/panel/istatistik?d={{k}}">{{l}}</a>{% endfor %}</div></div>
+<div class=c><table><tr><th></th>{% for u,ad in kimler %}<th>{{ad}}</th>{% endfor %}</tr>
+<tr><td><b>Yeni hasta</b></td>{% for u,ad in kimler %}<td><b>{{yeni.get(u,0)}}</b></td>{% endfor %}</tr>
+<tr><td>Gelen hasta</td>{% for u,ad in kimler %}<td>{{gelen.get(u,())|length}}</td>{% endfor %}</tr>
+<tr><td>Ziyaret sayısı</td>{% for u,ad in kimler %}<td>{{ziyaret.get(u,0)}}</td>{% endfor %}</tr></table></div>
+<div class=c><b>Yeni hastalar bizi nereden buldu?</b><table style="margin-top:8px"><tr><th></th>{% for u,ad in kimler %}<th>{{ad}}</th>{% endfor %}</tr>{% for k,v in satirlar %}<tr><td>{{k}}</td>{% for n in v %}<td>{{n}}</td>{% endfor %}</tr>{% else %}<tr><td>Bu dönemde yeni hasta yok.</td></tr>{% endfor %}</table></div>
+<div class=c><small><b>Yeni hasta:</b> panelde ilk randevusu bu döneme denk gelen kişi. <b>Gelen hasta / Ziyaret:</b> yalnız "Geldi" işaretlenen randevular sayılır.</small></div>""", donem=donem, kimler=kimler, yeni=yeni, gelen=gelen, ziyaret=ziyaret, satirlar=satirlar)
 
 @app.route('/panel/onay/<int:i>', methods=['POST'])
 @login_required
