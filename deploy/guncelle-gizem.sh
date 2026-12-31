@@ -13,7 +13,7 @@ systemctl restart podolog-panel podolog-mailer
 F=$(readlink -f /etc/nginx/sites-enabled/podologizemkurnaz.com)
 cp $F /root/nginx-gizem.$T
 python3 - "$F" <<'PY'
-import sys
+import re, sys
 p = sys.argv[1]; s = open(p).read()
 if 'location = /panel/randevu' not in s:
     eski = '    if ($request_method !~ ^(GET|HEAD)$) { return 405; }\n'
@@ -28,6 +28,12 @@ if 'location = /panel/randevu' not in s:
     }
 """
     s = s.replace(eski, yeni).replace('    location / {\n', '    location / {\n' + eski.replace('    if', '        if'))
+    open(p, 'w').write(s)
+if 'googletagmanager' not in s:
+    # olcum (Google Analytics) icin yalnizca Gizem sitesinin guvenlik basligi genisletilir
+    yeni_csp = 'Content-Security-Policy "default-src \'self\'; script-src \'self\' https://www.googletagmanager.com; connect-src \'self\' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src \'self\' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src \'self\' \'unsafe-inline\'; font-src \'self\'; frame-src https://maps.google.com https://www.google.com; frame-ancestors \'self\'; base-uri \'self\'; form-action \'self\'; object-src \'none\'"'
+    s, n = re.subn(r'Content-Security-Policy "[^"]*"', lambda m: yeni_csp, s)
+    if not n: sys.exit('nginx dosyasinda guvenlik basligi bulunamadi')
     open(p, 'w').write(s)
 PY
 if nginx -t; then systemctl reload nginx; else cp /root/nginx-gizem.$T $F; echo "nginx ayari geri alindi"; exit 1; fi
