@@ -1226,14 +1226,17 @@ def istatistik():
     donem = request.args.get('d', 'ay')
     if donem not in ('ay', 'gecen', 'hepsi'): donem = 'ay'
     onek = {'ay': bugun.isoformat()[:7], 'gecen': gecen.isoformat()[:7], 'hepsi': ''}[donem]
-    rows = db().execute("SELECT a.patient_id pid,a.at,a.status,a.viewers,p.kaynak FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status!='iptal' ORDER BY a.at,a.id").fetchall()
-    ilk, gelen, ziyaret, yeni, kay = set(), {}, {}, {}, {}
+    rows = db().execute("SELECT a.patient_id pid,a.at,a.status,a.viewers,p.kaynak,p.kaynak_not,p.name FROM appts a JOIN patients p ON p.id=a.patient_id WHERE a.status!='iptal' ORDER BY a.at,a.id").fetchall()
+    ilk, gelen, ziyaret, yeni, kay, isim = set(), {}, {}, {}, {}, {}
     for x in rows:
         kim = (x['viewers'] or '').split(',')[0].strip().lower()
         kim = kim if kim in ('didem', 'gizem') else 'diger'
         if x['status'] == 'gelmedi' or x['at'][:10] > bugun.isoformat(): continue
         yeni_mi = x['pid'] not in ilk; ilk.add(x['pid'])   # ilk randevu, kimin adina ise onun yeni hastasi
         if not x['at'].startswith(onek): continue
+        if yeni_mi or x['status'] == 'geldi':   # isim listesi: yeni veya gelen hasta
+            h = isim.setdefault(kim, {}).setdefault(x['pid'], dict(pid=x['pid'], ad=x['name'], yeni=False, n=0, kaynak=x['kaynak'], ac=x['kaynak_not']))
+            h['yeni'] = h['yeni'] or yeni_mi; h['n'] += x['status'] == 'geldi'
         if yeni_mi:
             yeni[kim] = yeni.get(kim, 0) + 1
             k = x['kaynak'] or 'Sorulmadı'; kay[(k, kim)] = kay.get((k, kim), 0) + 1
@@ -1243,13 +1246,15 @@ def istatistik():
     else: kimler = [('didem', 'Didem'), ('gizem', 'Gizem')] + ([('diger', 'Diğer')] if 'diger' in yeni or 'diger' in ziyaret else [])
     satirlar = [(k, [kay.get((k, u), 0) for u, _ in kimler]) for k in KAYNAKLAR + ['Diğer', 'Sorulmadı']]
     satirlar = [(k, v) for k, v in satirlar if any(v)]
+    listeler = [(ad, sorted(isim.get(u, {}).values(), key=lambda h: _trsira(h['ad']))) for u, ad in kimler]
     return page("""<div class=c><b style="font-size:19px">Hasta istatistiği</b><div class=row style="margin-top:8px;gap:6px">{% for k,l in [('ay','Bu ay'),('gecen','Geçen ay'),('hepsi','Tümü')] %}<a class="b {{'g' if donem==k else 'x'}}" href="/panel/istatistik?d={{k}}">{{l}}</a>{% endfor %}</div></div>
 <div class=c><table><tr><th></th>{% for u,ad in kimler %}<th>{{ad}}</th>{% endfor %}</tr>
 <tr><td><b>Yeni hasta</b></td>{% for u,ad in kimler %}<td><b>{{yeni.get(u,0)}}</b></td>{% endfor %}</tr>
 <tr><td>Gelen hasta</td>{% for u,ad in kimler %}<td>{{gelen.get(u,())|length}}</td>{% endfor %}</tr>
 <tr><td>Ziyaret sayısı</td>{% for u,ad in kimler %}<td>{{ziyaret.get(u,0)}}</td>{% endfor %}</tr></table></div>
 <div class=c><b>Yeni hastalar bizi nereden buldu?</b><table style="margin-top:8px"><tr><th></th>{% for u,ad in kimler %}<th>{{ad}}</th>{% endfor %}</tr>{% for k,v in satirlar %}<tr><td>{{k}}</td>{% for n in v %}<td>{{n}}</td>{% endfor %}</tr>{% else %}<tr><td>Bu dönemde yeni hasta yok.</td></tr>{% endfor %}</table></div>
-<div class=c><small><b>Yeni hasta:</b> panelde ilk randevusu bu döneme denk gelen kişi. <b>Gelen hasta / Ziyaret:</b> yalnız "Geldi" işaretlenen randevular sayılır.</small></div>""", donem=donem, kimler=kimler, yeni=yeni, gelen=gelen, ziyaret=ziyaret, satirlar=satirlar)
+{% for ad, hl in listeler %}<details class=c open><summary><b>{{ad}} hastaları ({{hl|length}})</b></summary>{% for h in hl %}<div style="padding:7px 0;border-bottom:1px solid #eee"><a href=/panel/hasta/{{h.pid}} style="color:#222"><b>{{loop.index}}. {{h.ad}}</b></a><br><small>{% if h.yeni %}<b style="color:#25a244">Yeni</b> · {% endif %}{% if h.n %}{{h.n}} ziyaret{% else %}henüz "Geldi" işaretlenmedi{% endif %} · {{h.kaynak or 'nereden bulduğu sorulmadı'}}{% if h.ac %} ({{h.ac}}){% endif %}</small></div>{% else %}<div><small>Bu dönemde hasta yok.</small></div>{% endfor %}</details>{% endfor %}
+<div class=c><small><b>Yeni hasta:</b> panelde ilk randevusu bu döneme denk gelen kişi. <b>Gelen hasta / Ziyaret:</b> yalnız "Geldi" işaretlenen randevular sayılır.</small></div>""", donem=donem, kimler=kimler, yeni=yeni, gelen=gelen, ziyaret=ziyaret, satirlar=satirlar, listeler=listeler)
 
 @app.route('/panel/onay/<int:i>', methods=['POST'])
 @login_required
