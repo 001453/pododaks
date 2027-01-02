@@ -1,6 +1,20 @@
 # -*- coding: utf-8 -*-
 # Turkce blog yazilari (podolog sitesi). body: HTML (p, h2, ul/li).
 POSTS = [
+ dict(slug='nasir-bulasici-mi', img='nasir', date='2027-01-02',
+  title='Nasır Bulaşıcı mı? Siğille Nasıl Ayırt Edilir?',
+  short='Nasır Bulaşıcı mı?',
+  desc='Nasır bulaşıcı değildir, siğil bulaşabilir. Ayaktaki sert noktanın hangisi olabileceği, neden tekrar ettiği ve ne zaman hekime gidileceği.',
+  lead='Nasır bulaşmaz. Ama nasır sandığınız sert nokta siğil olabilir.',
+  body='<p>Hayır, nasır bulaşıcı değildir. Nasır, derinin tekrarlayan baskı ve sürtünmeye karşı kalınlaşmasıdır. Virüs, mantar ya da bakteri kaynaklı olmadığı için havlu, terlik veya ortak duş yoluyla bir başkasına geçmez.</p>\n<h2>O zaman neden “bulaştı” gibi görünür?</h2>\n<ul><li>Aynı ayakkabı aynı noktalara baskı yaptığı için iki ayakta birden oluşabilir.</li>\n<li>Aile bireyleri benzer ayakkabı alışkanlıklarına sahip olabilir.</li>\n<li>Görülen şey nasır değil, bulaşıcı olan siğil olabilir.</li></ul>\n<h2>Siğil olabileceğini düşündüren işaretler</h2>\n<p>Yüzeyde küçük siyah noktalar, derinin doğal çizgilerinin kesintiye uğraması ve yandan sıkınca ağrı siğili düşündürür. Kesin ayrımı hekim yapar; siğil şüphesinde dermatoloğa başvurun. Ayrıntılar için <a href="/yazilar/nasir-ve-sigil-farki/">nasır ve siğil farkı</a> yazımıza bakabilirsiniz.</p>\n<h2>Nasır neden tekrar eder?</h2>\n<p>Baskı sürdükçe deri yeniden kalınlaşır. Bu yüzden sertleşen derinin inceltilmesi kadar, baskının kaynağını bulmak da önemlidir. <a href="/yazilar/nasir-tekrar-neden-cikar/">Nasır tekrar neden çıkar</a> yazımızda bunu anlattık.</p>\n<h2>Ne zaman hekime gidilmeli?</h2>\n<p>Açık yara, akıntı, kızarıklık, ateş ya da renk değişikliği varsa beklemeyin. Diyabet veya dolaşım sorununuz varsa küçük görünen bir nasır için bile hekim görüşü alın.</p>\n<p>Evde siz müdahale etmeyin ve hekim tavsiyesi olmadan, dışarıdan aldığınız önerilerle herhangi bir ilaç kullanmayın.</p>'),
+
+ dict(slug='tirnak-teli-nasil-takilir', img='tel-uygulamasi', date='2027-01-02',
+  title='Tırnak Teli Nasıl Takılır? Adım Adım Uygulama',
+  short='Tırnak Teli Nasıl Takılır?',
+  desc='Batık tırnakta tel uygulaması nasıl yapılır? Değerlendirme, hazırlık, telin yerleştirilmesi ve kontrol adımları. Beylikdüzü podolog E. Didem Aksoy.',
+  lead='Randevuda sırayla ne yapıldığını önceden bilmek isteyenler için.',
+  body='<p>Tırnak teli, batık veya belirgin kıvrımlı tırnakta tırnak çekilmeden uygulanan ince bir tel sistemidir. Uygulamayı evde yapmak mümkün değildir; tel, tırnağın yapısına göre şekillendirilir.</p>\n<h2>1. Değerlendirme</h2>\n<p>Tırnağın kıvrımı, kalınlığı ve çevresindeki deri incelenir. Akıntı, belirgin enfeksiyon ya da fazla doku varsa önce hekime yönlendirilirsiniz.</p>\n<h2>2. Hazırlık</h2>\n<p>Tırnak yüzeyi ve kenarları steril aletlerle temizlenir, baskı yapan bölge rahatlatılır.</p>\n<h2>3. Telin hazırlanması</h2>\n<p>Tel, tırnağın genişliğine ve kıvrımına göre ölçülüp şekillendirilir.</p>\n<h2>4. Yerleştirme ve gerdirme</h2>\n<p>Telin uçları tırnağın iki kenarının altına yerleştirilir. Ortadaki halka çevrilerek tel gerilir, fazla kısım kısaltılır ve çoraba takılmaması için yüzey düzeltilir.</p>\n<h2>5. Kontroller</h2>\n<p>Tırnak uzadıkça telin konumu ve gerginliği değişir. Kontrollerde tel incelenir, gerekirse yeniden gerilir veya yenilenir. <a href="/yazilar/tirnak-teli-acitir-mi-ne-kadar-kalir/">Tel acıtır mı, ne kadar kalır</a> yazımız süreci anlatır.</p>\n<h2>Randevu öncesi</h2>\n<p>Mümkünse ojeyi çıkarın ve sık giydiğiniz ayakkabıyla gelin. Diyabetiniz varsa uygulamadan önce hekim görüşü alın.</p>\n<p>Girişimsel işlemde sonuçlar kişiden kişiye değişiklik gösterebilir. İşlem öncesinde hekiminizden detaylı görüş almanız önerilir.</p>\n<p>Evde siz müdahale etmeyin ve hekim tavsiyesi olmadan, dışarıdan aldığınız önerilerle herhangi bir ilaç kullanmayın.</p>'),
+
  dict(slug='beylikduzu-ayak-bakim-merkezi', img='koruyucu', date='2026-12-31',
   title="Beylikdüzü'nde Ayak Bakım Merkezi Arıyorsanız: Kime, Ne Zaman Gidilir?",
   short="Beylikdüzü'nde Ayak Bakım Merkezi",
