@@ -295,6 +295,43 @@ def page(tpl, **k):
 
 
 APPJS = r"""(function(){
+(function(){var f=document.getElementById('rdosya');if(!f)return;
+var V=JSON.parse(document.getElementById('rvar').textContent),kutu=document.getElementById('rsonuc');
+var adlar={},teller={};V.ad.forEach(function(a){adlar[a]=1});V.tel.forEach(function(t){teller[t]=1});
+function anahtar(a){return a.replace(/I/g,'\u0131').replace(/\u0130/g,'i').toLowerCase().split(/\s+/).filter(Boolean).join(' ')}
+function no(t){var d=t.replace(/\D/g,'');if(d.indexOf('00')==0)d=d.slice(2);if(d.charAt(0)=='0')d='90'+d.slice(1);if(d.length==10)d='90'+d;return d}
+function qp(v){var b=v.replace(/=([0-9A-Fa-f]{2})|[^]/g,function(m,h){return '%'+(h||('0'+m.charCodeAt(0).toString(16)).slice(-2))});try{return decodeURIComponent(b)}catch(e){return v}}
+function oku(metin){var s=metin.replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'').replace(/(QUOTED-PRINTABLE[^\n]*)((?:=\n[^\n]*)+)/gi,function(m,a,b){return a+b.replace(/=\n/g,'')}).split('\n'),o=[],k=null;
+s.forEach(function(l){if(/^BEGIN:VCARD/i.test(l)){k={fn:'',n:'',tel:''};return}if(!k)return;if(/^END:VCARD/i.test(l)){o.push(k);k=null;return}
+var i=l.indexOf(':');if(i<0)return;var bas=l.slice(0,i).toUpperCase(),v=l.slice(i+1),alan=bas.split(';')[0].replace(/^ITEM\d+\./,'');if(alan!='FN'&&alan!='N'&&alan!='TEL')return;
+if(bas.indexOf('QUOTED-PRINTABLE')>-1)v=qp(v);
+if(alan=='TEL'){var d=v.replace(/[^\d+]/g,'');if(d.replace(/\D/g,'').length>=10&&(!k.tel||/^(\+?90|0)?5/.test(d)))k.tel=d}
+else if(alan=='FN')k.fn=v;else{var p=v.split(';');k.n=[p[1],p[2],p[0]].filter(Boolean).join(' ')}});return o}
+function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
+f.addEventListener('change',function(){var dosya=f.files[0];if(!dosya)return;var r=new FileReader();r.onload=function(){
+var yeni=[],atla=0,telsiz=0;
+oku(r.result).forEach(function(k){var ad=(k.fn||k.n).replace(/\\([,;])/g,'$1').replace(/[,;]/g,' ').replace(/\s+/g,' ').trim().slice(0,52);
+if(!ad||!k.tel){telsiz++;return}var t=no(k.tel);if(teller[t]){atla++;return}
+if(adlar[anahtar(ad)])ad=ad+' ('+t.slice(-4)+')';if(adlar[anahtar(ad)]){atla++;return}
+teller[t]=1;adlar[anahtar(ad)]=1;yeni.push({ad:ad,tel:k.tel})});
+yeni.sort(function(a,b){return a.ad.localeCompare(b.ad,'tr')});ciz(yeni,atla,telsiz)};r.readAsText(dosya,'utf-8')});
+function ciz(yeni,atla,telsiz){kutu.textContent='';
+var bilgi=el('p',yeni.length+' yeni ki\u015fi. '+atla+' ki\u015fi zaten kay\u0131tl\u0131 veya tekrar, '+telsiz+' kay\u0131tta ad ya da telefon yok. Hasta olmayanlar\u0131n i\u015faretini kald\u0131r\u0131n.');kutu.appendChild(bilgi);if(!yeni.length)return;
+var ara=el('input');ara.placeholder='Listede ara';ara.style.cssText='width:100%;box-sizing:border-box';kutu.appendChild(ara);
+var hepsi=el('button','T\u00fcm\u00fcn\u00fc i\u015faretle / kald\u0131r');hepsi.type='button';kutu.appendChild(hepsi);
+var satirlar=yeni.map(function(k){var l=el('label');l.style.cssText='display:block;padding:8px 0;border-bottom:1px solid #eee';var c=el('input');c.type='checkbox';c.checked=true;c.style.width='auto';l.appendChild(c);l.appendChild(document.createTextNode(' '+k.ad+' '));l.appendChild(el('small',k.tel));kutu.appendChild(l);return{l:l,c:c,k:k}});
+var kaydet=el('button');kaydet.type='button';kaydet.style.width='100%';kutu.appendChild(kaydet);
+function say(){kaydet.textContent=satirlar.filter(function(s){return s.c.checked}).length+' ki\u015fiyi hasta olarak kaydet'}say();
+kutu.addEventListener('change',say);
+ara.addEventListener('input',function(){var q=anahtar(ara.value);satirlar.forEach(function(s){s.l.style.display=anahtar(s.k.ad+' '+s.k.tel).indexOf(q)>-1?'block':'none'})});
+hepsi.addEventListener('click',function(){var ac=!satirlar.every(function(s){return s.c.checked});satirlar.forEach(function(s){s.c.checked=ac});say()});
+kaydet.addEventListener('click',function(){var sec=satirlar.filter(function(s){return s.c.checked}),toplam=sec.length,i=0;if(!toplam||!confirm(toplam+' ki\u015fi hasta olarak kaydedilsin mi?'))return;kaydet.disabled=true;
+var t=document.querySelector('input[name=t]').value;
+(function gonder(){if(i>=toplam){location.href='/panel/hastalar';return}
+var g=new URLSearchParams();g.append('t',t);g.append('kaydet','1');var n=0;while(i+n<toplam&&g.toString().length<9000){var k=sec[i+n].k;g.append('sec',k.ad+', '+k.tel);n++}
+kaydet.textContent='Kaydediliyor... '+i+' / '+toplam;
+fetch('/panel/hasta-toplu',{method:'POST',body:g,credentials:'same-origin'}).then(function(y){if(!y.ok||y.url.indexOf('giris')>-1)throw 0;i+=n;gonder()}).catch(function(){kaydet.disabled=false;kaydet.textContent='Hata olu\u015ftu ('+i+' / '+toplam+' kaydedildi). Sayfay\u0131 yenileyip dosyay\u0131 tekrar se\u00e7in.'})})()})}
+})();
 function pad(n){return(n<10?'0':'')+n}
 document.addEventListener('submit',function(e){var g=e.target.getAttribute('data-sonra');if(g!==null){setTimeout(function(){if(g)location.href=g;else location.reload()},1500)}});
 var ha=document.getElementById('hara');
@@ -1041,7 +1078,9 @@ def hasta_toplu():
         yeni = [(ad, tel) for ad, tel in rows if _ad_anahtar(ad) not in var]
         return page("""<div class=c><b>{{yeni|length}} yeni kişi.</b> {% if atla %}<small>{{atla}} kişi zaten kayıtlı, atlandı.</small>{% endif %}<br>Hasta <b>olmayanların</b> işaretini kaldırın, sonra en alttan kaydedin.</div>
 <form method=post class=c><input type=hidden name=t value={{csrf()}}><input type=hidden name=kaydet value=1>{% for ad, tel in yeni %}<label style="display:block;padding:8px 0;border-bottom:1px solid #eee"><input type=checkbox name=sec value="{{ad}}{% if tel %}, {{tel}}{% endif %}" checked style="width:auto"> {{ad}} <small>{{tel}}</small></label>{% endfor %}<br><button style="width:100%">İşaretlileri hasta olarak kaydet</button></form>""", yeni=yeni, atla=len(rows) - len(yeni))
-    return page("""<form method=post class=c><input type=hidden name=t value={{csrf()}}><b>Toplu hasta ekle</b><br><small>Her satıra bir kişi: Ad Soyad. Telefon varsa virgülden sonra yazın. Bir sonraki ekranda seçip kaydedeceksiniz.</small><textarea name=liste rows=14 style="width:100%;box-sizing:border-box"></textarea><br><br><button style="width:100%">Listeyi kontrol et</button></form>""")
+    kayitli = d.execute('SELECT name,phone FROM patients').fetchall()
+    rvar = {'ad': [_ad_anahtar(r['name'] or '') for r in kayitli], 'tel': [phone_wa(r['phone']) for r in kayitli if r['phone']]}
+    return page("""<div class=c><b>Telefon rehberinden ekle</b><br><small>Rehberden dışa aktardığınız .vcf dosyasını seçin. Dosya sunucuya yüklenmez; yalnız işaretlediğiniz kişilerin adı ve telefonu kaydedilir.</small><br><br><input type=file id=rdosya accept=".vcf,text/vcard,text/x-vcard"><div id=rsonuc></div></div><script type="application/json" id=rvar>{{ rvar|tojson }}</script><form method=post class=c><input type=hidden name=t value={{csrf()}}><b>Toplu hasta ekle</b><br><small>Her satıra bir kişi: Ad Soyad. Telefon varsa virgülden sonra yazın. Bir sonraki ekranda seçip kaydedeceksiniz.</small><textarea name=liste rows=14 style="width:100%;box-sizing:border-box"></textarea><br><br><button style="width:100%">Listeyi kontrol et</button></form>""", rvar=rvar)
 
 
 # ---------------- Herkese acik randevu talebi ----------------
